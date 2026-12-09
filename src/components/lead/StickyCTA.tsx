@@ -3,7 +3,7 @@ import Link from "next/link";
 import { useEffect, useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
 
-/** Slim conversion bar: appears after the hero, hides near forms, can be dismissed. */
+/** Slim conversion bar: appears after the hero, hides near forms and over the footer, can be dismissed. */
 export default function StickyCTA() {
   const [show, setShow] = useState(false);
   const [closed, setClosed] = useState(false);
@@ -11,7 +11,7 @@ export default function StickyCTA() {
     try { if (sessionStorage.getItem("qtv-sticky-closed")) setClosed(true); } catch {}
     const onScroll = () => {
       const past = window.scrollY > window.innerHeight * 1.6;
-      const nearForm = [...document.querySelectorAll("[data-lead-form]")].some((el) => {
+      const nearForm = [...document.querySelectorAll("[data-lead-form], footer")].some((el) => {
         const r = el.getBoundingClientRect(); return r.top < window.innerHeight && r.bottom > 0;
       });
       setShow(past && !nearForm);

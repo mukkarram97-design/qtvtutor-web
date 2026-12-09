@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import "@fontsource-variable/inter";
 import "@fontsource-variable/space-grotesk";
 import "@fontsource/amiri/400.css";
@@ -15,7 +15,10 @@ export const metadata: Metadata = {
   title: { default: "Learn Quran Online with QTV Tutor | One-to-one classes for all ages", template: "%s | QTV Tutor" },
   description: "One-to-one live Quran, Tajweed, Hifz, Arabic and Islamic studies classes with certified male and female tutors. Free trial. Teaching online since 2012.",
   openGraph: { siteName: "QTV Tutor", type: "website" },
+  appleWebApp: { title: "QTV Tutor" },
 };
+
+export const viewport: Viewport = { themeColor: "#0c2e25" };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (

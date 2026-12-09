@@ -157,3 +157,12 @@ html.lenis, html.lenis body { height: auto; }
 @media (max-width: 767px) {
   html[data-hero-visible] .float-ui { opacity: 0; transform: translateY(16px); pointer-events: none; visibility: hidden; transition: opacity .35s ease, transform .35s ease, visibility 0s .35s; }
 }
+
+/* Footer: slow star spin + sideways liquid wave (the rise is GSAP scroll-scrub in FooterWordmark.tsx) */
+.footer-star { animation: footer-spin 60s linear infinite; }
+@keyframes footer-spin { to { transform: rotate(360deg); } }
+.liquid-wave { animation: liquid-x 6s linear infinite; }
+@keyframes liquid-x { to { transform: translateX(-160px); } }
+@media (prefers-reduced-motion: reduce) {
+  .footer-star, .liquid-wave { animation: none; }
+}
