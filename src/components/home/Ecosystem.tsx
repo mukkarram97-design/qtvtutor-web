@@ -33,7 +33,7 @@ function Connector({ label }: { label?: string }) {
       </svg>
       <span className="absolute h-full w-0.5 border-l-2 border-dashed border-violet/60 lg:hidden" />
       <span className="relative h-3.5 w-3.5 rounded-full border-[3px] border-violet bg-white" />
-      {label && <span className="absolute -top-9 z-10 whitespace-nowrap rounded-md bg-emerald px-2 py-1 text-xs font-semibold leading-tight text-white">{label}</span>}
+      {label && <span className="absolute left-[calc(50%+16px)] top-1/2 z-10 -translate-y-1/2 whitespace-nowrap lg:left-auto lg:-top-9 lg:translate-y-0 rounded-md bg-emerald px-2 py-1 text-xs font-semibold leading-tight text-white">{label}</span>}
     </div>
   );
 }
@@ -75,7 +75,7 @@ export default function Ecosystem() {
               <p className="flex items-center gap-2 font-display text-2xl text-night"><RubStar className="h-7 w-7 text-gold" strokeWidth={5} />QTV Tutor</p>
               <p className="text-sm text-mist">Your online academy</p>
               <div className="mt-4 rounded-xl bg-[linear-gradient(135deg,#1d9a74,#14b8a6)] p-3 text-white"><p className="font-semibold">Student portal</p><p className="text-sm text-white/80">Web and app</p></div>
-              <ul className="mt-3 space-y-2.5">{[["search", "Find a course"], ["check", "Free assessment"], ["cal", "Pick a schedule"], ["play", "Join live class"], ["card", "Pay monthly"], ["chart", "Track progress"]].map(([i, t]) => <li key={t} className="eco-item flex items-center gap-2.5 text-[0.95rem] leading-snug text-mist"><I d={icons[i as keyof typeof icons]} c="#1d9a74" />{t}</li>)}</ul>
+              <ul className="mt-3 space-y-2.5">{[["search", "Find a course"], ["check", "Free assessment"], ["cal", "Pick a schedule"], ["play", "Join live class"], ["card", "Pay monthly"], ["chart", "Track progress"]].map(([i, t]) => <li key={t} className="eco-item flex items-center gap-2.5 text-base leading-snug lg:text-[0.95rem] text-mist"><I d={icons[i as keyof typeof icons]} c="#1d9a74" />{t}</li>)}</ul>
             </div>
             <Connector />
             <div className="eco-col relative mx-auto grid h-[280px] w-[200px] shrink-0 place-items-center lg:mx-0">
@@ -84,14 +84,14 @@ export default function Ecosystem() {
                 <div>
                   <span className="mx-auto grid h-14 w-14 place-items-center rounded-xl bg-[linear-gradient(135deg,#7c3aed,#f472b6)] text-white"><I d={icons.book} /></span>
                   <p className="mt-3 font-display text-xl leading-tight text-night">Learning engine</p>
-                  <p className="mt-2 text-sm leading-relaxed text-mist">Tutor matching<br />24/7 scheduling<br />Lesson plans<br />Assessments</p>
+                  <p className="mt-2 text-base leading-relaxed text-mist lg:text-sm">Tutor matching<br />24/7 scheduling<br />Lesson plans<br />Assessments</p>
                 </div>
               </div>
             </div>
             <Connector />
             <div className="eco-col flex-1 overflow-hidden rounded-2xl border border-night/10 bg-white">
               <div className="bg-[linear-gradient(135deg,#7c3aed,#a78bfa)] p-4 text-white"><p className="font-semibold">Tutor control centre</p><p className="text-sm text-white/80">200+ certified tutors</p></div>
-              <ul className="space-y-2.5 p-5">{[["book", "Shared digital Mushaf"], ["mic", "Tajweed corrections"], ["users", "Male and female tutors"], ["check", "Attendance"], ["chart", "Daily reports"], ["star", "Senior mentor reviews"]].map(([i, t]) => <li key={t} className="eco-item flex items-center gap-2.5 text-[0.95rem] leading-snug text-mist"><I d={icons[i as keyof typeof icons]} c="#7c3aed" />{t}</li>)}</ul>
+              <ul className="space-y-2.5 p-5">{[["book", "Shared digital Mushaf"], ["mic", "Tajweed corrections"], ["users", "Male and female tutors"], ["check", "Attendance"], ["chart", "Daily reports"], ["star", "Senior mentor reviews"]].map(([i, t]) => <li key={t} className="eco-item flex items-center gap-2.5 text-base leading-snug lg:text-[0.95rem] text-mist"><I d={icons[i as keyof typeof icons]} c="#7c3aed" />{t}</li>)}</ul>
             </div>
             <Connector />
             <div className="eco-col flex-1 rounded-2xl border border-night/10 bg-white p-5 shadow-[0_30px_60px_-40px_rgba(124,58,237,.6)] lg:w-[200px] lg:flex-none">
@@ -114,7 +114,7 @@ function Col({ title, items }: { title: string; items: string[][]; faded?: boole
   return (
     <div className="eco-col rounded-2xl border border-night/[0.07] bg-white/70 p-5 lg:w-[160px] lg:shrink-0">
       <p className="font-display text-xl text-night/70">{title}</p>
-      <ul className="mt-3 space-y-2.5">{items.map(([i, t]) => <li key={t} className="eco-item flex items-center gap-2.5 text-[0.95rem] leading-snug text-mist"><I d={icons[i as keyof typeof icons]} c="#1d9a74" />{t}</li>)}</ul>
+      <ul className="mt-3 space-y-2.5">{items.map(([i, t]) => <li key={t} className="eco-item flex items-center gap-2.5 text-base leading-snug lg:text-[0.95rem] text-mist"><I d={icons[i as keyof typeof icons]} c="#1d9a74" />{t}</li>)}</ul>
     </div>
   );
 }
@@ -123,7 +123,7 @@ function Strip({ title, items, violet }: { title: string; items: string[][]; vio
   return (
     <div className="rounded-2xl border border-night/10 bg-white p-6">
       <p className="font-semibold text-night">{title}</p>
-      <div className="mt-4 grid grid-cols-2 gap-4">
+      <div className="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-2 md:grid-cols-1 lg:grid-cols-2">
         {items.map(([i, t]) => (
           <span key={t} className="flex items-center gap-2.5 text-night">
             <span className={`grid h-10 w-10 shrink-0 place-items-center rounded-lg ${violet ? "bg-violet/10" : "bg-emerald/10"}`}><I d={icons[i as keyof typeof icons]} c={violet ? "#7c3aed" : "#1d9a74"} /></span>{t}

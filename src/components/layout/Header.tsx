@@ -38,10 +38,10 @@ export default function Header() {
   return (
     <header className="fixed inset-x-0 top-0 z-50" onMouseLeave={leave}>
       {/* Phone bar — hides once you scroll */}
-      <div className={`hidden overflow-hidden bg-night text-[0.8rem] text-white/70 transition-all duration-500 md:block ${scrolled ? "max-h-0" : "max-h-10"}`}>
-        <div className="container-x flex h-9 items-center justify-end gap-6">
+      <div className={`hidden overflow-hidden bg-night text-[0.8rem] text-white/70 transition-all duration-500 md:block ${scrolled ? "max-h-0" : "max-h-10 max-lg:max-h-11"}`}>
+        <div className="container-x flex h-9 items-center justify-end gap-6 max-lg:h-11">
           {site.phones.map((p) => (
-            <a key={p.country} href={p.href} className="hover:text-gold">
+            <a key={p.country} href={p.href} className="inline-flex items-center hover:text-gold max-lg:min-h-11">
               <span className="mr-1.5" aria-hidden>{p.flag}</span>{p.number}
             </a>
           ))}
@@ -49,7 +49,8 @@ export default function Header() {
       </div>
 
       {/* Bar: full-width at top, detaches into a floating liquid-glass pill on scroll */}
-      <div className={`transition-[padding] duration-700 ease-[cubic-bezier(.22,1,.36,1)] ${scrolled ? "px-3 pt-3" : "px-0 pt-0"}`}>
+      {/* z-50: stays above the mobile drawer (z-40) so the close button can be tapped */}
+      <div className={`relative z-50 transition-[padding] duration-700 ease-[cubic-bezier(.22,1,.36,1)] ${scrolled ? "px-3 pt-3" : "px-0 pt-0"}`}>
         <div
           className={`nav-shell relative mx-auto transition-all duration-700 ease-[cubic-bezier(.22,1,.36,1)] ${
             scrolled
@@ -59,7 +60,7 @@ export default function Header() {
         >
         {scrolled && <span aria-hidden className="nav-liquid pointer-events-none absolute inset-0 overflow-hidden rounded-2xl"><span /></span>}
         <div className={`relative flex items-center gap-8 text-white transition-all duration-700 ${scrolled ? "h-[64px] px-4 md:px-5" : "container-x h-[76px]"}`}>
-          <Link href="/" aria-label="QTV Tutor home" onClick={() => setOpen(null)}>
+          <Link href="/" aria-label="QTV Tutor home" onClick={() => setOpen(null)} className="flex min-h-11 shrink-0 items-center">
             <Logo className={`rounded-lg bg-white/95 px-3 py-2 transition-all duration-500 ${scrolled ? "h-9" : "h-11"}`} />
           </Link>
 
@@ -187,14 +188,14 @@ export default function Header() {
                 <div key={a.id} className="py-2">
                   <p className="text-sm text-gold">{a.title}</p>
                   {courses.filter((c) => c.audience.includes(a.id)).map((c) => (
-                    <Link key={c.slug} href={`/courses/${c.slug}`} onClick={() => setMobile(false)} className="block py-1.5 text-white/80">{c.title}</Link>
+                    <Link key={c.slug} href={`/courses/${c.slug}`} onClick={() => setMobile(false)} className="flex min-h-11 items-center text-white/80">{c.title}</Link>
                   ))}
                 </div>
               ))}
             </MobileGroup>
             <MobileGroup title="Discover">
               {nav.discover.map((d) => (
-                <Link key={d.label} href={d.href} onClick={() => setMobile(false)} className="block py-2 text-white/80">{d.label}</Link>
+                <Link key={d.label} href={d.href} onClick={() => setMobile(false)} className="flex min-h-11 items-center text-white/80">{d.label}</Link>
               ))}
             </MobileGroup>
             {[["Fees", "/fees"], ["FAQs", "/faq"], ["Contact", "/contact"]].map(([l, h]) => (

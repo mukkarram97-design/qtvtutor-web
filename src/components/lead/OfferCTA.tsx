@@ -28,7 +28,7 @@ export default function OfferCTA() {
                 <span><span className="block text-lg font-semibold">{h}</span><span className="text-white/65">{p}</span></span>
               </li>
             ))}
-            <li className="px-2 pt-2 text-sm text-white/55">Then choose a monthly plan only if you’re happy. Female tutors available.</li>
+            <li className="px-2 pt-2 text-base text-white/55 lg:text-sm">Then choose a monthly plan only if you’re happy. Female tutors available.</li>
           </ol>
         </div>
       </div>

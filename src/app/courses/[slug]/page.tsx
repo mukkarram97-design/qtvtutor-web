@@ -44,7 +44,7 @@ export default async function CoursePage({ params }: { params: Promise<{ slug: s
             </ol>
             <h2 className="mt-14 text-4xl text-night">Included</h2>
             <ul className="mt-6 grid gap-x-8 sm:grid-cols-2">
-              {features.slice(0, 6).map((f) => <li key={f.title} className="border-t border-night/15 py-4"><span className="font-display text-xl text-night">{f.title}</span><p className="text-sm text-mist">{f.text}</p></li>)}
+              {features.slice(0, 6).map((f) => <li key={f.title} className="border-t border-night/15 py-4"><span className="font-display text-xl text-night">{f.title}</span><p className="text-base text-mist lg:text-sm">{f.text}</p></li>)}
             </ul>
           </div>
           <aside className="md:sticky md:top-28 md:self-start">
@@ -65,7 +65,7 @@ export default async function CoursePage({ params }: { params: Promise<{ slug: s
                 <Link key={r.slug} href={`/courses/${r.slug}`} className="group rounded-[24px] border border-night/10 p-7 transition hover:border-emerald">
                   <p className="arabic text-4xl text-gold">{r.arabic}</p>
                   <p className="mt-4 font-display text-2xl text-night group-hover:text-emerald">{r.title}</p>
-                  <p className="mt-2 text-sm text-mist">{r.summary}</p>
+                  <p className="mt-2 text-base text-mist lg:text-sm">{r.summary}</p>
                 </Link>
               ))}
             </div>

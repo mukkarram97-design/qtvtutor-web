@@ -184,11 +184,11 @@ export default function AssessmentWizard({ dark = false, compact = false }: { da
 
             {step === 4 && (
               <div className="mt-5 grid gap-4 sm:grid-cols-2">
-                <label className="grid gap-1.5 text-sm font-medium">Your name<input className={t.field} autoComplete="name" value={a.name} onChange={(e) => set("name", e.target.value)} /></label>
-                <label className="grid gap-1.5 text-sm font-medium">WhatsApp number<input className={t.field} type="tel" autoComplete="tel" placeholder="+44 7700 900123" value={a.whatsapp} onChange={(e) => set("whatsapp", e.target.value)} /></label>
-                <label className="grid gap-1.5 text-sm font-medium">Country
+                <label className="grid gap-1.5 text-base font-medium lg:text-sm">Your name<input className={t.field} autoComplete="name" value={a.name} onChange={(e) => set("name", e.target.value)} /></label>
+                <label className="grid gap-1.5 text-base font-medium lg:text-sm">WhatsApp number<input className={t.field} type="tel" autoComplete="tel" placeholder="+44 7700 900123" value={a.whatsapp} onChange={(e) => set("whatsapp", e.target.value)} /></label>
+                <label className="grid gap-1.5 text-base font-medium lg:text-sm">Country
                   <select className={t.field} value={a.country} onChange={(e) => set("country", e.target.value)}><option value="" disabled>Choose your country</option>{COUNTRIES.map((c) => <option key={c} className="text-night">{c}</option>)}</select></label>
-                <label className="grid gap-1.5 text-sm font-medium">Email <span className={`font-normal ${t.sub}`}>(optional)</span><input className={t.field} type="email" autoComplete="email" value={a.email} onChange={(e) => set("email", e.target.value)} /></label>
+                <label className="grid gap-1.5 text-base font-medium lg:text-sm"><span>Email <span className={`whitespace-nowrap font-normal ${t.sub}`}>(optional)</span></span><input className={t.field} type="email" autoComplete="email" value={a.email} onChange={(e) => set("email", e.target.value)} /></label>
                 <div className={`rounded-xl border p-4 sm:col-span-2 ${dark ? "border-white/10 bg-white/[0.04]" : "border-night/10 bg-sage"}`}>
                   <p className={`text-sm ${t.sub}`}>Based on your answers, we recommend</p>
                   <p className="font-display text-xl">{rec.title}</p>
@@ -200,13 +200,13 @@ export default function AssessmentWizard({ dark = false, compact = false }: { da
       </div>
 
       {err && <p className="mt-3 text-sm font-medium text-rose" role="alert">{err}</p>}
-      <div className="mt-6 flex items-center gap-3">
-        {step > 0 && <button type="button" onClick={() => go(-1)} className={`btn border ${dark ? "border-white/20 text-white hover:bg-white/10" : "border-night/15 text-night hover:bg-night/5"}`}>Back</button>}
+      <div className="mt-6 flex flex-col-reverse gap-3 sm:flex-row sm:items-center">
+        {step > 0 && <button type="button" onClick={() => go(-1)} className={`btn w-full border sm:w-auto ${dark ? "border-white/20 text-white hover:bg-white/10" : "border-night/15 text-night hover:bg-night/5"}`}>Back</button>}
         {step < 4
-          ? <button type="button" onClick={() => go(1)} className="btn btn-primary ml-auto">Continue</button>
-          : <button type="button" onClick={submit} disabled={sending} className="btn btn-primary shine ml-auto text-lg">{sending ? "Saving…" : "Get my 3 free classes"}</button>}
+          ? <button type="button" onClick={() => go(1)} className="btn btn-primary w-full sm:ml-auto sm:w-auto">Continue</button>
+          : <button type="button" onClick={submit} disabled={sending} className="btn btn-primary shine w-full text-lg sm:ml-auto sm:w-auto">{sending ? "Saving…" : "Get my 3 free classes"}</button>}
       </div>
-      <p className={`mt-4 text-xs ${t.sub}`}>Takes about a minute. We only use your details to arrange your classes.</p>
+      <p className={`mt-4 text-base lg:text-xs ${t.sub}`}>Takes about a minute. We only use your details to arrange your classes.</p>
     </div>
   );
 }

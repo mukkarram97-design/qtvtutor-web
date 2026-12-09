@@ -14,7 +14,7 @@ export default function CourseExplorer({ initial = "all", limit }: { initial?: A
       <div className="flex flex-wrap gap-2" role="tablist" aria-label="Filter courses">
         {tabs.map((t) => (
           <button key={t.id} role="tab" aria-selected={filter === t.id} onClick={() => setFilter(t.id)}
-            className={`relative rounded-[10px] px-5 py-2.5 text-sm transition ${filter === t.id ? "text-white" : "text-night hover:bg-night/5"}`}>
+            className={`relative min-h-11 rounded-[10px] px-5 py-2.5 text-sm transition ${filter === t.id ? "text-white" : "text-night hover:bg-night/5"}`}>
             {filter === t.id && <motion.span layoutId="course-pill" className="absolute inset-0 rounded-[10px] bg-night" transition={{ type: "spring", bounce: 0.2, duration: 0.5 }} />}
             <span className="relative">{t.label}</span>
           </button>

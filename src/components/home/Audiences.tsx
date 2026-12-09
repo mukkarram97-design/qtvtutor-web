@@ -36,7 +36,7 @@ export default function Audiences() {
               <div className="pattern-girih absolute inset-0 opacity-70" />
               <span className="arabic absolute -bottom-6 right-4 text-[9rem] leading-none text-gold/25 md:text-[12rem]">{p.arabic}</span>
               <div className="relative flex h-full flex-col justify-between p-7 md:p-9">
-                <h3 className="text-3xl md:text-4xl">{p.title}</h3>
+                <h3 className="text-[clamp(1.875rem,1.5rem+1.6vw,2.25rem)]">{p.title}</h3>
                 <motion.div animate={{ opacity: active === i ? 1 : 0, y: active === i ? 0 : 16 }} transition={{ duration: 0.4, delay: active === i ? 0.25 : 0 }} className="max-w-sm">
                   <p className="text-white/80">{p.text}</p>
                   <Link href={`/courses?for=${p.id}`} tabIndex={active === i ? 0 : -1} className="btn btn-primary mt-5">{p.cta}</Link>

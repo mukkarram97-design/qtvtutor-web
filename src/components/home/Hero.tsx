@@ -1,6 +1,6 @@
 "use client";
 import Link from "next/link";
-import { useRef } from "react";
+import { useEffect, useRef } from "react";
 import { gsap, useGSAP, prefersReducedMotion } from "@/lib/gsap";
 import RubStar from "@/components/ui/RubStar";
 
@@ -13,6 +13,15 @@ import RubStar from "@/components/ui/RubStar";
  */
 export default function Hero() {
   const root = useRef<HTMLElement>(null);
+
+  // Phones: the WhatsApp / Ustadh buttons (.float-ui) would sit on the hero CTAs, so they wait until the hero is scrolled past.
+  useEffect(() => {
+    const html = document.documentElement;
+    const onScroll = () => html.toggleAttribute("data-hero-visible", window.scrollY < window.innerHeight * 0.9);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => { window.removeEventListener("scroll", onScroll); html.removeAttribute("data-hero-visible"); };
+  }, []);
 
   useGSAP(() => {
     const q = gsap.utils.selector(root);
@@ -73,7 +82,7 @@ export default function Hero() {
         <RubStar className="hero-star h-[95vw] w-[95vw] text-gold/50 md:h-[44vw] md:w-[44vw]" strokeWidth={0.7} />
       </div>
 
-      <div className="iqra pointer-events-none absolute right-[4vw] top-[9%] w-[46vw] md:right-[12vw] md:top-1/2 md:w-[32vw] md:-translate-y-1/2">
+      <div className="iqra pointer-events-none absolute right-[4vw] top-[max(9%,96px)] w-[46vw] md:right-[12vw] md:top-1/2 md:w-[32vw] md:-translate-y-1/2">
         <svg viewBox="0 0 600 360" className="w-full drop-shadow-[0_0_40px_rgba(201,165,74,.35)]" role="img" aria-label="Iqra — Read">
           <defs>
             <linearGradient id="iqraGrad" x1="0" x2="1" y1="0" y2="1">
@@ -115,9 +124,9 @@ export default function Hero() {
         <p className="hero-fade mt-7 max-w-[44ch] text-lg text-white/80 md:text-xl">
           One-to-one classes with certified tutors for children, adults and sisters. Qaida, Tajweed, Hifz and Arabic, in your time zone.
         </p>
-        <div className="hero-fade mt-9 flex flex-wrap gap-3">
-          <Link href="/free-trial" className="btn btn-primary shine text-lg">Get 3 free classes</Link>
-          <Link href="#classroom" className="btn glass text-lg text-white hover:bg-white/15">See the classroom</Link>
+        <div className="hero-fade mt-9 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
+          <Link href="/free-trial" className="btn btn-primary shine w-full text-lg sm:w-auto">Get 3 free classes</Link>
+          <Link href="#classroom" className="btn glass w-full text-lg text-white hover:bg-white/15 sm:w-auto">See the classroom</Link>
         </div>
       </div>
 

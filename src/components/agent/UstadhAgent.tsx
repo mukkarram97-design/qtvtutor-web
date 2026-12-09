@@ -26,6 +26,16 @@ export default function UstadhAgent() {
   const [busy, setBusy] = useState(false);
   const listRef = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLTextAreaElement>(null);
+  // Phones: keep the panel (and its input) inside the visible area when the keyboard opens.
+  const [vv, setVv] = useState<{ top: number; height: number } | null>(null);
+  useEffect(() => {
+    const v = window.visualViewport;
+    if (!open || !v) { setVv(null); return; }
+    const mq = window.matchMedia("(max-width: 639px)");
+    const fit = () => setVv(mq.matches ? { top: v.offsetTop + 12, height: v.height - 24 } : null);
+    fit(); v.addEventListener("resize", fit); v.addEventListener("scroll", fit); mq.addEventListener("change", fit);
+    return () => { v.removeEventListener("resize", fit); v.removeEventListener("scroll", fit); mq.removeEventListener("change", fit); };
+  }, [open]);
 
   useEffect(() => { listRef.current?.scrollTo({ top: 1e6, behavior: "smooth" }); }, [msgs, busy]);
   useEffect(() => { if (open) setTimeout(() => inputRef.current?.focus(), 300); }, [open]);
@@ -51,7 +61,7 @@ export default function UstadhAgent() {
   return (
     <>
       {/* Launcher */}
-      <div className="fixed bottom-5 right-5 z-[60] flex items-center gap-3">
+      <div className={`float-ui fixed bottom-5 right-5 z-[60] flex items-center gap-3 max-sm:bottom-4 max-sm:right-3 ${open ? "max-sm:hidden" : ""}`}>
         <AnimatePresence>
           {!open && (
             <motion.span initial={{ opacity: 0, x: 10 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: 10 }} transition={{ delay: 1.5 }}
@@ -63,7 +73,7 @@ export default function UstadhAgent() {
         <button
           onClick={() => setOpen(!open)} aria-expanded={open} aria-controls="ustadh-panel"
           aria-label={open ? "Close Ustadh AI" : "Open Ustadh AI, your Quran helper"}
-          className="group relative grid h-[66px] w-[66px] place-items-center rounded-[18px] p-[2px] shadow-[0_20px_40px_-12px_rgba(124,58,237,.7)] transition-transform hover:scale-105"
+          className="group relative grid h-[66px] w-[66px] place-items-center max-sm:h-14 max-sm:w-14 rounded-[18px] p-[2px] shadow-[0_20px_40px_-12px_rgba(124,58,237,.7)] transition-transform hover:scale-105"
         >
           <span className="absolute inset-0 overflow-hidden rounded-[18px]">
             <span className="absolute inset-[-60%] animate-[spin_5s_linear_infinite] bg-[conic-gradient(#c9a54a,#7c3aed,#f472b6,#1d9a74,#c9a54a)] motion-reduce:animate-none" />
@@ -88,7 +98,8 @@ export default function UstadhAgent() {
             id="ustadh-panel" role="dialog" aria-label="Ustadh AI chat"
             initial={{ opacity: 0, y: 30, scale: 0.92, filter: "blur(8px)" }} animate={{ opacity: 1, y: 0, scale: 1, filter: "blur(0px)" }} exit={{ opacity: 0, y: 20, scale: 0.95, filter: "blur(6px)" }}
             transition={{ type: "spring", damping: 24, stiffness: 260 }}
-            className="fixed bottom-[96px] right-3 z-[60] flex h-[min(640px,calc(100svh-120px))] w-[min(410px,calc(100vw-24px))] origin-bottom-right flex-col overflow-hidden rounded-2xl border border-white/15 bg-[#0b1f1a]/85 text-white shadow-[0_40px_100px_-20px_rgba(0,0,0,.7)] backdrop-blur-2xl sm:right-5"
+            style={vv ? { top: vv.top, height: vv.height, bottom: "auto" } : undefined}
+            className="fixed bottom-[96px] right-3 z-[60] flex h-[min(640px,calc(100svh-120px))] w-[min(410px,calc(100vw-24px))] origin-bottom-right max-sm:inset-3 max-sm:h-auto max-sm:w-auto flex-col overflow-hidden rounded-2xl border border-white/15 bg-[#0b1f1a]/85 text-white shadow-[0_40px_100px_-20px_rgba(0,0,0,.7)] backdrop-blur-2xl sm:right-5"
           >
             <div className="pointer-events-none absolute -right-20 -top-20 h-60 w-60 rounded-full bg-violet/40 blur-3xl" />
             <div className="pointer-events-none absolute -left-16 top-24 h-48 w-48 rounded-full bg-emerald/30 blur-3xl" />
@@ -99,7 +110,7 @@ export default function UstadhAgent() {
                 <span className="block font-display text-lg leading-tight">Ustadh AI</span>
                 <span className="flex items-center gap-1.5 text-xs text-white/60"><span className="h-1.5 w-1.5 rounded-full bg-emerald" />Quran and Tajweed helper (beta)</span>
               </span>
-              <button onClick={() => setOpen(false)} className="rounded-lg p-2 text-white/60 hover:bg-white/10 hover:text-white" aria-label="Close chat">
+              <button onClick={() => setOpen(false)} className="grid h-11 w-11 place-items-center rounded-lg text-white/60 hover:bg-white/10 hover:text-white" aria-label="Close chat">
                 <svg width="18" height="18" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2"><path d="M6 6l12 12M18 6L6 18" /></svg>
               </button>
             </header>
@@ -107,7 +118,7 @@ export default function UstadhAgent() {
             <div ref={listRef} className="relative flex-1 space-y-3 overflow-y-auto px-5 py-5" aria-live="polite">
               {msgs.map((m, i) => (
                 <motion.div key={i} initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} className={`flex ${m.role === "user" ? "justify-end" : "justify-start"}`}>
-                  <p className={`max-w-[85%] whitespace-pre-wrap rounded-xl px-4 py-3 text-[0.95rem] leading-relaxed ${m.role === "user" ? "rounded-br-sm bg-[linear-gradient(135deg,#7c3aed,#a855f7)]" : "rounded-bl-sm border border-white/10 bg-white/[0.07]"}`}>{m.content}</p>
+                  <p className={`max-w-[85%] whitespace-pre-wrap rounded-xl px-4 py-3 text-base leading-relaxed sm:text-[0.95rem] ${m.role === "user" ? "rounded-br-sm bg-[linear-gradient(135deg,#7c3aed,#a855f7)]" : "rounded-bl-sm border border-white/10 bg-white/[0.07]"}`}>{m.content}</p>
                 </motion.div>
               ))}
               {busy && (
@@ -117,7 +128,7 @@ export default function UstadhAgent() {
               )}
               {msgs.length === 1 && (
                 <div className="flex flex-wrap gap-2 pt-2">
-                  {starters.map((s) => <button key={s} onClick={() => send(s)} className="rounded-lg border border-white/15 bg-white/[0.04] px-3 py-2 text-left text-sm text-white/85 transition hover:border-gold/60 hover:text-white">{s}</button>)}
+                  {starters.map((s) => <button key={s} onClick={() => send(s)} className="min-h-11 rounded-lg border border-white/15 bg-white/[0.04] px-3 py-2 text-left text-sm text-white/85 transition hover:border-gold/60 hover:text-white">{s}</button>)}
                 </div>
               )}
             </div>
@@ -128,9 +139,9 @@ export default function UstadhAgent() {
                   ref={inputRef} rows={1} value={input} onChange={(e) => setInput(e.target.value)}
                   onKeyDown={(e) => { if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); send(input); } }}
                   placeholder="Ask about Tajweed, a surah, memorising…" aria-label="Your question"
-                  className="max-h-28 flex-1 resize-none bg-transparent px-2 py-2 text-[0.95rem] text-white placeholder:text-white/40 focus:outline-none"
+                  className="max-h-28 min-h-11 flex-1 resize-none bg-transparent px-2 py-2 text-base text-white sm:text-[0.95rem] placeholder:text-white/40 focus:outline-none"
                 />
-                <button disabled={!input.trim() || busy} className="grid h-10 w-10 place-items-center rounded-lg bg-[linear-gradient(135deg,#c9a54a,#f472b6)] text-night transition disabled:opacity-40" aria-label="Send">
+                <button disabled={!input.trim() || busy} className="grid h-11 w-11 shrink-0 place-items-center rounded-lg bg-[linear-gradient(135deg,#c9a54a,#f472b6)] text-night transition disabled:opacity-40" aria-label="Send">
                   <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4"><path d="M5 12h14M13 6l6 6-6 6" /></svg>
                 </button>
               </div>

@@ -59,14 +59,14 @@ export default function Splash() {
 
       <div className="sp-content absolute inset-0 grid place-items-center">
         <div className="flex flex-col items-center">
-          <div className="relative grid h-[min(64vmin,420px)] w-[min(64vmin,420px)] place-items-center">
+          <div className="relative grid h-[min(64vmin,420px)] w-[min(64vmin,420px)] place-items-center max-sm:h-[88vmin] max-sm:w-[88vmin]">
             <svg className="sp-star absolute inset-0 h-full w-full text-gold" viewBox="0 0 200 200" fill="none" stroke="currentColor" strokeWidth="0.8" aria-hidden>
               <path d="M45 45h110v110H45z" />
               <path d="M100 22.2L177.8 100 100 177.8 22.2 100z" />
               <circle cx="100" cy="100" r="40" />
               <circle cx="100" cy="100" r="62" strokeOpacity=".35" />
             </svg>
-            <svg viewBox="0 0 900 220" className="relative w-[72%]" aria-label="Bismillah ir-Rahman ir-Raheem">
+            <svg viewBox="0 0 900 220" className="relative w-[72%] max-sm:w-[58%]" aria-label="Bismillah ir-Rahman ir-Raheem">
               <defs><linearGradient id="spg" x1="0" x2="1"><stop offset="0" stopColor="#f3e3b0" /><stop offset=".55" stopColor="#c9a54a" /><stop offset="1" stopColor="#f472b6" /></linearGradient></defs>
               <text className="sp-bism" x="450" y="150" textAnchor="middle" direction="rtl" fontFamily="Amiri, serif" fontWeight="700" fontSize="118"
                 fill="url(#spg)" fillOpacity="0" stroke="#c9a54a" strokeWidth="1.2" strokeDasharray="2600" strokeDashoffset="2600">
@@ -80,7 +80,7 @@ export default function Splash() {
           </div>
         </div>
       </div>
-      <button className="sp-skip absolute bottom-6 right-6 rounded-[10px] border border-white/20 px-4 py-2 text-sm text-white/70 hover:text-white">Skip</button>
+      <button className="sp-skip absolute bottom-6 right-6 min-h-11 min-w-11 rounded-[10px] border border-white/20 px-5 py-2 text-base text-white/70 hover:text-white">Skip</button>
     </div>
   );
 }

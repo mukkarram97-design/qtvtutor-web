@@ -34,27 +34,27 @@ export default function Journey() {
   }, { scope: root });
 
   return (
-    <section ref={root} className="relative overflow-hidden bg-night text-white md:h-screen">
+    <section ref={root} className="relative overflow-hidden bg-night text-white md:motion-safe:h-screen">
       <div className="pattern-girih absolute inset-0 opacity-60" />
-      <div ref={track} className="relative flex flex-col md:h-full md:w-max md:flex-row md:items-center">
-        <div className="container-x flex shrink-0 flex-col justify-center py-24 md:w-[42vw] md:max-w-none md:py-0 md:pl-[6vw]">
+      <div ref={track} className="relative flex flex-col md:motion-safe:h-full md:motion-safe:w-max md:motion-safe:flex-row md:motion-safe:items-center">
+        <div className="container-x flex shrink-0 flex-col justify-center py-24 md:motion-safe:w-[42vw] md:motion-safe:max-w-none md:motion-safe:py-0 md:motion-safe:pl-[6vw]">
           <h2 className="h-section">From the first letter to the whole Quran.</h2>
           <p className="mt-5 max-w-[40ch] text-white/70">Every student follows the same proven path. Your tutor starts you where you are — you don’t have to begin at step one.</p>
           <Link href="/free-trial" className="btn btn-primary mt-8 self-start">Find your starting point</Link>
         </div>
 
         {journey.map((j, i) => (
-          <article key={j.step} className="relative flex shrink-0 flex-col justify-center border-t border-white/10 px-5 py-14 md:h-full md:w-[38vw] md:border-l md:border-t-0 md:px-[3vw] md:py-0">
+          <article key={j.step} className="relative flex shrink-0 flex-col justify-center border-t border-white/10 px-5 py-14 md:motion-safe:h-full md:motion-safe:w-[38vw] md:motion-safe:border-l md:motion-safe:border-t-0 md:motion-safe:px-[3vw] md:motion-safe:py-0">
             <span className="font-display text-gold">Step {i + 1} of {journey.length}</span>
             <p className="journey-word arabic mt-2 text-[clamp(4.5rem,10vw,10rem)] leading-none text-gold">{j.arabic}</p>
             <h3 className="mt-4 text-4xl">{j.step}</h3>
             <p className="mt-3 max-w-[32ch] text-white/70">{j.text}</p>
           </article>
         ))}
-        <div className="hidden shrink-0 md:block md:w-[10vw]" />
+        <div className="hidden shrink-0 md:motion-safe:block md:motion-safe:w-[10vw]" />
       </div>
 
-      <div className="absolute inset-x-0 bottom-0 hidden h-1 bg-white/10 md:block">
+      <div className="absolute inset-x-0 bottom-0 hidden h-1 bg-white/10 md:motion-safe:block">
         <div className="journey-progress h-full origin-left scale-x-0 bg-gold" />
       </div>
     </section>

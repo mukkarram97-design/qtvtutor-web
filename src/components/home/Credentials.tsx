@@ -31,8 +31,10 @@ export default function Credentials() {
     gsap.to(q(".seal-ring"), { rotate: 360, duration: 30, repeat: -1, ease: "none" });
     gsap.fromTo(q(".seal"), { scale: 0.4, rotate: -120, opacity: 0 }, { scale: 1, rotate: 0, opacity: 1, ease: "back.out(1.4)", duration: 1.6, scrollTrigger: { trigger: root.current, start: "top 70%" } });
     const tl = gsap.timeline({ scrollTrigger: { trigger: q(".chain")[0], start: "top 80%", end: "bottom 55%", scrub: 1 } });
+    // No sideways movement: the circles must stay centred on the line.
     tl.fromTo(q(".chain-line"), { scaleY: 0 }, { scaleY: 1, ease: "none" }, 0)
-      .from(q(".chain-node"), { opacity: 0.15, x: 30, stagger: 0.2, ease: "none" }, 0);
+      .fromTo(q(".chain-node"), { opacity: 0.25 }, { opacity: 1, stagger: 0.2, ease: "none" }, 0)
+      .fromTo(q(".chain-dot"), { scale: 0.6 }, { scale: 1, stagger: 0.2, ease: "none" }, 0);
     gsap.from(q(".proof"), { y: 50, opacity: 0, duration: 1, stagger: 0.1, ease: "expo.out", scrollTrigger: { trigger: q(".proofs")[0], start: "top 85%" } });
   }, { scope: root });
 
@@ -47,7 +49,7 @@ export default function Credentials() {
       <div className="container-x relative grid items-center gap-16 lg:grid-cols-[1fr_1.05fr]">
         <div>
           <span className="chip bg-gold/15 text-gold-soft">Certified, not just qualified</span>
-          <h2 className="h-section mt-5">Taught by <span className="text-gradient-gold">Ijazah-certified</span> tutors.</h2>
+          <h2 className="h-section mt-5">Taught by <span className="text-gradient-gold whitespace-nowrap">Ijazah-certified</span> tutors.</h2>
           <p className="mt-6 max-w-[48ch] text-lg text-white/70">
             An ijazah is a licence to teach the Quran, granted by a teacher who holds one, in an unbroken chain going back to the Prophet <Saw />. When you learn with QTV, you join that chain.
           </p>
@@ -67,12 +69,13 @@ export default function Credentials() {
         </div>
 
         {/* Sanad chain */}
-        <div className="chain relative">
-          <span className="chain-line absolute bottom-8 left-[27px] top-8 w-[3px] origin-top rounded bg-[linear-gradient(#c9a54a,#7c3aed,#f472b6)]" />
-          <ol className="space-y-4">
+        <div className="chain">
+          {/* Every row: 1px border + 1rem padding, then a 56px circle, so circle centres sit at 1px + 1rem + 28px. */}
+          <ol className="relative space-y-4">
+            <li aria-hidden className="chain-line absolute m-0 bottom-[44px] left-[calc(1rem+29px)] top-[44px] w-[3px] -translate-x-1/2 origin-top rounded bg-[linear-gradient(#c9a54a,#7c3aed,#f472b6)]" />
             {chain.map((c) => (
-              <li key={c.k} className={`chain-node relative flex items-center gap-5 rounded-2xl p-4 pl-3 ${c.you ? "glass border-gold/60" : ""}`}>
-                <span className={`relative z-10 grid h-14 w-14 shrink-0 place-items-center rounded-full border-2 ${c.you ? "border-gold bg-gold text-night" : "border-gold/60 bg-[#08130f] text-gold"}`}>
+              <li key={c.k} className={`chain-node relative grid grid-cols-[56px_1fr] items-center gap-5 rounded-2xl border p-4 ${c.you ? "glass border-gold/60" : "border-transparent"}`}>
+                <span className={`chain-dot relative z-10 grid h-14 w-14 place-items-center rounded-full border-2 ${c.you ? "border-gold bg-gold text-night" : "border-gold/60 bg-[#08130f] text-gold"}`}>
                   {c.you ? "★" : "✦"}
                 </span>
                 <span>

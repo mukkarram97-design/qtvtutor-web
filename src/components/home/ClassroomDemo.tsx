@@ -78,7 +78,7 @@ export default function ClassroomDemo() {
                 <span className="grid h-11 w-11 place-items-center rounded-xl bg-[linear-gradient(135deg,#1d9a74,#7c3aed)] font-display text-lg">A</span>
                 <span><span className="block font-semibold leading-tight">Aisha’s classroom</span><span className="text-sm text-white/55">Student portal</span></span>
               </div>
-              <button className="btn btn-violet mt-6 w-full py-3 text-[0.95rem]" tabIndex={-1}>+ Book extra class</button>
+              <button className="btn btn-violet mt-6 w-full py-3 text-[0.95rem]" tabIndex={-1} aria-hidden>+ Book extra class</button>
               <nav className="mt-6 space-y-1" aria-hidden>
                 {nav.map((n) => (
                   <span key={n.label} className={`flex items-center gap-3 rounded-lg px-3 py-2.5 text-[0.95rem] ${n.active ? "bg-white text-night font-semibold" : "text-white/65"}`}>
@@ -111,7 +111,7 @@ export default function ClassroomDemo() {
                 {kpis.map((k) => (
                   <div key={k.label} className="rounded-xl border border-white/[0.08] bg-white/[0.03] p-4 md:p-5">
                     <p className="text-sm text-white/55">{k.label}</p>
-                    <p className="mt-2 flex items-baseline gap-2"><span className="font-display text-3xl md:text-4xl"><span data-kpi={k.value}>{k.value}</span>{k.suffix}</span><span className="text-sm font-semibold text-emerald-300">{k.delta}</span></p>
+                    <p className="mt-2 flex flex-wrap items-baseline gap-x-2"><span className="font-display text-[1.75rem] sm:text-3xl md:text-4xl"><span data-kpi={k.value}>{k.value}</span>{k.suffix}</span><span className="text-sm font-semibold text-emerald-300">{k.delta}</span></p>
                   </div>
                 ))}
               </div>
@@ -119,12 +119,12 @@ export default function ClassroomDemo() {
               <div className="mt-6 overflow-hidden rounded-xl border border-white/[0.08]">
                 <div className="hidden grid-cols-[2fr_1fr_1fr_1.3fr] px-5 py-3 text-sm text-white/45 md:grid"><span>Course</span><span>Status</span><span>Next class</span><span>Progress</span></div>
                 {rows.map((r) => (
-                  <div key={r.course} className="row grid grid-cols-[1fr_auto] items-center gap-4 border-t border-white/[0.06] px-5 py-4 md:grid-cols-[2fr_1fr_1fr_1.3fr]">
-                    <div className="flex items-center gap-4">
-                      <span className={`arabic grid h-12 w-16 shrink-0 place-items-center rounded-lg bg-gradient-to-br ${r.grad} text-xl text-white`}>{r.ar}</span>
+                  <div key={r.course} className="row grid grid-cols-1 gap-2 border-t border-white/[0.06] px-4 py-4 md:grid-cols-[2fr_1fr_1fr_1.3fr] md:items-center md:gap-4 md:px-5">
+                    <div className="flex items-center gap-3 md:gap-4">
+                      <span className={`arabic grid h-11 w-12 shrink-0 md:h-12 md:w-16 place-items-center rounded-lg bg-gradient-to-br ${r.grad} text-xl text-white`}>{r.ar}</span>
                       <span><span className="block font-semibold">{r.course}</span><span className="text-sm text-white/50">{r.sub}</span></span>
                     </div>
-                    <span><span className={`chip ${r.tone}`}>{r.status}</span></span>
+                    <span className="pl-[60px] md:pl-0"><span className={`chip ${r.tone}`}>{r.status}</span></span>
                     <span className="hidden text-white/75 md:block">{r.next}</span>
                     <span className="hidden items-center gap-3 md:flex">
                       <span className="h-2 flex-1 overflow-hidden rounded bg-white/10"><span className="bar-fill block h-full origin-left rounded bg-[linear-gradient(90deg,#1d9a74,#7c3aed,#f472b6)]" style={{ width: `${r.progress}%` }} /></span>
@@ -138,7 +138,7 @@ export default function ClassroomDemo() {
         </div>
 
         {/* Floating glass cards */}
-        <div className="fly-top glass-dark absolute right-[2%] top-[-28px] hidden items-center gap-3 rounded-xl px-5 py-3.5 text-white shadow-2xl md:flex">
+        <div className="fly-top glass-dark absolute right-[2%] top-[-28px] hidden items-center gap-3 rounded-xl px-5 py-3.5 text-white shadow-2xl lg:flex">
           <span className="h-2.5 w-2.5 animate-pulse rounded-full bg-emerald" />
           <span><span className="block font-semibold">Class starts in 5 minutes</span><span className="text-sm text-white/60">Hifz with Ustadh Bilal</span></span>
         </div>
@@ -166,10 +166,10 @@ export default function ClassroomDemo() {
           <p className="text-sm text-mist">memorised</p>
         </div>
 
-        <div className="relative z-10 mx-auto -mt-7 flex w-max items-center gap-4 rounded-xl border border-white/70 bg-white/85 px-5 py-3 shadow-xl backdrop-blur">
+        <div className="relative z-10 mx-auto -mt-7 flex w-max items-center gap-4 rounded-xl border border-white/70 bg-white/85 px-5 py-1 shadow-xl backdrop-blur">
           <span className="flex items-center gap-2 font-semibold text-night"><span className="h-2.5 w-2.5 animate-pulse rounded-full bg-emerald" />Live demo</span>
           <span className="h-5 w-px bg-night/15" />
-          <Link href="/free-trial" className="font-semibold text-violet hover:underline">Try it free</Link>
+          <Link href="/free-trial" className="inline-flex min-h-11 items-center font-semibold text-violet hover:underline">Try it free</Link>
         </div>
       </div>
     </section>

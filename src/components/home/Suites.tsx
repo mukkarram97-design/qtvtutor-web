@@ -58,7 +58,7 @@ export default function Suites() {
           </span>
           {suites.map((s) => (
             <article key={s.title} className="suite-card tilt group overflow-hidden rounded-[24px] border border-night/10 bg-white shadow-[0_40px_80px_-50px_rgba(12,46,37,.5)]">
-              <div className={`relative h-[340px] overflow-hidden md:h-[400px] ${s.device === "laptop" ? "bg-[radial-gradient(ellipse_at_50%_80%,#d9f2e8,transparent_70%)]" : "bg-[radial-gradient(ellipse_at_50%_80%,#ede4ff,transparent_70%)]"}`}>
+              <div className={`relative h-[230px] overflow-hidden sm:h-[340px] md:h-[400px] ${s.device === "laptop" ? "bg-[radial-gradient(ellipse_at_50%_80%,#d9f2e8,transparent_70%)]" : "bg-[radial-gradient(ellipse_at_50%_80%,#ede4ff,transparent_70%)]"}`}>
                 <div className="device absolute inset-x-6 bottom-6">
                   {s.device === "laptop" ? (
                     <Laptop><StudentScreen /></Laptop>
@@ -72,7 +72,7 @@ export default function Suites() {
               </div>
               <div className="p-8 md:p-10">
                 <span className={`chip ${s.tone}`}>{s.tag}</span>
-                <h3 className="mt-5 text-4xl text-night md:text-5xl">{s.title}</h3>
+                <h3 className="mt-5 text-[clamp(2.25rem,1.6rem+2.6vw,3rem)] text-night">{s.title}</h3>
                 <p className={`mt-3 text-xl font-semibold ${s.leadTone}`}>{s.lead}</p>
                 <p className="mt-4 text-mist">{s.text}</p>
                 <ul className="mt-6 space-y-3">
@@ -82,7 +82,7 @@ export default function Suites() {
                     </li>
                   ))}
                 </ul>
-                <Link href={s.href} className="mt-8 inline-flex items-center gap-2 text-lg font-semibold text-emerald hover:gap-3 transition-all">{s.cta} <span aria-hidden>→</span></Link>
+                <Link href={s.href} className="mt-8 inline-flex min-h-11 items-center gap-2 text-lg font-semibold text-emerald hover:gap-3 transition-all">{s.cta} <span aria-hidden>→</span></Link>
               </div>
             </article>
           ))}
@@ -91,7 +91,7 @@ export default function Suites() {
         <article className="teacher mt-8 grid items-center gap-10 overflow-hidden rounded-[24px] bg-night p-8 text-white md:grid-cols-[1fr_1.1fr] md:p-12">
           <div>
             <span className="chip bg-rose/20 text-rose">For tutors</span>
-            <h3 className="mt-5 text-4xl md:text-5xl">Teacher Suite</h3>
+            <h3 className="mt-5 text-[clamp(2.25rem,1.6rem+2.6vw,3rem)]">Teacher Suite</h3>
             <p className="mt-3 text-xl font-semibold text-gold-soft">Teach the way you would in the masjid.</p>
             <p className="mt-4 max-w-[48ch] text-white/70">Highlight words on a shared Mushaf, mark Tajweed mistakes as they happen and send each student’s report in one tap.</p>
             <Link href="/contact?topic=careers" className="btn btn-primary mt-8">Become a QTV tutor</Link>

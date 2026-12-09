@@ -11,7 +11,7 @@ export default function FinalCTA() {
       <div className="container-x relative grid gap-14 lg:grid-cols-[0.9fr_1.2fr] lg:items-center">
         <div>
           <p className="arabic text-5xl text-gold md:text-6xl">وَلَقَدْ يَسَّرْنَا الْقُرْآنَ</p>
-          <p className="mt-3 text-sm text-gold-soft/80">“And We have certainly made the Quran easy to remember.” Al-Qamar 54:17</p>
+          <p className="mt-3 text-base text-gold-soft/80 lg:text-sm">“And We have certainly made the Quran easy to remember.” Al-Qamar 54:17</p>
           <h2 className="h-section mt-10">Start with <span className="text-gradient-gold">3 free classes.</span></h2>
           <p className="mt-5 max-w-[42ch] text-lg text-white/75">Answer five quick questions. We’ll recommend the right course and tutor, then book your free classes at a time that suits you.</p>
           <ul className="mt-8 space-y-3 text-white/85">

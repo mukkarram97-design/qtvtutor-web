@@ -55,7 +55,7 @@ export default function TrialForm({ dark = false }: { dark?: boolean }) {
             </select>
           </Field>
           <button disabled={loading} className="btn btn-primary mt-2 sm:col-span-2">{loading ? "Sending…" : "Get my 3 free classes"}</button>
-          <p className={`text-xs sm:col-span-2 ${dark ? "text-white/50" : "text-mist"}`}>We’ll only use your details to arrange your classes. No payment needed for the 3 free classes.</p>
+          <p className={`text-base sm:col-span-2 lg:text-sm ${dark ? "text-white/50" : "text-mist"}`}>We’ll only use your details to arrange your classes. No payment needed for the 3 free classes.</p>
         </motion.form>
       )}
     </AnimatePresence>
@@ -63,5 +63,5 @@ export default function TrialForm({ dark = false }: { dark?: boolean }) {
 }
 
 function Field({ label, className, children }: { label: string; className: string; children: React.ReactNode }) {
-  return <label className={`grid gap-1.5 text-sm font-medium ${className}`}>{label}{children}</label>;
+  return <label className={`grid gap-1.5 text-base font-medium lg:text-sm ${className}`}>{label}{children}</label>;
 }
