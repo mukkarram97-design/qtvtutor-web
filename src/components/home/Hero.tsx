@@ -21,7 +21,11 @@ export default function Hero() {
       return;
     }
 
-    const tl = gsap.timeline({ defaults: { ease: "expo.out" } });
+    // Wait for the homepage splash (if any) before playing the intro.
+    const tl = gsap.timeline({ defaults: { ease: "expo.out" }, paused: true });
+    const splashActive = !!document.querySelector("[data-splash]") && !(window as unknown as { __qtvSplashDone?: boolean }).__qtvSplashDone;
+    const play = () => tl.play();
+    if (splashActive) window.addEventListener("qtv:splash-done", play, { once: true }); else tl.play();
     tl.fromTo(q(".iqra-text"), { strokeDashoffset: 1400 }, { strokeDashoffset: 0, duration: 2.4, ease: "power2.inOut" })
       .to(q(".iqra-text"), { attr: { "fill-opacity": 1 }, duration: 1.2 }, "-=0.8")
       .from(q(".hero-star"), { scale: 0.5, rotate: -90, opacity: 0, duration: 2.2 }, 0)
@@ -49,7 +53,7 @@ export default function Hero() {
       .to(q(".hero-star"), { scale: 10, rotate: 180, ease: "power1.in" }, 0)
       .to(q(".hero-veil"), { opacity: 1, ease: "power1.in" }, 0.6);
 
-    return () => window.removeEventListener("mousemove", onMove);
+    return () => { window.removeEventListener("mousemove", onMove); window.removeEventListener("qtv:splash-done", play); };
   }, { scope: root });
 
   return (
@@ -112,7 +116,7 @@ export default function Hero() {
           One-to-one classes with certified tutors for children, adults and sisters. Qaida, Tajweed, Hifz and Arabic, in your time zone.
         </p>
         <div className="hero-fade mt-9 flex flex-wrap gap-3">
-          <Link href="/free-trial" className="btn btn-primary shine text-lg">Book a free trial class</Link>
+          <Link href="/free-trial" className="btn btn-primary shine text-lg">Get 3 free classes</Link>
           <Link href="#classroom" className="btn glass text-lg text-white hover:bg-white/15">See the classroom</Link>
         </div>
       </div>

@@ -43,6 +43,16 @@ Rules:
 - Arabic text always uses `.arabic` (Amiri, rtl). Double-check diacritics on any Quranic text you add — and give surah:ayah references.
 - CTA wording is consistent: "Book a free trial" → form button "Book my free trial" → success "Request received."
 
+## Lead capture (v3)
+- Offer everywhere: **3 free trial classes** (+ free level check). Confirm this matches what admissions actually offers.
+- `components/lead/AssessmentWizard.tsx`: 5-step form (who, age/level, goals, schedule/teacher, contact) → course recommendation → "Confirm on WhatsApp" with answers pre-filled. Saves progress in localStorage. Used on /free-trial and the homepage final section (#assessment).
+- `components/ui/TrialForm.tsx`: short form for course and contact pages, same WhatsApp handoff.
+- Both POST to `src/app/api/lead/route.ts` (STUB: logs only). Connect email/Sheet/CRM + Turnstile there.
+- `OfferCTA` = informative CTA (what's included). `StickyCTA` = slim bar after the hero; hides near any `[data-lead-form]`; dismissible per session.
+- Nav: full-width at top, floats into a liquid-glass pill on scroll (`.nav-glass`, animated rim, `layoutId="nav-liquid"` hover).
+- Splash: `components/splash/Splash.tsx`, homepage only, about 3s, skippable; Hero waits for the `qtv:splash-done` event. Route loader: `app/loading.tsx`.
+- Credentials fold: Ijazah seal + sanad chain + Trustpilot link. Only add claims you can prove. No star rating is shown until you add the real Trustpilot score.
+
 ## Ustadh AI (Quran agent)
 - UI: `components/agent/UstadhAgent.tsx` + custom mark `UstadhIcon.tsx`. Mounted in layout.tsx on every page.
 - Backend: `src/app/api/agent/route.ts` is a STUB with an Anthropic SDK example and the system prompt.

@@ -1,7 +1,7 @@
 "use client";
 import { useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
-import { audiences } from "@/lib/site";
+import { audiences, site } from "@/lib/site";
 
 const countries = ["United Kingdom", "United States", "Canada", "Australia", "Pakistan", "France", "Germany", "UAE", "Saudi Arabia", "Oman", "Other"];
 
@@ -9,14 +9,14 @@ const countries = ["United Kingdom", "United States", "Canada", "Australia", "Pa
 export default function TrialForm({ dark = false }: { dark?: boolean }) {
   const [sent, setSent] = useState(false);
   const [loading, setLoading] = useState(false);
+  const [wa, setWa] = useState(site.whatsapp);
 
   async function onSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
     setLoading(true);
     const data = Object.fromEntries(new FormData(e.currentTarget));
-    // TODO: POST to /api/register (create route handler) — keep reCAPTCHA/Turnstile there.
-    console.log("free trial request", data);
-    await new Promise((r) => setTimeout(r, 700));
+    try { await fetch("/api/lead", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ ...data, source: "quick-form" }) }); } catch {}
+    setWa(`${site.whatsapp}?text=${encodeURIComponent(`As-salamu alaykum QTV Tutor! I'd like my 3 free trial classes.\nName: ${data.name}\nLearner: ${data.for}\nTeacher: ${data.teacher}\nCountry: ${data.country}`)}`);
     setLoading(false);
     setSent(true);
   }
@@ -28,10 +28,11 @@ export default function TrialForm({ dark = false }: { dark?: boolean }) {
         <motion.div key="ok" initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} className={`rounded-[24px] p-8 ${dark ? "bg-white/5 text-white" : "bg-white"}`} role="status">
           <p className="arabic text-4xl text-gold">جَزَاكَ ٱللَّٰهُ خَيْرًا</p>
           <p className="mt-4 font-display text-3xl">Request received.</p>
-          <p className={`mt-2 ${dark ? "text-white/70" : "text-mist"}`}>Our team will message you on WhatsApp within a few hours to book your free assessment.</p>
+          <p className={`mt-2 ${dark ? "text-white/70" : "text-mist"}`}>Send your details to admissions on WhatsApp to confirm your 3 free classes.</p>
+          <a href={wa} target="_blank" rel="noopener" className="btn mt-5 w-full bg-[#25D366] text-white hover:brightness-95">Confirm on WhatsApp</a>
         </motion.div>
       ) : (
-        <motion.form key="form" exit={{ opacity: 0 }} onSubmit={onSubmit} className="grid gap-4 sm:grid-cols-2">
+        <motion.form key="form" data-lead-form exit={{ opacity: 0 }} onSubmit={onSubmit} className="grid gap-4 sm:grid-cols-2">
           <Field label="Your name" className={label}><input required name="name" autoComplete="name" className="field" /></Field>
           <Field label="Email" className={label}><input required type="email" name="email" autoComplete="email" className="field" /></Field>
           <Field label="WhatsApp number" className={label}><input required type="tel" name="whatsapp" autoComplete="tel" placeholder="+44 7…" className="field" /></Field>
@@ -53,8 +54,8 @@ export default function TrialForm({ dark = false }: { dark?: boolean }) {
               <option value="male">Male teacher</option>
             </select>
           </Field>
-          <button disabled={loading} className="btn btn-primary mt-2 sm:col-span-2">{loading ? "Sending…" : "Book my free trial"}</button>
-          <p className={`text-xs sm:col-span-2 ${dark ? "text-white/50" : "text-mist"}`}>We’ll only use your details to arrange your classes. No payment needed for the trial.</p>
+          <button disabled={loading} className="btn btn-primary mt-2 sm:col-span-2">{loading ? "Sending…" : "Get my 3 free classes"}</button>
+          <p className={`text-xs sm:col-span-2 ${dark ? "text-white/50" : "text-mist"}`}>We’ll only use your details to arrange your classes. No payment needed for the 3 free classes.</p>
         </motion.form>
       )}
     </AnimatePresence>

@@ -1,25 +1,24 @@
 import type { Metadata } from "next";
 import PageHero from "@/components/ui/PageHero";
-import TrialForm from "@/components/ui/TrialForm";
-import { steps } from "@/lib/site";
+import AssessmentWizard from "@/components/lead/AssessmentWizard";
 
-export const metadata: Metadata = { title: "Book a free trial class" };
+export const metadata: Metadata = { title: "Get 3 free trial classes", description: "Answer five quick questions and book 3 free one-to-one Quran classes. Female tutors available." };
 
 export default function FreeTrialPage() {
   return (
     <>
-      <PageHero arabic="ابدأ" title="Book your free trial." lede="Takes a minute. A senior mentor will assess the level, then you choose a schedule." />
-      <section className="bg-sage py-20 md:py-28">
-        <div className="container-x grid gap-14 md:grid-cols-[1.3fr_1fr]">
-          <div className="rounded-[28px] bg-white p-7 md:p-10"><TrialForm /></div>
-          <ol className="space-y-8">
-            {steps.map((s, i) => (
-              <li key={s.title} className="flex gap-5">
-                <span className="grid h-12 w-12 shrink-0 place-items-center rounded-full bg-night font-display text-xl text-gold">{i + 1}</span>
-                <div><p className="font-display text-2xl text-night">{s.title}</p><p className="text-mist">{s.text}</p></div>
-              </li>
+      <PageHero arabic="ابدأ" title="Get your 3 free classes." lede="Five quick questions, about a minute. A senior mentor checks your level, then you learn with your tutor for three classes, free." />
+      <section className="bg-sage py-16 md:py-24">
+        <div className="container-x grid gap-12 lg:grid-cols-[1.4fr_1fr]">
+          <div data-lead-form className="rounded-[24px] bg-white p-6 shadow-[0_40px_80px_-50px_rgba(12,46,37,.5)] md:p-10"><AssessmentWizard /></div>
+          <aside className="space-y-4 lg:sticky lg:top-28 lg:self-start">
+            {[["1", "Free level check", "A senior mentor assesses reading and Tajweed."], ["2", "3 live classes", "One-to-one, 30 minutes each, with your tutor."], ["3", "Your plan", "Keep going only if you’re happy. Pay monthly."]].map(([n, h, p]) => (
+              <div key={n} className="flex gap-4 rounded-2xl border border-night/10 bg-white p-5">
+                <span className="grid h-11 w-11 shrink-0 place-items-center rounded-lg bg-night font-display text-lg text-gold">{n}</span>
+                <span><span className="block font-display text-xl text-night">{h}</span><span className="text-mist">{p}</span></span>
+              </div>
             ))}
-          </ol>
+          </aside>
         </div>
       </section>
     </>

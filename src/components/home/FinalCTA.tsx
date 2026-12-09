@@ -1,18 +1,27 @@
-import TrialForm from "@/components/ui/TrialForm";
+import AssessmentWizard from "@/components/lead/AssessmentWizard";
 
 export default function FinalCTA() {
   return (
-    <section className="relative overflow-hidden bg-night py-24 text-white md:py-32">
-      <div className="pattern-girih absolute inset-0 opacity-70" />
-      <div className="container-x relative grid gap-14 md:grid-cols-[1fr_1.1fr] md:items-center">
+    <section id="assessment" className="relative overflow-hidden bg-night py-24 text-white md:py-32">
+      <div className="pointer-events-none absolute inset-0">
+        <div className="blob absolute -left-[10%] top-[10%] h-[45vw] w-[45vw] bg-emerald/40" />
+        <div className="blob absolute right-[-10%] bottom-[-20%] h-[45vw] w-[45vw] bg-violet/35 [animation-delay:-7s]" />
+      </div>
+      <div className="pattern-girih absolute inset-0 opacity-60" />
+      <div className="container-x relative grid gap-14 lg:grid-cols-[0.9fr_1.2fr] lg:items-center">
         <div>
           <p className="arabic text-5xl text-gold md:text-6xl">وَلَقَدْ يَسَّرْنَا الْقُرْآنَ</p>
           <p className="mt-3 text-sm text-gold-soft/80">“And We have certainly made the Quran easy to remember.” Al-Qamar 54:17</p>
-          <h2 className="mt-10 h-section">Your first class is free.</h2>
-          <p className="mt-4 max-w-[42ch] text-white/70">Tell us who is learning. A senior mentor will assess the level and book a trial class at a time that suits you.</p>
+          <h2 className="h-section mt-10">Start with <span className="text-gradient-gold">3 free classes.</span></h2>
+          <p className="mt-5 max-w-[42ch] text-lg text-white/75">Answer five quick questions. We’ll recommend the right course and tutor, then book your free classes at a time that suits you.</p>
+          <ul className="mt-8 space-y-3 text-white/85">
+            {["Free level check by a senior mentor", "Female tutors on request", "No card, no commitment"].map((x) => (
+              <li key={x} className="flex items-center gap-3"><span className="grid h-6 w-6 place-items-center rounded-md bg-gold text-sm text-night">✓</span>{x}</li>
+            ))}
+          </ul>
         </div>
-        <div className="rounded-[28px] border border-white/10 bg-white/[0.04] p-6 backdrop-blur md:p-9">
-          <TrialForm dark />
+        <div data-lead-form className="rounded-[24px] border border-white/15 bg-white/[0.06] p-6 shadow-[0_40px_80px_-30px_rgba(0,0,0,.6)] backdrop-blur-2xl md:p-9">
+          <AssessmentWizard dark />
         </div>
       </div>
     </section>

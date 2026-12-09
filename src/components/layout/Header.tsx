@@ -13,6 +13,7 @@ export default function Header() {
   const [tab, setTab] = useState<Audience>("children");
   const [scrolled, setScrolled] = useState(false);
   const [mobile, setMobile] = useState(false);
+  const [hover, setHover] = useState<string | null>(null);
   const closeTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   useEffect(() => {
@@ -47,27 +48,36 @@ export default function Header() {
         </div>
       </div>
 
-      <div className={`transition-colors duration-500 ${solid ? "bg-night/95 shadow-[0_1px_0_rgba(201,165,74,.25)] backdrop-blur-md" : "bg-transparent"}`}>
-        <div className="container-x flex h-[72px] items-center gap-8 text-white">
+      {/* Bar: full-width at top, detaches into a floating liquid-glass pill on scroll */}
+      <div className={`transition-[padding] duration-700 ease-[cubic-bezier(.22,1,.36,1)] ${scrolled ? "px-3 pt-3" : "px-0 pt-0"}`}>
+        <div
+          className={`nav-shell relative mx-auto transition-all duration-700 ease-[cubic-bezier(.22,1,.36,1)] ${
+            scrolled
+              ? "max-w-[1180px] rounded-2xl nav-glass"
+              : `max-w-[100vw] rounded-none ${open ? "bg-night/95 backdrop-blur-md" : "bg-transparent"}`
+          }`}
+        >
+        {scrolled && <span aria-hidden className="nav-liquid pointer-events-none absolute inset-0 overflow-hidden rounded-2xl"><span /></span>}
+        <div className={`relative flex items-center gap-8 text-white transition-all duration-700 ${scrolled ? "h-[64px] px-4 md:px-5" : "container-x h-[76px]"}`}>
           <Link href="/" aria-label="QTV Tutor home" onClick={() => setOpen(null)}>
-            <Logo className="h-10 rounded-lg bg-white/95 px-3 py-2" />
+            <Logo className={`rounded-lg bg-white/95 px-3 py-2 transition-all duration-500 ${scrolled ? "h-9" : "h-11"}`} />
           </Link>
 
-          <nav className="hidden flex-1 items-center gap-1 lg:flex" aria-label="Main">
-            <NavTrigger label="Courses" active={open === "courses"} onEnter={() => enter("courses")} onToggle={() => setOpen(open === "courses" ? null : "courses")} />
-            <NavTrigger label="Discover" active={open === "discover"} onEnter={() => enter("discover")} onToggle={() => setOpen(open === "discover" ? null : "discover")} />
-            <NavLink href="/fees" onEnter={() => setOpen(null)}>Fees</NavLink>
-            <NavLink href="/faq" onEnter={() => setOpen(null)}>FAQs</NavLink>
-            <NavLink href="/contact" onEnter={() => setOpen(null)}>Contact</NavLink>
+          <nav className="hidden flex-1 items-center justify-center gap-0.5 lg:flex" aria-label="Main" onMouseLeave={() => setHover(null)}>
+            <NavTrigger label="Courses" hover={hover} setHover={setHover} active={open === "courses"} onEnter={() => enter("courses")} onToggle={() => setOpen(open === "courses" ? null : "courses")} />
+            <NavTrigger label="Discover" hover={hover} setHover={setHover} active={open === "discover"} onEnter={() => enter("discover")} onToggle={() => setOpen(open === "discover" ? null : "discover")} />
+            <NavLink href="/fees" label="Fees" hover={hover} setHover={setHover} onEnter={() => setOpen(null)} />
+            <NavLink href="/faq" label="FAQs" hover={hover} setHover={setHover} onEnter={() => setOpen(null)} />
+            <NavLink href="/contact" label="Contact" hover={hover} setHover={setHover} onEnter={() => setOpen(null)} />
           </nav>
 
           <div className="ml-auto hidden items-center gap-3 lg:flex">
             <a href={site.studentLogin} className="px-3 py-2 text-sm text-white/80 hover:text-gold">Student login</a>
-            <Link href="/free-trial" className="btn btn-primary">Book a free trial</Link>
+            <Link href="/free-trial" className="btn btn-primary shine py-3">Get 3 free classes</Link>
           </div>
 
           <button
-            className="ml-auto grid h-11 w-11 place-items-center rounded-full border border-white/20 lg:hidden"
+            className="ml-auto grid h-11 w-11 place-items-center rounded-[10px] border border-white/20 lg:hidden"
             aria-label={mobile ? "Close menu" : "Open menu"}
             aria-expanded={mobile}
             onClick={() => setMobile(!mobile)}
@@ -79,7 +89,8 @@ export default function Header() {
           </button>
         </div>
 
-        {/* ───────── Mega menu ───────── */}
+        </div>
+        {/* ───────── Mega menu (floats under the bar) ───────── */}
         <AnimatePresence>
           {open && (
             <motion.div
@@ -88,12 +99,12 @@ export default function Header() {
               animate={{ opacity: 1, y: 0, clipPath: "inset(0 0 0% 0)" }}
               exit={{ opacity: 0, y: -8, clipPath: "inset(0 0 100% 0)" }}
               transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
-              className="absolute inset-x-0 hidden border-t border-gold/20 bg-night text-white shadow-2xl lg:block"
+              className={`absolute left-1/2 hidden w-[min(1180px,calc(100vw-24px))] -translate-x-1/2 overflow-hidden border border-white/10 bg-night/95 text-white shadow-[0_40px_80px_-20px_rgba(0,0,0,.6)] backdrop-blur-2xl lg:block ${scrolled ? "mt-2 rounded-2xl" : "rounded-b-2xl"}`}
               onMouseEnter={() => enter(open)}
             >
               <div className="pattern-girih pointer-events-none absolute inset-0 opacity-60" />
               {open === "courses" ? (
-                <div className="container-x relative grid grid-cols-[220px_1fr_300px] gap-10 py-10">
+                <div className="relative grid grid-cols-[220px_1fr_300px] gap-10 p-8">
                   <ul className="space-y-1" role="tablist" aria-label="Course categories">
                     {audiences.map((a) => (
                       <li key={a.id}>
@@ -148,7 +159,7 @@ export default function Header() {
                   </div>
                 </div>
               ) : (
-                <div className="container-x relative grid grid-cols-3 gap-4 py-10">
+                <div className="relative grid grid-cols-3 gap-4 p-8">
                   {nav.discover.map((d) => (
                     <Link key={d.label} href={d.href} onClick={() => setOpen(null)} className="group rounded-xl border border-white/10 p-5 transition hover:border-gold/50 hover:bg-white/5">
                       <span className="block font-display text-xl group-hover:text-gold">{d.label}</span>
@@ -169,7 +180,7 @@ export default function Header() {
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            className="fixed inset-0 top-[72px] z-40 overflow-y-auto bg-night px-5 pb-10 pt-4 text-white lg:hidden"
+            className="fixed inset-0 z-40 overflow-y-auto bg-night px-5 pb-10 pt-28 text-white lg:hidden"
           >
             <MobileGroup title="Courses">
               {audiences.map((a) => (
@@ -189,7 +200,7 @@ export default function Header() {
             {[["Fees", "/fees"], ["FAQs", "/faq"], ["Contact", "/contact"]].map(([l, h]) => (
               <Link key={h} href={h} onClick={() => setMobile(false)} className="block border-b border-white/10 py-4 font-display text-2xl">{l}</Link>
             ))}
-            <Link href="/free-trial" onClick={() => setMobile(false)} className="btn btn-primary mt-8 w-full">Book a free trial</Link>
+            <Link href="/free-trial" onClick={() => setMobile(false)} className="btn btn-primary mt-8 w-full">Get 3 free classes</Link>
             <a href={site.studentLogin} className="btn btn-ghost mt-3 w-full">Student login</a>
           </motion.div>
         )}
@@ -198,14 +209,26 @@ export default function Header() {
   );
 }
 
-function NavTrigger({ label, active, onEnter, onToggle }: { label: string; active: boolean; onEnter: () => void; onToggle: () => void }) {
+type HoverProps = { hover: string | null; setHover: (v: string | null) => void };
+
+/** The liquid pill slides between links with a springy morph. */
+function Liquid({ show }: { show: boolean }) {
+  return show ? (
+    <motion.span layoutId="nav-liquid" transition={{ type: "spring", stiffness: 380, damping: 28, mass: 0.8 }}
+      className="absolute inset-0 -z-10 rounded-[10px] bg-[linear-gradient(135deg,rgba(255,255,255,.16),rgba(255,255,255,.06))] shadow-[inset_0_1px_0_rgba(255,255,255,.25),0_8px_20px_-8px_rgba(124,58,237,.6)]" />
+  ) : null;
+}
+
+function NavTrigger({ label, active, onEnter, onToggle, hover, setHover }: { label: string; active: boolean; onEnter: () => void; onToggle: () => void } & HoverProps) {
   return (
     <button
-      onMouseEnter={onEnter}
+      onMouseEnter={() => { onEnter(); setHover(label); }}
+      onFocus={() => setHover(label)}
       onClick={onToggle}
       aria-expanded={active}
-      className={`flex items-center gap-1.5 rounded-full px-4 py-2 text-[0.95rem] transition ${active ? "text-gold" : "text-white/85 hover:text-white"}`}
+      className={`relative isolate flex items-center gap-1.5 rounded-[10px] px-4 py-2 text-[1rem] transition-colors ${active ? "text-gold" : "text-white/85 hover:text-white"}`}
     >
+      <Liquid show={hover === label} />
       {label}
       <svg width="10" height="10" viewBox="0 0 10 10" className={`transition-transform duration-300 ${active ? "rotate-180" : ""}`} aria-hidden>
         <path d="M1 3l4 4 4-4" stroke="currentColor" fill="none" strokeWidth="1.5" />
@@ -214,10 +237,12 @@ function NavTrigger({ label, active, onEnter, onToggle }: { label: string; activ
   );
 }
 
-function NavLink({ href, children, onEnter }: { href: string; children: React.ReactNode; onEnter: () => void }) {
+function NavLink({ href, label, onEnter, hover, setHover }: { href: string; label: string; onEnter: () => void } & HoverProps) {
   return (
-    <Link href={href} onMouseEnter={onEnter} className="rounded-full px-4 py-2 text-[0.95rem] text-white/85 transition hover:text-white">
-      {children}
+    <Link href={href} onMouseEnter={() => { onEnter(); setHover(label); }} onFocus={() => setHover(label)}
+      className="relative isolate rounded-[10px] px-4 py-2 text-[1rem] text-white/85 transition-colors hover:text-white">
+      <Liquid show={hover === label} />
+      {label}
     </Link>
   );
 }

@@ -41,7 +41,7 @@ export default function HowItWorks() {
           </ol>
         </div>
         <div className="mt-12 text-center">
-          <Link href="/free-trial" className="btn btn-emerald">Start step one — it’s free</Link>
+          <Link href="/free-trial" className="btn btn-emerald">Start my free assessment</Link>
         </div>
       </div>
     </section>

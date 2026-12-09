@@ -76,14 +76,14 @@ export const journey = [
 
 export const steps = [
   { title: "Register", text: "Fill in a short form. It takes under a minute and costs nothing." },
-  { title: "Free assessment", text: "A senior mentor checks your level and recommends a course." },
+  { title: "Free assessment + 3 free classes", text: "A senior mentor checks your level, then you try 3 classes free." },
   { title: "Choose your schedule", text: "Pick days and times. Classes run 24/7 across every time zone." },
 ];
 
 export const features = [
   { title: "Expert mentors", text: "Certified tutors, trained in our own teaching method." },
   { title: "Female teachers", text: "Available for sisters and children on request." },
-  { title: "Free trial classes", text: "Try before you pay. No card needed." },
+  { title: "3 free trial classes", text: "Try before you pay. No card needed." },
   { title: "Lesson recordings", text: "Rewatch any class to revise at your own pace." },
   { title: "Daily progress reports", text: "Parents see what was covered and what's next." },
   { title: "Virtual classroom", text: "Video, audio and a shared Mushaf on any device." },
@@ -109,7 +109,7 @@ export const testimonials = [
 ];
 
 export const faqs = [
-  { q: "How does the free trial work?", a: "Register, and we'll book a free assessment with a senior mentor. They check your level and you take trial classes before choosing a plan." },
+  { q: "How do the 3 free trial classes work?", a: "Answer five quick questions and a senior mentor checks your level for free. You then take 3 one-to-one classes with your tutor, at no cost. Choose a monthly plan only if you're happy." },
   { q: "Do you have female teachers?", a: "Yes. Choose a female tutor when you register — for yourself, your daughters or younger children." },
   { q: "What do I need for classes?", a: "A phone, tablet or computer with internet. Classes run in our virtual classroom or through the QTV Tutor app." },
   { q: "What times are classes available?", a: "Around the clock, 7 days a week. You pick the days and times that suit your time zone." },

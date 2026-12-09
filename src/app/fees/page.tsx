@@ -8,7 +8,7 @@ export const metadata: Metadata = { title: "Fees and plans" };
 export default function FeesPage() {
   return (
     <>
-      <PageHero arabic="الرسوم" title="Simple monthly plans." lede="Pay by the month for the number of days you want. The first classes are free, and you can change plan at any time." />
+      <PageHero arabic="الرسوم" title="Simple monthly plans." lede="Pay by the month for the number of days you want. Your first 3 classes are free, and you can change plan at any time." />
       <section className="bg-sage py-20 md:py-28">
         <div className="container-x">
           <div className="grid gap-5 md:grid-cols-3">
@@ -19,7 +19,7 @@ export default function FeesPage() {
                 <p className={`mt-1 text-sm ${p.featured ? "text-white/60" : "text-mist"}`}>{p.classes} classes a month, 30 minutes each</p>
                 <p className="mt-8 font-display text-5xl">{p.price ? `$${p.price}` : "Ask us"}<span className="text-base opacity-60">{p.price ? " / month" : ""}</span></p>
                 <p className={`mt-3 ${p.featured ? "text-white/70" : "text-mist"}`}>{p.note}</p>
-                <Link href="/free-trial" className={`btn mt-8 ${p.featured ? "btn-primary" : "btn-emerald"}`}>Start with a free trial</Link>
+                <Link href="/free-trial" className={`btn mt-8 ${p.featured ? "btn-primary" : "btn-emerald"}`}>Start with 3 free classes</Link>
               </div>
             ))}
           </div>
