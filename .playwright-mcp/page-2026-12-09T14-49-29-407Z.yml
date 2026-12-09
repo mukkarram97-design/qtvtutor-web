@@ -1,0 +1,859 @@
+- generic [active] [ref=e1]:
+  - banner [ref=e2]:
+    - generic [ref=e4]:
+      - link "0203-002-6366" [ref=e5] [cursor=pointer]:
+        - /url: tel:+442030026366
+        - text: 🇬🇧0203-002-6366
+      - link "1-212-381-1055" [ref=e6] [cursor=pointer]:
+        - /url: tel:+12123811055
+        - text: 🇺🇸1-212-381-1055
+      - link "61-3-8820-5043" [ref=e7] [cursor=pointer]:
+        - /url: tel:+61388205043
+        - text: 🇦🇺61-3-8820-5043
+      - link "021-111-279-111" [ref=e8] [cursor=pointer]:
+        - /url: tel:+9221111279111
+        - text: 🇵🇰021-111-279-111
+    - generic [ref=e11]:
+      - link "QTV Tutor home" [ref=e12] [cursor=pointer]:
+        - /url: /
+        - img "QTV Tutor" [ref=e13]
+      - navigation "Main" [ref=e14]:
+        - button "Courses" [ref=e15]
+        - button "Discover" [ref=e18]
+        - link "Fees" [ref=e21] [cursor=pointer]:
+          - /url: /fees
+        - link "FAQs" [ref=e22] [cursor=pointer]:
+          - /url: /faq
+        - link "Contact" [ref=e23] [cursor=pointer]:
+          - /url: /contact
+      - generic [ref=e24]:
+        - link "Student login" [ref=e25] [cursor=pointer]:
+          - /url: https://www.qtvtutor.com/
+        - link "Get 3 free classes" [ref=e26] [cursor=pointer]:
+          - /url: /free-trial
+  - main [ref=e27]:
+    - status "Loading QTV Tutor" [ref=e28]:
+      - generic [ref=e35]:
+        - img "Bismillah ir-Rahman ir-Raheem" [ref=e42]:
+          - generic [ref=e43]: بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ
+        - paragraph [ref=e47]:
+          - generic [ref=e48]: Preparing your classroom
+          - generic [ref=e49]: 0%
+      - button "Skip" [ref=e50]
+    - generic [ref=e52]:
+      - generic:
+        - img "Iqra — Read":
+          - generic: اقْرَأْ
+        - paragraph: "Iqra: “Read.” The first word revealed."
+      - generic:
+        - generic:
+          - paragraph: Live class now
+          - paragraph: Surah Al-Mulk with Ustadha Amina
+        - generic:
+          - paragraph: Tajweed accuracy
+          - paragraph: 92%
+        - generic:
+          - paragraph: Hifz streak
+          - paragraph: 27 days 🔥
+        - generic:
+          - paragraph: Female tutors available
+          - paragraph: For sisters and children
+      - generic [ref=e62]:
+        - heading "Learn the Quran live, from home." [level=1] [ref=e63]:
+          - generic [ref=e64]: Learn the
+          - generic [ref=e66]: Quran live,
+          - generic [ref=e68]: from home.
+        - paragraph [ref=e70]: One-to-one classes with certified tutors for children, adults and sisters. Qaida, Tajweed, Hifz and Arabic, in your time zone.
+        - generic [ref=e71]:
+          - link "Get 3 free classes" [ref=e72] [cursor=pointer]:
+            - /url: /free-trial
+          - link "See the classroom" [ref=e73] [cursor=pointer]:
+            - /url: "#classroom"
+    - generic [ref=e74]:
+      - generic [ref=e75]:
+        - generic [ref=e76]: The QTV Classroom
+        - heading "Everything a student needs, on one screen." [level=2] [ref=e77]
+        - paragraph [ref=e78]: Join live classes, read from the Mushaf with your tutor, practise Tajweed and track every ayah you memorise. On web, iPhone and Android.
+      - generic [ref=e79]:
+        - generic [ref=e81]:
+          - complementary [ref=e82]:
+            - generic [ref=e83]:
+              - generic [ref=e84]: A
+              - generic [ref=e85]:
+                - generic [ref=e86]: Aisha’s classroom
+                - text: Student portal
+            - button "+ Book extra class" [ref=e87]
+            - navigation [aria-hidden] [ref=e88]:
+              - generic [ref=e89]: Dashboard
+              - generic [ref=e92]: My classes
+              - generic [ref=e95]: Quran reader
+              - generic [ref=e98]: Tajweed lab
+              - generic [ref=e101]: Hifz tracker
+              - generic [ref=e104]: Reports
+            - generic [ref=e107]:
+              - paragraph [ref=e108]: QTV Tutor app
+              - paragraph [ref=e109]: Same classroom on iPhone and Android
+          - generic [aria-hidden] [ref=e110]:
+            - generic [ref=e111]: Search surahs, lessons, notes…
+            - generic [ref=e116]:
+              - generic [ref=e117]:
+                - paragraph [ref=e118]: My classes
+                - paragraph [ref=e119]: Your courses, tutors and progress
+              - generic [ref=e120]:
+                - generic [ref=e121]: Schedule
+                - generic [ref=e122]: ● Join live class
+            - generic [ref=e123]:
+              - generic [ref=e124]:
+                - paragraph [ref=e125]: Classes this month
+                - paragraph [ref=e126]:
+                  - generic [ref=e127]: "18"
+                  - generic [ref=e128]: "+4"
+              - generic [ref=e129]:
+                - paragraph [ref=e130]: Tajweed accuracy
+                - paragraph [ref=e131]:
+                  - generic [ref=e132]: 92%
+                  - generic [ref=e133]: +6%
+              - generic [ref=e134]:
+                - paragraph [ref=e135]: Ayahs memorised
+                - paragraph [ref=e136]:
+                  - generic [ref=e137]: "412"
+                  - generic [ref=e138]: "+38"
+              - generic [ref=e139]:
+                - paragraph [ref=e140]: Attendance
+                - paragraph [ref=e141]:
+                  - generic [ref=e142]: 98%
+                  - generic [ref=e143]: +2%
+            - generic [ref=e144]:
+              - generic [ref=e145]:
+                - generic [ref=e146]: Course
+                - generic [ref=e147]: Status
+                - generic [ref=e148]: Next class
+                - generic [ref=e149]: Progress
+              - generic [ref=e150]:
+                - generic [ref=e151]:
+                  - generic [ref=e152]: مد
+                  - generic [ref=e153]:
+                    - generic [ref=e154]: "Tajweed: rules of Madd"
+                    - text: Ustadha Amina, 30 min
+                - generic [ref=e155]: Live
+                - generic [ref=e157]: Now
+                - generic [ref=e158]: 64%
+              - generic [ref=e161]:
+                - generic [ref=e162]:
+                  - generic [ref=e163]: حفظ
+                  - generic [ref=e164]:
+                    - generic [ref=e165]: "Hifz: Juz Amma"
+                    - text: Ustadh Bilal, 30 min
+                - generic [ref=e166]: Upcoming
+                - generic [ref=e168]: Today 6:30 pm
+                - generic [ref=e169]: 87%
+              - generic [ref=e172]:
+                - generic [ref=e173]:
+                  - generic [ref=e174]: قاعدة
+                  - generic [ref=e175]:
+                    - generic [ref=e176]: "Qaida: joined letters"
+                    - text: Ustadha Huda, 30 min
+                - generic [ref=e177]: Homework
+                - generic [ref=e179]: Tue 5:00 pm
+                - generic [ref=e180]: 42%
+              - generic [ref=e183]:
+                - generic [ref=e184]:
+                  - generic [ref=e185]: لغة
+                  - generic [ref=e186]:
+                    - generic [ref=e187]: "Arabic: Quranic vocabulary"
+                    - text: Ustadh Omar, 45 min
+                - generic [ref=e188]: Completed
+                - generic [ref=e190]: Thu 7:00 pm
+                - generic [ref=e191]: 100%
+        - generic [ref=e196]:
+          - generic [ref=e197]: Class starts in 5 minutes
+          - text: Hifz with Ustadh Bilal
+        - generic [ref=e198]:
+          - paragraph [ref=e199]: Ayahs memorised per week
+          - paragraph [ref=e205]: "Best week yet: +38 ayahs"
+        - generic [ref=e206]:
+          - paragraph [ref=e207]: Juz Amma
+          - paragraph [ref=e211]: 87%
+          - paragraph [ref=e212]: memorised
+        - generic [ref=e213]:
+          - generic [ref=e214]: Live demo
+          - link "Try it free" [ref=e217] [cursor=pointer]:
+            - /url: /free-trial
+    - generic [ref=e219]:
+      - generic [ref=e220]:
+        - heading "Whoever you are, there is a teacher for you." [level=2] [ref=e221]:
+          - generic [ref=e223]: Whoever
+          - generic [ref=e225]: you
+          - generic [ref=e227]: are,
+          - generic [ref=e229]: there
+          - generic [ref=e231]: is
+          - generic [ref=e233]: a
+          - generic [ref=e235]: teacher
+          - generic [ref=e237]: for
+          - generic [ref=e239]: you.
+        - paragraph [ref=e240]: Every class is live and one-to-one. Your tutor teaches only you, at your level.
+      - generic [ref=e241]:
+        - generic [ref=e242] [cursor=pointer]:
+          - generic [ref=e244]: أطفال
+          - generic [ref=e245]:
+            - heading "For children" [level=3] [ref=e246]
+            - generic [ref=e247]:
+              - paragraph [ref=e248]: Short, lively lessons from Qaida to Hifz, with a daily report for parents.
+              - link "Courses for children" [ref=e249]:
+                - /url: /courses?for=children
+        - generic [ref=e250] [cursor=pointer]:
+          - generic [ref=e252]: كبار
+          - generic [ref=e253]:
+            - heading "For adults" [level=3] [ref=e254]
+            - generic [ref=e255]:
+              - paragraph [ref=e256]: Start from the alphabet or perfect your Tajweed — privately, at hours that suit your work.
+              - link "Courses for adults" [ref=e257]:
+                - /url: /courses?for=adults
+        - generic [ref=e258] [cursor=pointer]:
+          - generic [ref=e260]: أخوات
+          - generic [ref=e261]:
+            - heading "For sisters" [level=3] [ref=e262]
+            - generic [ref=e263]:
+              - paragraph [ref=e264]: Learn with a female teacher, for yourself or your daughters.
+              - link "Courses for sisters" [ref=e265]:
+                - /url: /courses?for=females
+    - generic [ref=e266]:
+      - generic [ref=e268]:
+        - generic [ref=e269]:
+          - generic [ref=e270]: Certified, not just qualified
+          - heading "Taught by Ijazah-certified tutors." [level=2] [ref=e271]
+          - paragraph [ref=e272]:
+            - text: An ijazah is a licence to teach the Quran, granted by a teacher who holds one, in an unbroken chain going back to the Prophet
+            - generic [ref=e273]: ﷺ
+            - text: . When you learn with QTV, you join that chain.
+          - generic [ref=e274]:
+            - img [aria-hidden] [ref=e275]:
+              - generic [ref=e276]: IJAZAH CERTIFIED ✦ QTV TUTOR ✦ SINCE 2012 ✦
+            - generic [ref=e277]: إِجَازَة
+        - list [ref=e280]:
+          - listitem [ref=e281]:
+            - generic [ref=e282]: ✦
+            - generic [ref=e283]:
+              - generic [ref=e284]:
+                - text: The Prophet
+                - generic [ref=e285]: ﷺ
+              - text: Received the Quran
+          - listitem [ref=e286]:
+            - generic [ref=e287]: ✦
+            - generic [ref=e288]:
+              - generic [ref=e289]: The Companions
+              - text: Learned it from him
+          - listitem [ref=e290]:
+            - generic [ref=e291]: ✦
+            - generic [ref=e292]:
+              - generic [ref=e293]: Generations of reciters
+              - text: Teacher to student
+          - listitem [ref=e294]:
+            - generic [ref=e295]: ✦
+            - generic [ref=e296]:
+              - generic [ref=e297]: Your QTV tutor
+              - text: Holds an ijazah
+          - listitem [ref=e298]:
+            - generic [ref=e299]: ★
+            - generic [ref=e300]:
+              - generic [ref=e301]: You
+              - text: Next in the chain
+      - generic [ref=e302]:
+        - generic [ref=e303]:
+          - paragraph [ref=e304]: Ijazah
+          - paragraph [ref=e305]: certified Quran tutors
+        - generic [ref=e306]:
+          - paragraph [ref=e307]: "2012"
+          - paragraph [ref=e308]: teaching online since
+        - generic [ref=e309]:
+          - paragraph [ref=e310]: 200+
+          - paragraph [ref=e311]: tutors, male and female
+        - generic [ref=e312]:
+          - paragraph [ref=e313]: 1-to-1
+          - paragraph [ref=e314]: every class, every student
+      - link "Reviewed by families on Trustpilot Read what parents and students say, in their own words. Read our reviews" [ref=e316] [cursor=pointer]:
+        - /url: https://www.trustpilot.com/review/qtvtutor.com
+        - generic [ref=e317]:
+          - generic [aria-hidden] [ref=e318]: ★
+          - generic [ref=e319]:
+            - generic [ref=e320]: Reviewed by families on Trustpilot
+            - text: Read what parents and students say, in their own words.
+        - generic [ref=e321]: Read our reviews
+    - generic [ref=e325]:
+      - generic [ref=e326]:
+        - heading "From the first letter to the whole Quran." [level=2] [ref=e327]
+        - paragraph [ref=e328]: Every student follows the same proven path. Your tutor starts you where you are — you don’t have to begin at step one.
+        - link "Find your starting point" [ref=e329] [cursor=pointer]:
+          - /url: /free-trial
+      - article [ref=e330]:
+        - generic [ref=e331]: Step 1 of 5
+        - paragraph [ref=e332]: القاعدة
+        - heading "Qaida" [level=3] [ref=e333]
+        - paragraph [ref=e334]: Letters, sounds and how they join.
+      - article [ref=e335]:
+        - generic [ref=e336]: Step 2 of 5
+        - paragraph [ref=e337]: الناظرة
+        - heading "Nazra" [level=3] [ref=e338]
+        - paragraph [ref=e339]: Reading the Quran fluently from the Mushaf.
+      - article [ref=e340]:
+        - generic [ref=e341]: Step 3 of 5
+        - paragraph [ref=e342]: التجويد
+        - heading "Tajweed" [level=3] [ref=e343]
+        - paragraph [ref=e344]: The rules that make recitation correct and beautiful.
+      - article [ref=e345]:
+        - generic [ref=e346]: Step 4 of 5
+        - paragraph [ref=e347]: الحفظ
+        - heading "Hifz" [level=3] [ref=e348]
+        - paragraph [ref=e349]: Memorising, with a revision system that holds.
+      - article [ref=e350]:
+        - generic [ref=e351]: Step 5 of 5
+        - paragraph [ref=e352]: الفهم
+        - heading "Understanding" [level=3] [ref=e353]
+        - paragraph [ref=e354]: Arabic, tafsir and living what you recite.
+    - generic [ref=e358]:
+      - generic [ref=e359]:
+        - generic [ref=e360]: Free, no card needed
+        - heading "3 free trial classes. Here’s what you get." [level=2] [ref=e361]: 3 free trial classes.Here’s what you get.
+        - generic [ref=e362]:
+          - link "Start my free assessment" [ref=e363] [cursor=pointer]:
+            - /url: /free-trial
+          - generic [ref=e364]: Takes about a minute
+      - list [ref=e365]:
+        - listitem [ref=e366]:
+          - generic [ref=e367]: "1"
+          - generic [ref=e368]:
+            - generic [ref=e369]: Free level assessment
+            - text: A senior mentor checks reading and Tajweed level.
+        - listitem [ref=e370]:
+          - generic [ref=e371]: "2"
+          - generic [ref=e372]:
+            - generic [ref=e373]: 3 live one-to-one classes
+            - text: 30 minutes each, with the tutor who would teach you.
+        - listitem [ref=e374]:
+          - generic [ref=e375]: "3"
+          - generic [ref=e376]:
+            - generic [ref=e377]: A personal learning plan
+            - text: Your course, pace and weekly schedule, written down.
+        - listitem [ref=e378]: Then choose a monthly plan only if you’re happy. Female tutors available.
+    - generic [ref=e380]:
+      - generic [ref=e381]:
+        - generic [ref=e382]: One platform, three apps
+        - heading "Built for students, parents and tutors." [level=2] [ref=e383]
+      - generic [ref=e384]:
+        - article [ref=e391]:
+          - generic [ref=e425]:
+            - paragraph [ref=e426]: بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ
+            - paragraph [ref=e427]: تَبَٰرَكَ ٱلَّذِى بِيَدِهِ ٱلْمُلْكُ
+          - generic [ref=e479]:
+            - generic [ref=e480]: For students
+            - heading "Student Suite" [level=3] [ref=e481]
+            - paragraph [ref=e482]: Learn, recite and remember.
+            - paragraph [ref=e483]: Live one-to-one classes, a digital Mushaf you share with your tutor, recordings to revise and a hifz plan that keeps you on track.
+            - list [ref=e484]:
+              - listitem [ref=e485]: Live classroom with shared Mushaf
+              - listitem [ref=e488]: Tajweed practice with tutor feedback
+              - listitem [ref=e491]: "Hifz tracker: sabaq, sabqi, manzil"
+            - link "Explore Student Suite" [ref=e494] [cursor=pointer]:
+              - /url: /courses
+              - text: Explore Student Suite
+              - generic [aria-hidden] [ref=e495]: →
+        - article [ref=e496]:
+          - generic [ref=e499]:
+            - generic [ref=e517]:
+              - generic [ref=e519]:
+                - generic [ref=e520]: ▶
+                - generic [ref=e521]: ✎
+                - generic [ref=e522]: ☾
+                - generic [ref=e523]: ✓
+              - generic [ref=e529]:
+                - generic [ref=e530]: ٱلْفَاتِحَة
+                - generic [ref=e531]: ▶
+            - generic [ref=e548]:
+              - paragraph [ref=e549]: Daily report
+              - generic [ref=e554]: Attended ✓
+              - generic [ref=e556]: "Sabaq: 5 lines"
+              - generic [ref=e558]: "Tajweed: 9/10"
+          - generic [ref=e563]:
+            - generic [ref=e564]: For parents
+            - heading "Parent Suite" [level=3] [ref=e565]
+            - paragraph [ref=e566]: See every lesson, every day.
+            - paragraph [ref=e567]: Daily progress reports, attendance, homework and direct messages with your child’s tutor, from your phone.
+            - list [ref=e568]:
+              - listitem [ref=e569]: Daily reports after every class
+              - listitem [ref=e572]: Schedule, reschedule and pay
+              - listitem [ref=e575]: Female tutor on request
+            - link "Explore Parent Suite" [ref=e578] [cursor=pointer]:
+              - /url: /free-trial
+              - text: Explore Parent Suite
+              - generic [aria-hidden] [ref=e579]: →
+      - article [ref=e580]:
+        - generic [ref=e581]:
+          - generic [ref=e582]: For tutors
+          - heading "Teacher Suite" [level=3] [ref=e583]
+          - paragraph [ref=e584]: Teach the way you would in the masjid.
+          - paragraph [ref=e585]: Highlight words on a shared Mushaf, mark Tajweed mistakes as they happen and send each student’s report in one tap.
+          - link "Become a QTV tutor" [ref=e586] [cursor=pointer]:
+            - /url: /contact?topic=careers
+        - generic [ref=e589]:
+          - generic [ref=e590]:
+            - generic [ref=e591]: ● LIVE
+            - paragraph [ref=e592]: قُلْ هُوَ ٱللَّهُ أَحَدٌ
+          - generic [ref=e594]:
+            - generic [ref=e595]: Aisha
+            - generic [ref=e599]: Yusuf
+            - generic [ref=e603]: Maryam
+            - generic [ref=e607]: Ibrahim
+    - generic [ref=e612]:
+      - generic [ref=e613]:
+        - heading "How QTV Tutor brings it together" [level=2] [ref=e614]
+        - paragraph [ref=e615]: From the first free assessment to your certificate, every step happens in one place.
+      - generic [ref=e616]:
+        - generic [ref=e617]:
+          - generic [ref=e618]: Progress and attendance
+          - text: Reports, tests, certificates
+        - generic [ref=e619]:
+          - generic [ref=e620]: Lesson plans and homework
+          - text: Sabaq, revision, Tajweed drills
+        - generic [ref=e621]:
+          - generic [ref=e622]:
+            - paragraph [ref=e623]: Learners
+            - list [ref=e624]:
+              - listitem [ref=e625]: Children
+              - listitem [ref=e628]: Adults
+              - listitem [ref=e631]: Sisters
+              - listitem [ref=e634]: New Muslims
+          - generic [ref=e637]: Free trial
+          - generic [ref=e641]:
+            - paragraph [ref=e642]: QTV Tutor
+            - paragraph [ref=e648]: Your online academy
+            - generic [ref=e649]:
+              - paragraph [ref=e650]: Student portal
+              - paragraph [ref=e651]: Web and app
+            - list [ref=e652]:
+              - listitem [ref=e653]: Find a course
+              - listitem [ref=e656]: Free assessment
+              - listitem [ref=e659]: Pick a schedule
+              - listitem [ref=e662]: Join live class
+              - listitem [ref=e665]: Pay monthly
+              - listitem [ref=e668]: Track progress
+          - generic [ref=e677]:
+            - paragraph [ref=e681]: Learning engine
+            - paragraph [ref=e682]: Tutor matching24/7 schedulingLesson plansAssessments
+          - generic [ref=e686]:
+            - generic [ref=e687]:
+              - paragraph [ref=e688]: Tutor control centre
+              - paragraph [ref=e689]: 200+ certified tutors
+            - list [ref=e690]:
+              - listitem [ref=e691]: Shared digital Mushaf
+              - listitem [ref=e694]: Tajweed corrections
+              - listitem [ref=e697]: Male and female tutors
+              - listitem [ref=e700]: Attendance
+              - listitem [ref=e703]: Daily reports
+              - listitem [ref=e706]: Senior mentor reviews
+          - generic [ref=e712]:
+            - paragraph [ref=e713]: Join from anywhere
+            - list [ref=e714]:
+              - listitem [ref=e715]: iPhone app
+              - listitem [ref=e718]: Android app
+              - listitem [ref=e721]: Web classroom
+              - listitem [ref=e724]: Zoom or Skype
+      - generic [ref=e727]:
+        - generic [ref=e728]:
+          - paragraph [ref=e729]: How you learn
+          - generic [ref=e730]:
+            - generic [ref=e731]: Live 1-to-1
+            - generic [ref=e735]: Recordings
+            - generic [ref=e739]: Homework
+            - generic [ref=e743]: Assessments
+        - generic [ref=e747]:
+          - paragraph [ref=e748]: What you learn
+          - generic [ref=e749]:
+            - generic [ref=e750]: Quran and Tajweed
+            - generic [ref=e754]: Hifz
+            - generic [ref=e758]: Arabic
+            - generic [ref=e762]: Islamic studies
+    - generic [ref=e767]:
+      - heading "Your first class in three steps." [level=2] [ref=e768]:
+        - generic [ref=e770]: Your
+        - generic [ref=e772]: first
+        - generic [ref=e774]: class
+        - generic [ref=e776]: in
+        - generic [ref=e778]: three
+        - generic [ref=e780]: steps.
+      - list [ref=e782]:
+        - listitem [ref=e783]:
+          - generic [ref=e784]: "1"
+          - heading "Register" [level=3] [ref=e785]
+          - paragraph [ref=e786]: Fill in a short form. It takes under a minute and costs nothing.
+        - listitem [ref=e787]:
+          - generic [ref=e788]: "2"
+          - heading "Free assessment + 3 free classes" [level=3] [ref=e789]
+          - paragraph [ref=e790]: A senior mentor checks your level, then you try 3 classes free.
+        - listitem [ref=e791]:
+          - generic [ref=e792]: "3"
+          - heading "Choose your schedule" [level=3] [ref=e793]
+          - paragraph [ref=e794]: Pick days and times. Classes run 24/7 across every time zone.
+      - link "Start my free assessment" [ref=e796] [cursor=pointer]:
+        - /url: /free-trial
+    - generic [ref=e798]:
+      - generic [ref=e799]:
+        - heading "What would you like to learn?" [level=2] [ref=e800]:
+          - generic [ref=e802]: What
+          - generic [ref=e804]: would
+          - generic [ref=e806]: you
+          - generic [ref=e808]: like
+          - generic [ref=e810]: to
+          - generic [ref=e812]: learn?
+        - paragraph [ref=e813]: 13 courses, from first letters to full memorisation. Every one taught live, one-to-one.
+      - generic [ref=e814]:
+        - tablist "Filter courses" [ref=e815]:
+          - tab "All courses" [selected] [ref=e816]
+          - tab "Children" [ref=e818]
+          - tab "Adults" [ref=e819]
+          - tab "Sisters" [ref=e820]
+          - tab "Arabic language" [ref=e821]
+          - tab "Short courses" [ref=e822]
+        - list [ref=e823]:
+          - listitem [ref=e824]:
+            - link "القاعدة Qaida for beginners Beginner The Arabic letters, their sounds and how they join — the first step to reading the Quran." [ref=e825] [cursor=pointer]:
+              - /url: /courses/qaida-for-beginners
+              - generic [ref=e826]: القاعدة
+              - generic [ref=e827]:
+                - generic [ref=e828]: Qaida for beginners
+                - generic [ref=e829]: Beginner
+              - generic [ref=e830]: The Arabic letters, their sounds and how they join — the first step to reading the Quran.
+          - listitem [ref=e834]:
+            - link "ناظرة Quran reading for beginners Beginner Read the Quran fluently, page by page, with a tutor correcting you as you go." [ref=e835] [cursor=pointer]:
+              - /url: /courses/quran-reading-for-beginners
+              - generic [ref=e836]: ناظرة
+              - generic [ref=e837]:
+                - generic [ref=e838]: Quran reading for beginners
+                - generic [ref=e839]: Beginner
+              - generic [ref=e840]: Read the Quran fluently, page by page, with a tutor correcting you as you go.
+          - listitem [ref=e844]:
+            - link "قرآن Quran for kids Beginner, ages 4–12 A gentle, structured path from first letters to reading full surahs." [ref=e845] [cursor=pointer]:
+              - /url: /courses/quran-for-kids
+              - generic [ref=e846]: قرآن
+              - generic [ref=e847]:
+                - generic [ref=e848]: Quran for kids
+                - generic [ref=e849]: Beginner, ages 4–12
+              - generic [ref=e850]: A gentle, structured path from first letters to reading full surahs.
+          - listitem [ref=e854]:
+            - link "تلاوة Quran recitation for kids Intermediate, ages 6–14 For children who can read — now beautiful, confident recitation." [ref=e855] [cursor=pointer]:
+              - /url: /courses/quran-recitation-for-kids
+              - generic [ref=e856]: تلاوة
+              - generic [ref=e857]:
+                - generic [ref=e858]: Quran recitation for kids
+                - generic [ref=e859]: Intermediate, ages 6–14
+              - generic [ref=e860]: For children who can read — now beautiful, confident recitation.
+          - listitem [ref=e864]:
+            - 'link "تجويد Quran with Tajweed & Tarteel Intermediate Recite the way it was revealed: every rule, every pause, every elongation." [ref=e865] [cursor=pointer]':
+              - /url: /courses/quran-with-tajweed-and-tarteel
+              - generic [ref=e866]: تجويد
+              - generic [ref=e867]:
+                - generic [ref=e868]: Quran with Tajweed & Tarteel
+                - generic [ref=e869]: Intermediate
+              - generic [ref=e870]: "Recite the way it was revealed: every rule, every pause, every elongation."
+          - listitem [ref=e874]:
+            - link "حفظ Quran memorization for kids Advanced, ages 7+ Hifz with a daily sabaq, sabqi and manzil plan that parents can follow." [ref=e875] [cursor=pointer]:
+              - /url: /courses/online-quran-memorization-for-kids
+              - generic [ref=e876]: حفظ
+              - generic [ref=e877]:
+                - generic [ref=e878]: Quran memorization for kids
+                - generic [ref=e879]: Advanced, ages 7+
+              - generic [ref=e880]: Hifz with a daily sabaq, sabqi and manzil plan that parents can follow.
+          - listitem [ref=e884]:
+            - link "تحفيظ Quran memorization for adults Advanced Memorise at your own pace — a juz, selected surahs or the whole Quran." [ref=e885] [cursor=pointer]:
+              - /url: /courses/quran-memorization
+              - generic [ref=e886]: تحفيظ
+              - generic [ref=e887]:
+                - generic [ref=e888]: Quran memorization for adults
+                - generic [ref=e889]: Advanced
+              - generic [ref=e890]: Memorise at your own pace — a juz, selected surahs or the whole Quran.
+          - listitem [ref=e894]:
+            - link "إسلام Islam for kids Beginner, ages 4–12 The pillars of Islam and Iman, explained in a child's language." [ref=e895] [cursor=pointer]:
+              - /url: /courses/islam-for-kids
+              - generic [ref=e896]: إسلام
+              - generic [ref=e897]:
+                - generic [ref=e898]: Islam for kids
+                - generic [ref=e899]: Beginner, ages 4–12
+              - generic [ref=e900]: The pillars of Islam and Iman, explained in a child's language.
+      - link "See every course" [ref=e904] [cursor=pointer]:
+        - /url: /courses
+    - generic [ref=e905]:
+      - paragraph: طَلَبُ الْعِلْمِ فَرِيضَةٌ
+      - generic [ref=e906]:
+        - generic [ref=e907]:
+          - heading "Inside a QTV class." [level=2] [ref=e908]
+          - paragraph [ref=e909]: Real tutors and real students, learning together from 50 countries every day.
+        - generic [ref=e910]:
+          - 'figure "Image slot: Child in a live Qaida class /images/kid-learning.jpg" [ref=e911]':
+            - generic [ref=e916]:
+              - text: "Image slot: Child in a live Qaida class"
+              - generic [ref=e917]: /images/kid-learning.jpg
+          - 'figure "Image slot: Female tutor teaching /images/female-tutor.jpg" [ref=e918]':
+            - generic [ref=e923]:
+              - text: "Image slot: Female tutor teaching"
+              - generic [ref=e924]: /images/female-tutor.jpg
+          - 'figure "Image slot: Open Mushaf, close-up /images/mushaf.jpg" [ref=e925]':
+            - generic [ref=e930]:
+              - text: "Image slot: Open Mushaf, close-up"
+              - generic [ref=e931]: /images/mushaf.jpg
+          - 'figure "Image slot: Parent and child at home /images/family.jpg" [ref=e932]':
+            - generic [ref=e937]:
+              - text: "Image slot: Parent and child at home"
+              - generic [ref=e938]: /images/family.jpg
+          - 'figure "Image slot: QTV app screenshot /images/app-phone.jpg" [ref=e939]':
+            - generic [ref=e944]:
+              - text: "Image slot: QTV app screenshot"
+              - generic [ref=e945]: /images/app-phone.jpg
+    - generic [ref=e946]:
+      - paragraph: وَرَتِّلِ الْقُرْآنَ تَرْتِيلًا
+      - generic [ref=e947]:
+        - generic [ref=e948]:
+          - term [ref=e949]: courses
+          - definition [ref=e950]: "25"
+        - generic [ref=e951]:
+          - term [ref=e952]: qualified tutors
+          - definition [ref=e953]: 200+
+        - generic [ref=e954]:
+          - term [ref=e955]: countries
+          - definition [ref=e956]: "50"
+        - generic [ref=e957]:
+          - term [ref=e958]: teaching since
+          - definition [ref=e959]: "2012"
+    - generic [ref=e961]:
+      - generic [ref=e962]:
+        - heading "Included with every class." [level=2] [ref=e968]
+        - paragraph [ref=e969]: No add-ons and no surprises. This is what every QTV student gets, whichever course and plan they choose.
+      - list [ref=e970]:
+        - listitem [ref=e971]:
+          - heading "Expert mentors" [level=3] [ref=e972]
+          - paragraph [ref=e973]: Certified tutors, trained in our own teaching method.
+        - listitem [ref=e974]:
+          - heading "Female teachers" [level=3] [ref=e975]
+          - paragraph [ref=e976]: Available for sisters and children on request.
+        - listitem [ref=e977]:
+          - heading "3 free trial classes" [level=3] [ref=e978]
+          - paragraph [ref=e979]: Try before you pay. No card needed.
+        - listitem [ref=e980]:
+          - heading "Lesson recordings" [level=3] [ref=e981]
+          - paragraph [ref=e982]: Rewatch any class to revise at your own pace.
+        - listitem [ref=e983]:
+          - heading "Daily progress reports" [level=3] [ref=e984]
+          - paragraph [ref=e985]: Parents see what was covered and what's next.
+        - listitem [ref=e986]:
+          - heading "Virtual classroom" [level=3] [ref=e987]
+          - paragraph [ref=e988]: Video, audio and a shared Mushaf on any device.
+        - listitem [ref=e989]:
+          - heading "Examination transcript" [level=3] [ref=e990]
+          - paragraph [ref=e991]: Regular tests with written results.
+        - listitem [ref=e992]:
+          - heading "Certificate of achievement" [level=3] [ref=e993]
+          - paragraph [ref=e994]: Awarded as you complete each course.
+    - generic [ref=e995]:
+      - generic [ref=e996]:
+        - heading "What families tell us." [level=2] [ref=e997]
+        - link "Read our Trustpilot reviews" [ref=e998] [cursor=pointer]:
+          - /url: https://www.trustpilot.com/review/qtvtutor.com
+      - list [ref=e1000]:
+        - listitem [ref=e1001]:
+          - paragraph [ref=e1002]: “My son finished his Qaida in four months. His teacher is so patient with him.”
+          - paragraph [ref=e1003]: Parent, United Kingdom
+        - listitem [ref=e1004]:
+          - paragraph [ref=e1005]: “I was embarrassed to start at 35. My tutor made it feel normal. Now I read every day.”
+          - paragraph [ref=e1006]: Adult student, USA
+        - listitem [ref=e1007]:
+          - paragraph [ref=e1008]: “The female teacher for my daughters was exactly what we needed.”
+          - paragraph [ref=e1009]: Parent, Canada
+        - listitem [ref=e1010]:
+          - paragraph [ref=e1011]: “Tajweed was always confusing. The way they explain the rules finally made sense.”
+          - paragraph [ref=e1012]: Student, France
+        - listitem [ref=e1013]:
+          - paragraph [ref=e1014]: “Scheduling across time zones is easy and the support team answers quickly.”
+          - paragraph [ref=e1015]: Parent, Oman
+        - listitem [ref=e1016]:
+          - paragraph [ref=e1017]: “The daily reports tell me exactly what my children learned.”
+          - paragraph [ref=e1018]: Parent, Pakistan
+        - listitem [aria-hidden] [ref=e1019]:
+          - paragraph [ref=e1020]: “My son finished his Qaida in four months. His teacher is so patient with him.”
+          - paragraph [ref=e1021]: Parent, United Kingdom
+        - listitem [aria-hidden] [ref=e1022]:
+          - paragraph [ref=e1023]: “I was embarrassed to start at 35. My tutor made it feel normal. Now I read every day.”
+          - paragraph [ref=e1024]: Adult student, USA
+        - listitem [aria-hidden] [ref=e1025]:
+          - paragraph [ref=e1026]: “The female teacher for my daughters was exactly what we needed.”
+          - paragraph [ref=e1027]: Parent, Canada
+        - listitem [aria-hidden] [ref=e1028]:
+          - paragraph [ref=e1029]: “Tajweed was always confusing. The way they explain the rules finally made sense.”
+          - paragraph [ref=e1030]: Student, France
+        - listitem [aria-hidden] [ref=e1031]:
+          - paragraph [ref=e1032]: “Scheduling across time zones is easy and the support team answers quickly.”
+          - paragraph [ref=e1033]: Parent, Oman
+        - listitem [aria-hidden] [ref=e1034]:
+          - paragraph [ref=e1035]: “The daily reports tell me exactly what my children learned.”
+          - paragraph [ref=e1036]: Parent, Pakistan
+    - generic [ref=e1038]:
+      - generic [ref=e1039]:
+        - heading "Your classroom, in your pocket." [level=2] [ref=e1040]
+        - generic [ref=e1041]: On iPhone and Android
+        - paragraph [ref=e1042]: Join classes, rewatch recordings and check progress reports from the QTV Tutor app.
+        - generic [ref=e1044]:
+          - link "Download QTV Tutor on the App Store" [ref=e1045] [cursor=pointer]:
+            - /url: https://apps.apple.com/app/qtv-tutor/id1572661621
+            - generic [ref=e1048]:
+              - generic [ref=e1049]: Download on the
+              - generic [ref=e1050]: App Store
+          - link "Get QTV Tutor on Google Play" [ref=e1051] [cursor=pointer]:
+            - /url: https://play.google.com/store/search?q=qtv%20tutor&c=apps
+            - generic [ref=e1057]:
+              - generic [ref=e1058]: Get it on
+              - generic [ref=e1059]: Google Play
+        - generic [ref=e1060]:
+          - paragraph [ref=e1061]: The QTV Qaida, in print
+          - paragraph [ref=e1062]: Our own stitch-bound Qaida, written by our teachers. Each Tajweed sign is printed in its own colour, and the first lessons explain every letter’s sound in English.
+      - generic [ref=e1063]:
+        - generic [ref=e1069]:
+          - paragraph [ref=e1071]: بِسْمِ اللَّهِ
+          - paragraph [ref=e1072]: Today’s class
+          - list [ref=e1073]:
+            - listitem [ref=e1074]: Surah Al-Mulk, ayah 1–5
+            - listitem [ref=e1075]: "Tutor: Ustadha Amina"
+            - listitem [ref=e1076]: 6:30 pm your time
+        - generic [ref=e1078]:
+          - paragraph [ref=e1080]: بِسْمِ اللَّهِ
+          - paragraph [ref=e1081]: Progress report
+          - list [ref=e1082]:
+            - listitem [ref=e1083]: "Tajweed: madd rules ✓"
+            - listitem [ref=e1084]: "New sabaq: 5 lines"
+            - listitem [ref=e1085]: "Next: revise ayah 1–10"
+    - generic [ref=e1089]:
+      - generic [ref=e1090]:
+        - paragraph [ref=e1091]: وَلَقَدْ يَسَّرْنَا الْقُرْآنَ
+        - paragraph [ref=e1092]: “And We have certainly made the Quran easy to remember.” Al-Qamar 54:17
+        - heading "Start with 3 free classes." [level=2] [ref=e1093]
+        - paragraph [ref=e1094]: Answer five quick questions. We’ll recommend the right course and tutor, then book your free classes at a time that suits you.
+        - list [ref=e1095]:
+          - listitem [ref=e1096]:
+            - generic [ref=e1097]: ✓
+            - text: Free level check by a senior mentor
+          - listitem [ref=e1098]:
+            - generic [ref=e1099]: ✓
+            - text: Female tutors on request
+          - listitem [ref=e1100]:
+            - generic [ref=e1101]: ✓
+            - text: No card, no commitment
+      - generic [ref=e1103]:
+        - generic [ref=e1104]:
+          - generic [ref=e1105]: Step 1 of 5
+          - generic [ref=e1106]: 3 free classes, no card needed
+        - generic [ref=e1115]:
+          - paragraph [ref=e1116]: Who is learning?
+          - generic [ref=e1117]:
+            - button "My child Ages 4–16" [ref=e1118]:
+              - text: 🧒
+              - generic [ref=e1119]: My child
+              - text: Ages 4–16
+            - button "My children Family plan" [ref=e1120]:
+              - text: 👨‍👩‍👧
+              - generic [ref=e1121]: My children
+              - text: Family plan
+            - button "Myself Adult learner" [ref=e1122]:
+              - text: 🧑
+              - generic [ref=e1123]: Myself
+              - text: Adult learner
+            - button "Myself, with a female tutor For sisters" [ref=e1124]:
+              - text: 🧕
+              - generic [ref=e1125]: Myself, with a female tutor
+              - text: For sisters
+        - button "Continue" [ref=e1127]
+        - paragraph [ref=e1128]: Takes about a minute. We only use your details to arrange your classes.
+  - contentinfo [ref=e1129]:
+    - generic [ref=e1131]:
+      - generic [ref=e1132]:
+        - img "QTV Tutor" [ref=e1133]
+        - paragraph [ref=e1134]: One-to-one live Quran, Tajweed, Arabic and Islamic studies classes for children and adults. Teaching online since 2012.
+        - generic [ref=e1135]:
+          - link "Facebook" [ref=e1136] [cursor=pointer]:
+            - /url: https://www.facebook.com/qtvtutor
+          - link "YouTube" [ref=e1137] [cursor=pointer]:
+            - /url: https://www.youtube.com/@qtvtutor
+          - link "Instagram" [ref=e1138] [cursor=pointer]:
+            - /url: https://www.instagram.com/qtvtutor
+          - link "TikTok" [ref=e1139] [cursor=pointer]:
+            - /url: https://www.tiktok.com/@qtvtutor
+          - link "X" [ref=e1140] [cursor=pointer]:
+            - /url: https://x.com/qtvtutor
+      - generic [ref=e1141]:
+        - paragraph [ref=e1142]: Popular courses
+        - list [ref=e1143]:
+          - listitem [ref=e1144]:
+            - link "Qaida for beginners" [ref=e1145] [cursor=pointer]:
+              - /url: /courses/qaida-for-beginners
+          - listitem [ref=e1146]:
+            - link "Quran reading for beginners" [ref=e1147] [cursor=pointer]:
+              - /url: /courses/quran-reading-for-beginners
+          - listitem [ref=e1148]:
+            - link "Quran for kids" [ref=e1149] [cursor=pointer]:
+              - /url: /courses/quran-for-kids
+          - listitem [ref=e1150]:
+            - link "Quran recitation for kids" [ref=e1151] [cursor=pointer]:
+              - /url: /courses/quran-recitation-for-kids
+          - listitem [ref=e1152]:
+            - link "Quran with Tajweed & Tarteel" [ref=e1153] [cursor=pointer]:
+              - /url: /courses/quran-with-tajweed-and-tarteel
+          - listitem [ref=e1154]:
+            - link "Quran memorization for kids" [ref=e1155] [cursor=pointer]:
+              - /url: /courses/online-quran-memorization-for-kids
+      - generic [ref=e1156]:
+        - paragraph [ref=e1157]: QTV Tutor
+        - list [ref=e1158]:
+          - listitem [ref=e1159]:
+            - link "About us" [ref=e1160] [cursor=pointer]:
+              - /url: /about
+          - listitem [ref=e1161]:
+            - link "How it works" [ref=e1162] [cursor=pointer]:
+              - /url: /#how-it-works
+          - listitem [ref=e1163]:
+            - link "Fees" [ref=e1164] [cursor=pointer]:
+              - /url: /fees
+          - listitem [ref=e1165]:
+            - link "FAQs" [ref=e1166] [cursor=pointer]:
+              - /url: /faq
+          - listitem [ref=e1167]:
+            - link "Free assessment" [ref=e1168] [cursor=pointer]:
+              - /url: /free-trial
+          - listitem [ref=e1169]:
+            - link "Become a tutor" [ref=e1170] [cursor=pointer]:
+              - /url: /contact?topic=careers
+      - generic [ref=e1171]:
+        - paragraph [ref=e1172]: Talk to us
+        - list [ref=e1173]:
+          - listitem [ref=e1174]:
+            - link "UK · 0203-002-6366" [ref=e1175] [cursor=pointer]:
+              - /url: tel:+442030026366
+          - listitem [ref=e1176]:
+            - link "USA · 1-212-381-1055" [ref=e1177] [cursor=pointer]:
+              - /url: tel:+12123811055
+          - listitem [ref=e1178]:
+            - link "Australia · 61-3-8820-5043" [ref=e1179] [cursor=pointer]:
+              - /url: tel:+61388205043
+          - listitem [ref=e1180]:
+            - link "Pakistan · 021-111-279-111" [ref=e1181] [cursor=pointer]:
+              - /url: tel:+9221111279111
+          - listitem [ref=e1182]:
+            - link "WhatsApp +92 21-111-279-111" [ref=e1183] [cursor=pointer]:
+              - /url: https://wa.me/922111127911
+    - generic [ref=e1185]:
+      - paragraph [ref=e1186]: © 2026 QTV Tutor. All rights reserved.
+      - generic [ref=e1187]:
+        - link "Privacy policy" [ref=e1188] [cursor=pointer]:
+          - /url: /privacy
+        - link "Terms & conditions" [ref=e1189] [cursor=pointer]:
+          - /url: /terms
+  - link "Chat with us on WhatsApp" [ref=e1190] [cursor=pointer]:
+    - /url: https://wa.me/922111127911
+  - generic [ref=e1193]:
+    - generic [ref=e1194]: Ask Ustadh AI
+    - button "Open Ustadh AI, your Quran helper" [ref=e1195]
+  - alert [ref=e1206]

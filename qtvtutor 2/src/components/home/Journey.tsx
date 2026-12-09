@@ -1,0 +1,62 @@
+"use client";
+import Link from "next/link";
+import { useRef } from "react";
+import { gsap, useGSAP, prefersReducedMotion } from "@/lib/gsap";
+import { journey } from "@/lib/site";
+
+/** Pinned horizontal scroll through the real learning path. Numbered because it IS a sequence. */
+export default function Journey() {
+  const root = useRef<HTMLElement>(null);
+  const track = useRef<HTMLDivElement>(null);
+
+  useGSAP(() => {
+    if (prefersReducedMotion() || !track.current) return;
+    const mm = gsap.matchMedia();
+    mm.add("(min-width: 768px)", () => {
+      const distance = () => track.current!.scrollWidth - window.innerWidth;
+      const tween = gsap.to(track.current, {
+        x: () => -distance(),
+        ease: "none",
+        scrollTrigger: {
+          trigger: root.current, start: "top top", end: () => "+=" + distance(),
+          scrub: 1, pin: true, invalidateOnRefresh: true,
+        },
+      });
+      gsap.to(".journey-progress", { scaleX: 1, ease: "none", scrollTrigger: { trigger: root.current, start: "top top", end: () => "+=" + distance(), scrub: true } });
+      gsap.utils.toArray<HTMLElement>(".journey-word").forEach((el) => {
+        gsap.fromTo(el, { xPercent: 30, opacity: 0.15 }, {
+          xPercent: -10, opacity: 1, ease: "none",
+          scrollTrigger: { trigger: el, containerAnimation: tween, start: "left right", end: "center center", scrub: true },
+        });
+      });
+    });
+    return () => mm.revert();
+  }, { scope: root });
+
+  return (
+    <section ref={root} className="relative overflow-hidden bg-night text-white md:h-screen">
+      <div className="pattern-girih absolute inset-0 opacity-60" />
+      <div ref={track} className="relative flex flex-col md:h-full md:w-max md:flex-row md:items-center">
+        <div className="container-x flex shrink-0 flex-col justify-center py-24 md:w-[42vw] md:max-w-none md:py-0 md:pl-[6vw]">
+          <h2 className="h-section">From the first letter to the whole Quran.</h2>
+          <p className="mt-5 max-w-[40ch] text-white/70">Every student follows the same proven path. Your tutor starts you where you are — you don’t have to begin at step one.</p>
+          <Link href="/free-trial" className="btn btn-primary mt-8 self-start">Find your starting point</Link>
+        </div>
+
+        {journey.map((j, i) => (
+          <article key={j.step} className="relative flex shrink-0 flex-col justify-center border-t border-white/10 px-5 py-14 md:h-full md:w-[38vw] md:border-l md:border-t-0 md:px-[3vw] md:py-0">
+            <span className="font-display text-gold">Step {i + 1} of {journey.length}</span>
+            <p className="journey-word arabic mt-2 text-[clamp(4.5rem,10vw,10rem)] leading-none text-gold">{j.arabic}</p>
+            <h3 className="mt-4 text-4xl">{j.step}</h3>
+            <p className="mt-3 max-w-[32ch] text-white/70">{j.text}</p>
+          </article>
+        ))}
+        <div className="hidden shrink-0 md:block md:w-[10vw]" />
+      </div>
+
+      <div className="absolute inset-x-0 bottom-0 hidden h-1 bg-white/10 md:block">
+        <div className="journey-progress h-full origin-left scale-x-0 bg-gold" />
+      </div>
+    </section>
+  );
+}
