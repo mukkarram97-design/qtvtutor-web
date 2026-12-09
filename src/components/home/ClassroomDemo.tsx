@@ -57,7 +57,7 @@ export default function ClassroomDemo() {
   }, { scope: root });
 
   return (
-    <section ref={root} id="classroom" className="relative overflow-hidden bg-sage py-24 md:py-36">
+    <section ref={root} id="classroom" className="relative z-10 overflow-hidden rounded-t-[32px] bg-sage py-24 shadow-[0_-30px_60px_-24px_rgba(0,0,0,.5)] md:py-36">
       <div className="pointer-events-none absolute inset-0">
         <div className="blob absolute left-[5%] top-[30%] h-[40vw] w-[40vw] bg-emerald/25" />
         <div className="blob absolute right-[0%] top-[10%] h-[38vw] w-[38vw] bg-violet/20 [animation-delay:-8s]" />

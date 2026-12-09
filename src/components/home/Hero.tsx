@@ -2,13 +2,15 @@
 import Link from "next/link";
 import { useEffect, useRef } from "react";
 import { gsap, useGSAP, prefersReducedMotion } from "@/lib/gsap";
-import RubStar from "@/components/ui/RubStar";
+import LogoMark from "@/components/ui/LogoMark";
+import { markEnter } from "@/lib/markMotion";
 
 /**
  * Signature moment, v2.
  * Load: liquid blobs breathe, اقْرَأْ draws in gold, glass cards float in.
  * Mouse: glass cards drift with depth.
- * Scroll (pinned): cards fly apart, the Rub el Hizb star zooms through the screen.
+ * Scroll (pinned, no spacer): the next section slides up over the hero like a curtain while the hero
+ * scales back, dims and blurs, the cards fly apart and the QTV mark zooms through. Never a blank frame.
  * Optional video: /public/video/hero.mp4 (Higgsfield loop).
  */
 export default function Hero() {
@@ -37,7 +39,8 @@ export default function Hero() {
     if (splashActive) window.addEventListener("qtv:splash-done", play, { once: true }); else tl.play();
     tl.fromTo(q(".iqra-text"), { strokeDashoffset: 1400 }, { strokeDashoffset: 0, duration: 2.4, ease: "power2.inOut" })
       .to(q(".iqra-text"), { attr: { "fill-opacity": 1 }, duration: 1.2 }, "-=0.8")
-      .from(q(".hero-star"), { scale: 0.5, rotate: -90, opacity: 0, duration: 2.2 }, 0)
+      .from(q(".hero-star"), { opacity: 0, duration: 1.2, ease: "power1.out" }, 0)
+      .add(markEnter(q(".hero-star")[0]), 0)
       .from(q("[data-line]"), { yPercent: 120, rotate: 4, duration: 1.3, stagger: 0.09 }, 0.6)
       .from(q(".hero-fade"), { opacity: 0, y: 24, duration: 1, stagger: 0.08 }, 1.1)
       .from(q(".float-card"), { opacity: 0, y: 60, scale: 0.85, rotate: (i) => (i % 2 ? 8 : -8), duration: 1.4, stagger: 0.12 }, 1.2);
@@ -55,18 +58,24 @@ export default function Hero() {
     };
     window.addEventListener("mousemove", onMove);
 
-    const st = gsap.timeline({ scrollTrigger: { trigger: root.current, start: "top top", end: "+=140%", scrub: 1, pin: true } });
-    st.to(q(".hero-copy"), { yPercent: -40, opacity: 0, ease: "none" }, 0)
-      .to(q(".iqra"), { scale: 1.4, opacity: 0, filter: "blur(12px)", ease: "none" }, 0)
-      .to(q(".float-card"), { xPercent: (i) => [-260, 240, -180, 220][i % 4], yPercent: (i) => [-200, -140, 220, 160][i % 4], rotate: (i) => [-30, 25, 20, -25][i % 4], opacity: 0, ease: "power1.in" }, 0)
-      .to(q(".hero-star"), { scale: 10, rotate: 180, ease: "power1.in" }, 0)
-      .to(q(".hero-veil"), { opacity: 1, ease: "power1.in" }, 0.6);
+    // Curtain exit: the hero stays pinned (no spacer) while ClassroomDemo (z-10) scrolls up over it.
+    const mm = gsap.matchMedia();
+    mm.add({ mobile: "(max-width: 767px)", desktop: "(min-width: 768px)" }, (ctx) => {
+      const mobile = !!ctx.conditions?.mobile;
+      gsap.timeline({ scrollTrigger: { trigger: root.current, start: "top top", end: mobile ? "+=70%" : "+=100%", scrub: 0.6, pin: true, pinSpacing: false } })
+        .fromTo(q(".hero-stage"), { scale: 1, filter: "brightness(1) blur(0px)" }, { scale: 0.94, filter: "brightness(0.6) blur(3px)", ease: "none" }, 0)
+        .to(q(".hero-copy"), { yPercent: -8, ease: "none" }, 0)
+        .to(q(".iqra"), { scale: 1.15, opacity: 0.4, ease: "none" }, 0)
+        .to(q(".float-card"), { xPercent: (i) => [-260, 240, -180, 220][i % 4], yPercent: (i) => [-200, -140, 220, 160][i % 4], rotate: (i) => [-30, 25, 20, -25][i % 4], opacity: 0, ease: "power1.in" }, 0)
+        .to(q(".hero-star"), { scale: mobile ? 2.2 : 3, rotate: 24, ease: "power1.in" }, 0);
+    });
 
-    return () => { window.removeEventListener("mousemove", onMove); window.removeEventListener("qtv:splash-done", play); };
+    return () => { mm.revert(); window.removeEventListener("mousemove", onMove); window.removeEventListener("qtv:splash-done", play); };
   }, { scope: root });
 
   return (
     <section ref={root} className="relative h-[100svh] min-h-[720px] overflow-hidden bg-night text-white [perspective:1200px]">
+      <div className="hero-stage absolute inset-0 will-change-transform">
       <video className="absolute inset-0 h-full w-full object-cover opacity-25 motion-reduce:hidden" src="/video/hero.mp4" autoPlay muted loop playsInline aria-hidden onError={(e) => (e.currentTarget.style.display = "none")} />
 
       {/* Liquid blobs */}
@@ -79,7 +88,9 @@ export default function Hero() {
       <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,transparent_30%,rgba(12,46,37,.85)_100%)]" />
 
       <div className="absolute right-[-12vw] top-1/2 -translate-y-1/2 md:right-[4vw]">
-        <RubStar className="hero-star h-[95vw] w-[95vw] text-gold/50 md:h-[44vw] md:w-[44vw]" strokeWidth={0.7} />
+        <span className="hero-star block h-[75vw] w-[95vw] opacity-[.22] md:h-[35vw] md:w-[44vw]">
+          <LogoMark variant="gold" className="block h-full w-full" />
+        </span>
       </div>
 
       <div className="iqra pointer-events-none absolute right-[4vw] top-[max(9%,96px)] w-[46vw] md:right-[12vw] md:top-1/2 md:w-[32vw] md:-translate-y-1/2">
@@ -130,7 +141,7 @@ export default function Hero() {
         </div>
       </div>
 
-      <div className="hero-veil pointer-events-none absolute inset-0 bg-sage opacity-0" />
+      </div>
     </section>
   );
 }

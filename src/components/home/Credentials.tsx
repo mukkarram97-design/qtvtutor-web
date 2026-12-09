@@ -1,5 +1,6 @@
 "use client";
 import Link from "next/link";
+import AnimatedMark from "@/components/ui/AnimatedMark";
 import { useRef } from "react";
 import { gsap, useGSAP, prefersReducedMotion } from "@/lib/gsap";
 import { site } from "@/lib/site";
@@ -76,7 +77,7 @@ export default function Credentials() {
             {chain.map((c) => (
               <li key={c.k} className={`chain-node relative grid grid-cols-[56px_1fr] items-center gap-5 rounded-2xl border p-4 ${c.you ? "glass border-gold/60" : "border-transparent"}`}>
                 <span className={`chain-dot relative z-10 grid h-14 w-14 place-items-center rounded-full border-2 ${c.you ? "border-gold bg-gold text-night" : "border-gold/60 bg-[#08130f] text-gold"}`}>
-                  {c.you ? "★" : "✦"}
+                  <AnimatedMark variant={c.you ? "white" : "gold"} parallax={false} className="h-6 w-7" />
                 </span>
                 <span>
                   <span className={`block font-display text-2xl ${c.you ? "text-gold-soft" : ""}`}>{withSaw(c.k)}</span>

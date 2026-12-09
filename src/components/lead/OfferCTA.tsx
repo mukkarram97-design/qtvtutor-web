@@ -1,5 +1,5 @@
 import Link from "next/link";
-import RubStar from "@/components/ui/RubStar";
+import AnimatedMark from "@/components/ui/AnimatedMark";
 
 /** Informative CTA: explains exactly what the free offer includes before asking. */
 export default function OfferCTA() {
@@ -12,7 +12,7 @@ export default function OfferCTA() {
     <section className="bg-sage py-20 md:py-28">
       <div className="container-x">
         <div className="relative grid overflow-hidden rounded-[24px] bg-[linear-gradient(120deg,#0c2e25,#1e1240_70%,#3b1235)] text-white md:grid-cols-[1.1fr_1fr]">
-          <RubStar className="pointer-events-none absolute -right-24 -top-24 h-[420px] w-[420px] animate-[spin_40s_linear_infinite] text-gold/20 motion-reduce:animate-none" strokeWidth={0.6} />
+          <AnimatedMark variant="gold" className="pointer-events-none absolute -right-24 -top-16 h-[340px] w-[430px] opacity-20" />
           <div className="relative p-8 md:p-12">
             <span className="chip bg-gold/20 text-gold-soft">Free, no card needed</span>
             <h2 className="mt-5 text-[clamp(2.4rem,4.6vw,4.25rem)]">3 free trial classes.<br /><span className="text-gradient-gold">Here’s what you get.</span></h2>

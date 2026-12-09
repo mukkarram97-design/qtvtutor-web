@@ -2,6 +2,7 @@ import Link from "next/link";
 import { courses, site } from "@/lib/site";
 import Logo from "@/components/ui/Logo";
 import SocialIcon from "@/components/ui/SocialIcons";
+import FooterWater from "./FooterWater";
 
 const learn: [string, string][] = [
   ["About", "/about"],
@@ -15,7 +16,7 @@ const learn: [string, string][] = [
 // 44px tall on touch screens, a little tighter from lg.
 const link = "inline-flex min-h-11 min-w-11 items-center leading-snug text-white/65 transition-colors hover:text-gold lg:min-h-0 lg:py-1.5";
 
-const legal = "inline-flex min-h-11 items-center text-ink transition-colors hover:text-brand-green lg:min-h-0 lg:py-1.5";
+const legal = "inline-flex min-h-11 items-center text-white/60 transition-colors hover:text-gold lg:min-h-0 lg:py-1.5";
 
 export default function Footer() {
   const year = new Date().getFullYear();
@@ -27,6 +28,7 @@ export default function Footer() {
       <div aria-hidden className="pointer-events-none absolute inset-0">
         <div className="absolute inset-0 bg-[radial-gradient(60%_45%_at_0%_100%,rgba(29,154,116,.22),transparent_70%)]" />
         <div className="absolute inset-0 bg-[radial-gradient(60%_45%_at_100%_100%,rgba(124,58,237,.22),transparent_70%)]" />
+        <div className="absolute inset-x-0 bottom-0 h-[60%] bg-[radial-gradient(50%_60%_at_50%_100%,rgba(170,147,49,.12),transparent_70%)]" />
         <div className="pattern-girih absolute inset-0 opacity-30" />
       </div>
 
@@ -108,23 +110,18 @@ export default function Footer() {
           </figcaption>
         </figure>
 
-      </div>
+        {/* C) Wordmark filling with water as you reach the bottom */}
+        <div className="mt-16 md:mt-20">
+          <FooterWater />
+        </div>
 
-      {/* C) Light closing band: the full-colour logo rising out of the dark footer.
-          pb-40 keeps the sticky bar and the WhatsApp / Ustadh buttons clear of the legal links. */}
-      <div className="relative mt-16 overflow-hidden rounded-t-[32px] bg-[linear-gradient(180deg,#EEF3EE,#FFFFFF)] text-ink md:mt-20">
-        <div aria-hidden className="pattern-girih-brand pointer-events-none absolute inset-0 opacity-30" />
-        <div className="relative px-[4vw] pb-40 pt-14 md:pt-20">
-          <Link href="/" aria-label="QTV Tutor home" className="mx-auto block w-[min(92vw,1100px)] max-w-full rounded-2xl">
-            <Logo variant="color" animated className="h-auto w-full" />
-          </Link>
-          <div className="mx-auto mt-12 flex w-full max-w-[1100px] flex-col gap-1 border-t border-ink/10 pt-6 text-ink/80 md:mt-16 md:flex-row md:items-center md:justify-between md:gap-4">
-            <p>© {year} QTV Tutor. All rights reserved.</p>
-            <ul className="flex flex-wrap items-center gap-x-6">
-              <li><Link href="/privacy" className={legal}>Privacy policy</Link></li>
-              <li><Link href="/terms" className={legal}>Terms</Link></li>
-            </ul>
-          </div>
+        {/* D) Bottom row. pb-40: the sticky bar and the WhatsApp / Ustadh buttons never cover it. */}
+        <div className="mx-auto mt-10 flex w-full max-w-[1100px] flex-col gap-1 border-t border-white/10 pb-40 pt-6 text-white/60 md:mt-14 md:flex-row md:items-center md:justify-between md:gap-4">
+          <p>© {year} QTV Tutor. All rights reserved.</p>
+          <ul className="flex flex-wrap items-center gap-x-6">
+            <li><Link href="/privacy" className={legal}>Privacy policy</Link></li>
+            <li><Link href="/terms" className={legal}>Terms</Link></li>
+          </ul>
         </div>
       </div>
     </footer>

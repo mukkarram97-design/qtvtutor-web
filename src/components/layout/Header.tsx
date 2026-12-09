@@ -4,24 +4,58 @@ import { useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
 import { audiences, courses, nav, site, type Audience } from "@/lib/site";
 import Logo from "@/components/ui/Logo";
-import RubStar from "@/components/ui/RubStar";
+import AnimatedMark from "@/components/ui/AnimatedMark";
 
 type Menu = "courses" | "discover" | null;
 
 export default function Header() {
   const [open, setOpen] = useState<Menu>(null);
   const [tab, setTab] = useState<Audience>("children");
-  const [scrolled, setScrolled] = useState(false);
+  // `past` flips at p = 0.5 and only switches hover tints / menu placement; everything visible is driven by --p.
+  const [past, setPast] = useState(false);
+  const hdr = useRef<HTMLElement>(null);
+  const pRef = useRef(0);
   const [mobile, setMobile] = useState(false);
   const [hover, setHover] = useState<string | null>(null);
   const closeTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
 
+  // Scroll progress p: 0 at the top → 1 after 140px, written to CSS variables once per frame.
+  // --p drives shape (inset, offset, height, radius, blur, shadow, rim); --l drives colour (forced dark while the drawer is open).
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 40);
-    onScroll();
+    let raf = 0;
+    const update = () => {
+      raf = 0;
+      const p = Math.min(1, Math.max(0, window.scrollY / 140));
+      if (p === pRef.current && hdr.current?.style.getPropertyValue("--p")) return;
+      pRef.current = p;
+      hdr.current?.style.setProperty("--p", p.toFixed(4));
+      if (!hdr.current?.hasAttribute("data-drawer")) hdr.current?.style.setProperty("--l", p.toFixed(4));
+      setPast((was) => (was !== p > 0.5 ? p > 0.5 : was));
+    };
+    const onScroll = () => { if (!raf) raf = requestAnimationFrame(update); };
+    // Pill geometry for the current width (read once per resize, used by transforms only)
+    const measure = () => {
+      const h = hdr.current; if (!h) return;
+      const W = document.documentElement.clientWidth;
+      const md = W >= 768;
+      const pillW = Math.min(W - 24, 1180);
+      const px0 = md ? 32 : 20, px1 = md ? 20 : 16;
+      const pad0 = Math.max(px0, (W - 1240) / 2 + px0); // .container-x content edge
+      h.style.setProperty("--pw", `${pillW}px`);
+      h.style.setProperty("--sx0", (W / pillW).toFixed(5));
+      h.style.setProperty("--dx", `${((W - pillW) / 2 + px1 - pad0).toFixed(2)}px`);
+    };
+    const onResize = () => { measure(); onScroll(); };
+    measure();
+    update();
     window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
+    window.addEventListener("resize", onResize);
+    return () => { window.removeEventListener("scroll", onScroll); window.removeEventListener("resize", onResize); cancelAnimationFrame(raf); };
   }, []);
+
+  useEffect(() => {
+    hdr.current?.style.setProperty("--l", mobile ? "0" : pRef.current.toFixed(4));
+  }, [mobile]);
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => e.key === "Escape" && (setOpen(null), setMobile(false));
@@ -32,15 +66,16 @@ export default function Header() {
   const enter = (m: Menu) => { if (closeTimer.current) clearTimeout(closeTimer.current); setOpen(m); };
   const leave = () => { closeTimer.current = setTimeout(() => setOpen(null), 160); };
 
-  const solid = scrolled || open !== null;
-  // Scrolled pill is light glass: logo in its real colours, ink text. Top of page and drawer stay dark/white.
-  const light = scrolled && !mobile;
+  // Light glass pill (ink text, colour logo) once mostly scrolled; the drawer keeps everything white on dark.
+  const light = past && !mobile;
   const tabCourses = courses.filter((c) => c.audience.includes(tab));
 
   return (
-    <header className="fixed inset-x-0 top-0 z-50" onMouseLeave={leave}>
-      {/* Phone bar — hides once you scroll */}
-      <div className={`hidden overflow-hidden bg-night text-[0.8rem] text-white/70 transition-all duration-500 md:block ${scrolled ? "max-h-0" : "max-h-10 max-lg:max-h-11"}`}>
+    <header ref={hdr} data-drawer={mobile ? "" : undefined} className="nav-hdr fixed inset-x-0 top-0 z-50" onMouseLeave={leave}>
+      {/* Only this wrapper moves: a transform on <header> itself would trap the fixed mobile drawer inside it. */}
+      <div className="nav-move relative z-50">
+      {/* Phone bar: the whole header slides up by its height as p → 1 (transform, no height animation) */}
+      <div className="nav-phone hidden bg-night text-[0.8rem] text-white/70 md:block">
         <div className="container-x flex h-9 items-center justify-end gap-6 max-lg:h-11">
           {site.phones.map((p) => (
             <a key={p.country} href={p.href} className="inline-flex items-center hover:text-gold max-lg:min-h-11">
@@ -50,23 +85,27 @@ export default function Header() {
         </div>
       </div>
 
-      {/* Bar: full-width at top, detaches into a floating liquid-glass pill on scroll */}
+      {/* Bar: full-width at top, becomes a floating light-glass pill. Every visible property interpolates from --p.
+          The bar's layout box never changes (no layout shift): the pill is one background layer moved by transform,
+          and the logo / button groups slide with translateX. */}
       {/* z-50: stays above the mobile drawer (z-40) so the close button can be tapped */}
-      <div className={`relative z-50 transition-[padding] duration-700 ease-[cubic-bezier(.22,1,.36,1)] ${scrolled ? "px-3 pt-3" : "px-0 pt-0"}`}>
-        <div
-          className={`nav-shell relative mx-auto transition-all duration-700 ease-[cubic-bezier(.22,1,.36,1)] ${
-            scrolled
-              ? `max-w-[1180px] rounded-2xl ${light ? "nav-glass-light" : "nav-glass"}`
-              : `max-w-[100vw] rounded-none ${open ? "bg-night/95 backdrop-blur-md" : "bg-transparent"}`
-          }`}
-        >
-        {scrolled && <span aria-hidden className="nav-liquid pointer-events-none absolute inset-0 overflow-hidden rounded-2xl"><span /></span>}
-        <div className={`relative flex items-center gap-8 transition-all duration-700 ${light ? "text-ink" : "text-white"} ${scrolled ? "h-[64px] px-4 md:px-5" : "container-x h-[76px]"}`}>
-          <Link href="/" aria-label="QTV Tutor home" onClick={() => setOpen(null)} className="flex min-h-11 shrink-0 items-center">
-            <Logo variant={light ? "color" : "white"} className={`transition-[height] duration-500 max-md:!h-8 ${scrolled ? "h-[34px]" : "h-10"}`} />
+      <div className="relative z-50">
+        <div className="nav-shell relative">
+        <span aria-hidden className="nav-bg pointer-events-none">
+          {/* dark backing while a mega menu is open at the top of the page */}
+          <span className={`absolute inset-0 rounded-[inherit] bg-night/95 transition-opacity duration-300 ${open && !past ? "opacity-100" : "opacity-0"}`} />
+          <span className="nav-liquid absolute inset-0 overflow-hidden rounded-[inherit]"><span /></span>
+        </span>
+        <div className="nav-row relative flex h-full items-center gap-8">
+          <Link href="/" aria-label="QTV Tutor home" onClick={() => setOpen(null)} className="nav-l flex min-h-11 shrink-0 items-center">
+            {/* white and colour logos stacked, cross-faded by --l */}
+            <span className="nav-logo relative block">
+              <Logo variant="white" className="nav-logo-white h-full" />
+              <Logo variant="color" className="nav-logo-color absolute inset-0 h-full" />
+            </span>
           </Link>
 
-          <nav className="hidden flex-1 items-center justify-center gap-0.5 lg:flex" aria-label="Main" onMouseLeave={() => setHover(null)}>
+          <nav className="nav-c hidden flex-1 items-center justify-center gap-0.5 lg:flex" aria-label="Main" onMouseLeave={() => setHover(null)}>
             <NavTrigger light={light} label="Courses" hover={hover} setHover={setHover} active={open === "courses"} onEnter={() => enter("courses")} onToggle={() => setOpen(open === "courses" ? null : "courses")} />
             <NavTrigger light={light} label="Discover" hover={hover} setHover={setHover} active={open === "discover"} onEnter={() => enter("discover")} onToggle={() => setOpen(open === "discover" ? null : "discover")} />
             <NavLink light={light} href="/fees" label="Fees" hover={hover} setHover={setHover} onEnter={() => setOpen(null)} />
@@ -74,20 +113,20 @@ export default function Header() {
             <NavLink light={light} href="/contact" label="Contact" hover={hover} setHover={setHover} onEnter={() => setOpen(null)} />
           </nav>
 
-          <div className="ml-auto hidden items-center gap-3 lg:flex">
-            <a href={site.studentLogin} className={`px-3 py-2 text-sm transition-colors ${light ? "text-ink hover:text-brand-green" : "text-white/80 hover:text-gold"}`}>Student login</a>
+          <div className="nav-r ml-auto hidden items-center gap-3 lg:flex">
+            <a href={site.studentLogin} className={`px-3 py-2 text-sm transition-colors ${light ? "hover:text-brand-green" : "hover:text-gold"}`}>Student login</a>
             <Link href="/free-trial" className="btn btn-primary shine py-3">Get 3 free classes</Link>
           </div>
 
           <button
-            className={`ml-auto grid h-11 w-11 place-items-center rounded-[10px] border transition-colors lg:hidden ${light ? "border-ink/20" : "border-white/20"}`}
+            className="nav-burger nav-r ml-auto grid h-11 w-11 place-items-center rounded-[10px] border lg:hidden"
             aria-label={mobile ? "Close menu" : "Open menu"}
             aria-expanded={mobile}
             onClick={() => setMobile(!mobile)}
           >
             <span className="relative block h-3 w-5">
-              <span className={`absolute left-0 h-0.5 w-5 transition ${light ? "bg-ink" : "bg-white"} ${mobile ? "top-1.5 rotate-45" : "top-0"}`} />
-              <span className={`absolute left-0 h-0.5 w-5 transition ${light ? "bg-ink" : "bg-white"} ${mobile ? "top-1.5 -rotate-45" : "top-3"}`} />
+              <span className={`absolute left-0 h-0.5 w-5 bg-current transition ${mobile ? "top-1.5 rotate-45" : "top-0"}`} />
+              <span className={`absolute left-0 h-0.5 w-5 bg-current transition ${mobile ? "top-1.5 -rotate-45" : "top-3"}`} />
             </span>
           </button>
         </div>
@@ -102,7 +141,7 @@ export default function Header() {
               animate={{ opacity: 1, y: 0, clipPath: "inset(0 0 0% 0)" }}
               exit={{ opacity: 0, y: -8, clipPath: "inset(0 0 100% 0)" }}
               transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
-              className={`absolute left-1/2 hidden w-[min(1180px,calc(100vw-24px))] -translate-x-1/2 overflow-hidden border border-white/10 bg-night/95 text-white shadow-[0_40px_80px_-20px_rgba(0,0,0,.6)] backdrop-blur-2xl lg:block ${scrolled ? "mt-2 rounded-2xl" : "rounded-b-2xl"}`}
+              className={`absolute left-1/2 hidden w-[min(1180px,calc(100vw-24px))] -translate-x-1/2 overflow-hidden border border-white/10 bg-night/95 text-white shadow-[0_40px_80px_-20px_rgba(0,0,0,.6)] backdrop-blur-2xl lg:block ${past ? "mt-2 rounded-2xl" : "rounded-b-2xl"}`}
               onMouseEnter={() => enter(open)}
             >
               <div className="pattern-girih pointer-events-none absolute inset-0 opacity-60" />
@@ -154,7 +193,7 @@ export default function Header() {
                   </AnimatePresence>
 
                   <div className="relative overflow-hidden rounded-2xl bg-emerald/90 p-6">
-                    <RubStar className="absolute -right-10 -top-10 h-44 w-44 text-gold/40" />
+                    <AnimatedMark variant="gold" mode="mount" className="pointer-events-none absolute -bottom-8 -right-10 h-36 w-44 opacity-30" />
                     <p className="arabic text-4xl text-gold-soft">اقْرَأْ</p>
                     <p className="mt-3 font-display text-2xl leading-tight">Not sure where to start?</p>
                     <p className="mt-2 text-sm text-white/80">A senior mentor will check your level for free and recommend a course.</p>
@@ -174,6 +213,8 @@ export default function Header() {
             </motion.div>
           )}
         </AnimatePresence>
+      </div>
+
       </div>
 
       {/* ───────── Mobile drawer ───────── */}
@@ -231,7 +272,7 @@ function NavTrigger({ label, active, onEnter, onToggle, hover, setHover, light }
       onFocus={() => setHover(label)}
       onClick={onToggle}
       aria-expanded={active}
-      className={`relative isolate flex items-center gap-1.5 rounded-[10px] px-4 py-2 text-[1rem] transition-colors ${active ? (light ? "text-brand-green" : "text-gold") : light ? "text-ink hover:text-brand-green" : "text-white/85 hover:text-white"}`}
+      className={`relative isolate flex items-center gap-1.5 rounded-[10px] px-4 py-2 text-[1rem] transition-colors ${active ? (light ? "text-brand-green" : "text-gold") : light ? "hover:text-brand-green" : "hover:text-white"}`}
     >
       <Liquid show={hover === label} light={light} />
       {label}
@@ -245,7 +286,7 @@ function NavTrigger({ label, active, onEnter, onToggle, hover, setHover, light }
 function NavLink({ href, label, onEnter, hover, setHover, light }: { href: string; label: string; onEnter: () => void; light?: boolean } & HoverProps) {
   return (
     <Link href={href} onMouseEnter={() => { onEnter(); setHover(label); }} onFocus={() => setHover(label)}
-      className={`relative isolate rounded-[10px] px-4 py-2 text-[1rem] transition-colors ${light ? "text-ink hover:text-brand-green" : "text-white/85 hover:text-white"}`}>
+      className={`relative isolate rounded-[10px] px-4 py-2 text-[1rem] transition-colors ${light ? "hover:text-brand-green" : "hover:text-white"}`}>
       <Liquid show={hover === label} light={light} />
       {label}
     </Link>

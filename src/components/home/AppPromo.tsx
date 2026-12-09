@@ -1,7 +1,7 @@
 "use client";
 import { useRef } from "react";
 import { gsap, useGSAP, prefersReducedMotion } from "@/lib/gsap";
-import RubStar from "@/components/ui/RubStar";
+import AnimatedMark from "@/components/ui/AnimatedMark";
 import StoreBadges from "@/components/ui/StoreBadges";
 
 export default function AppPromo() {
@@ -10,7 +10,6 @@ export default function AppPromo() {
     if (prefersReducedMotion()) return;
     gsap.fromTo(".phone-a", { y: 120, rotate: -10 }, { y: -40, rotate: -4, ease: "none", scrollTrigger: { trigger: root.current, scrub: true } });
     gsap.fromTo(".phone-b", { y: 200, rotate: 12 }, { y: -10, rotate: 6, ease: "none", scrollTrigger: { trigger: root.current, scrub: true } });
-    gsap.fromTo(".app-star", { rotate: 0 }, { rotate: 90, ease: "none", scrollTrigger: { trigger: root.current, scrub: true } });
   }, { scope: root });
 
   return (
@@ -29,7 +28,7 @@ export default function AppPromo() {
         </div>
 
         <div className="relative h-[560px]">
-          <RubStar className="app-star absolute left-1/2 top-1/2 h-[520px] w-[520px] -translate-x-1/2 -translate-y-1/2 text-gold/40" strokeWidth={0.8} />
+          <AnimatedMark className="pointer-events-none absolute left-1/2 top-1/2 h-[400px] w-[min(500px,100%)] -translate-x-1/2 -translate-y-1/2 opacity-20" />
           <Phone className="phone-a left-[8%] top-10" title="Today’s class" lines={["Surah Al-Mulk, ayah 1–5", "Tutor: Ustadha Amina", "6:30 pm your time"]} />
           <Phone className="phone-b right-[6%] top-24" title="Progress report" lines={["Tajweed: madd rules ✓", "New sabaq: 5 lines", "Next: revise ayah 1–10"]} dark />
         </div>

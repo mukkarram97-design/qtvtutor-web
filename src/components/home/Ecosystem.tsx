@@ -1,7 +1,7 @@
 "use client";
 import { useRef } from "react";
 import { gsap, useGSAP, prefersReducedMotion } from "@/lib/gsap";
-import RubStar from "@/components/ui/RubStar";
+import AnimatedMark from "@/components/ui/AnimatedMark";
 
 const I = ({ d, c = "currentColor" }: { d: string; c?: string }) => (
   <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke={c} strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden><path d={d} /></svg>
@@ -72,7 +72,7 @@ export default function Ecosystem() {
             <Col title="Learners" faded items={[["child", "Children"], ["user", "Adults"], ["heart", "Sisters"], ["star", "New Muslims"]]} />
             <Connector label="Free trial" />
             <div className="eco-col glass-light flex-1 rounded-2xl p-5">
-              <p className="flex items-center gap-2 font-display text-2xl text-night"><RubStar className="h-7 w-7 text-gold" strokeWidth={5} />QTV Tutor</p>
+              <p className="flex items-center gap-2 font-display text-2xl text-night"><AnimatedMark className="h-7 w-9" parallax={false} />QTV Tutor</p>
               <p className="text-sm text-mist">Your online academy</p>
               <div className="mt-4 rounded-xl bg-[linear-gradient(135deg,#1d9a74,#14b8a6)] p-3 text-white"><p className="font-semibold">Student portal</p><p className="text-sm text-white/80">Web and app</p></div>
               <ul className="mt-3 space-y-2.5">{[["search", "Find a course"], ["check", "Free assessment"], ["cal", "Pick a schedule"], ["play", "Join live class"], ["card", "Pay monthly"], ["chart", "Track progress"]].map(([i, t]) => <li key={t} className="eco-item flex items-center gap-2.5 text-base leading-snug lg:text-[0.95rem] text-mist"><I d={icons[i as keyof typeof icons]} c="#1d9a74" />{t}</li>)}</ul>

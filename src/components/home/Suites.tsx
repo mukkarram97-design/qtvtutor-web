@@ -3,7 +3,7 @@ import Link from "next/link";
 import { useRef } from "react";
 import { gsap, useGSAP, prefersReducedMotion } from "@/lib/gsap";
 import { Laptop, Phone, Tablet, StudentScreen, ParentPhoneScreen, ParentTabletScreen, TeacherScreen } from "@/components/mockups/Devices";
-import RubStar from "@/components/ui/RubStar";
+import AnimatedMark from "@/components/ui/AnimatedMark";
 
 const suites = [
   {
@@ -54,7 +54,7 @@ export default function Suites() {
 
         <div className="relative mt-16 grid gap-8 md:grid-cols-2">
           <span className="suite-hub absolute left-1/2 top-[38%] z-10 hidden h-16 w-16 -translate-x-1/2 place-items-center rounded-full bg-white shadow-xl md:grid">
-            <RubStar className="h-10 w-10 text-gold" strokeWidth={4} />
+            <AnimatedMark className="h-9 w-11" parallax={false} />
           </span>
           {suites.map((s) => (
             <article key={s.title} className="suite-card tilt group overflow-hidden rounded-[24px] border border-night/10 bg-white shadow-[0_40px_80px_-50px_rgba(12,46,37,.5)]">
