@@ -18,7 +18,7 @@ export const metadata: Metadata = {
   appleWebApp: { title: "QTV Tutor" },
 };
 
-export const viewport: Viewport = { themeColor: "#0c2e25" };
+export const viewport: Viewport = { themeColor: "#035031" };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (

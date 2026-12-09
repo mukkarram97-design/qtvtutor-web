@@ -1,6 +1,7 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
 import { gsap, prefersReducedMotion } from "@/lib/gsap";
+import Logo from "@/components/ui/Logo";
 
 /**
  * Homepage splash (every visit to /).
@@ -24,6 +25,7 @@ export default function Splash() {
     };
 
     if (prefersReducedMotion()) {
+      gsap.set(q(".sp-mark"), { opacity: 1 });
       const t = gsap.to(el, { opacity: 0, duration: 0.4, delay: 0.3, onComplete: finish });
       return () => { t.kill(); document.documentElement.style.overflow = ""; };
     }
@@ -39,6 +41,7 @@ export default function Splash() {
         const n = q(".sp-count")[0] as HTMLElement | undefined; if (n) n.textContent = String(Math.round(counter.v));
       } }, 0)
       .fromTo(q(".sp-bar"), { scaleX: 0 }, { scaleX: 1, duration: 1.9, ease: "power2.inOut" }, 0)
+      .fromTo(q(".sp-mark"), { opacity: 0, y: 6 }, { opacity: 1, y: 0, duration: 0.5, ease: "power2.out" }, 1.4)
       .to(q(".sp-content"), { scale: 1.15, opacity: 0, filter: "blur(10px)", duration: 0.55, ease: "power2.in" }, 2.0)
       .to(q(".sp-door-l"), { xPercent: -100, duration: 0.9, ease: "expo.inOut" }, 2.25)
       .to(q(".sp-door-r"), { xPercent: 100, duration: 0.9, ease: "expo.inOut" }, 2.25)
@@ -74,6 +77,7 @@ export default function Splash() {
               </text>
             </svg>
           </div>
+          <Logo variant="white" mark className="sp-mark mt-2 h-8 opacity-0" />
           <div className="mt-4 w-56">
             <div className="h-[3px] overflow-hidden rounded bg-white/10"><div className="sp-bar h-full origin-left bg-[linear-gradient(90deg,#1d9a74,#c9a54a,#f472b6)]" /></div>
             <p className="mt-3 flex justify-between text-sm text-white/60"><span>Preparing your classroom</span><span><span className="sp-count">0</span>%</span></p>

@@ -4,8 +4,7 @@
 export const site = {
   name: "QTV Tutor",
   founded: 2012,
-  logo: "/brand/logo.svg", // copy https://www.qtvtutor.com/wp-content/uploads/2024/03/logo-2.svg here
-  logoFallback: "https://www.qtvtutor.com/wp-content/uploads/2024/03/logo-2.svg",
+  logo: "/brand/logo.svg", // official logo-2.svg; the site renders it inline from src/lib/logoPaths.ts
   studentLogin: "https://www.qtvtutor.com/",
   whatsapp: "https://wa.me/922111127911",
   phones: [

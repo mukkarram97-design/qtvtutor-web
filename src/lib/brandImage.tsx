@@ -1,18 +1,33 @@
 import { readFile } from "node:fs/promises";
 import { join } from "node:path";
+import { LOGO_GOLD, LOGO_GREEN, LOGO_VIEWBOX, MARK_VIEWBOX, mark, wordmark, type LogoShape } from "@/lib/logoPaths";
 
-/** Clash Display 600 (ITF Free Font License), bundled so OG / app icons render in the brand face. */
+/** Clash Display 600 (ITF Free Font License), bundled so the OG image renders in the brand face. */
 export const clashDisplay = () => readFile(join(process.cwd(), "assets/fonts/ClashDisplay-Semibold.ttf"));
 
-/** Rub el Hizb mark used by the app icon and OG image (same geometry as src/app/icon.svg). */
-export function StarMark({ size, stroke = 4 }: { size: number; stroke?: number }) {
+const shape = (s: LogoShape, fill: string, i: number) => {
+  const rule = s.evenodd ? { fillRule: "evenodd" as const, clipRule: "evenodd" as const } : {};
+  return s.el === "polygon"
+    ? <polygon key={i} points={s.points} fill={fill} {...rule} />
+    : <path key={i} d={s.d} fill={fill} {...rule} />;
+};
+
+/** Full colour logo (mark + wordmark) for next/og images. */
+export function BrandLogo({ width }: { width: number }) {
+  const { w, h } = LOGO_VIEWBOX;
   return (
-    <svg width={size} height={size} viewBox="0 0 64 64">
-      <g fill="none" stroke="#c9a54a" strokeWidth={stroke} strokeLinejoin="miter">
-        <rect x="18" y="18" width="28" height="28" />
-        <rect x="18" y="18" width="28" height="28" transform="rotate(45 32 32)" />
-      </g>
-      <circle cx="32" cy="32" r="5" fill="#c9a54a" />
+    <svg width={width} height={(width * h) / w} viewBox={`0 0 ${w} ${h}`}>
+      {[...mark, ...wordmark].map((s, i) => shape(s, s.tone === "gold" ? LOGO_GOLD : LOGO_GREEN, i))}
+    </svg>
+  );
+}
+
+/** App-icon mark: white with the swoosh kept gold (same as src/app/icon.svg). */
+export function BrandMarkIcon({ width }: { width: number }) {
+  const { w, h } = MARK_VIEWBOX;
+  return (
+    <svg width={width} height={(width * h) / w} viewBox={`0 0 ${w} ${h}`}>
+      {mark.map((s, i) => shape(s, s.tone === "gold" ? LOGO_GOLD : "#FFFFFF", i))}
     </svg>
   );
 }

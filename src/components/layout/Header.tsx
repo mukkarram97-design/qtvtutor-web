@@ -33,6 +33,8 @@ export default function Header() {
   const leave = () => { closeTimer.current = setTimeout(() => setOpen(null), 160); };
 
   const solid = scrolled || open !== null;
+  // Scrolled pill is light glass: logo in its real colours, ink text. Top of page and drawer stay dark/white.
+  const light = scrolled && !mobile;
   const tabCourses = courses.filter((c) => c.audience.includes(tab));
 
   return (
@@ -54,38 +56,38 @@ export default function Header() {
         <div
           className={`nav-shell relative mx-auto transition-all duration-700 ease-[cubic-bezier(.22,1,.36,1)] ${
             scrolled
-              ? "max-w-[1180px] rounded-2xl nav-glass"
+              ? `max-w-[1180px] rounded-2xl ${light ? "nav-glass-light" : "nav-glass"}`
               : `max-w-[100vw] rounded-none ${open ? "bg-night/95 backdrop-blur-md" : "bg-transparent"}`
           }`}
         >
         {scrolled && <span aria-hidden className="nav-liquid pointer-events-none absolute inset-0 overflow-hidden rounded-2xl"><span /></span>}
-        <div className={`relative flex items-center gap-8 text-white transition-all duration-700 ${scrolled ? "h-[64px] px-4 md:px-5" : "container-x h-[76px]"}`}>
+        <div className={`relative flex items-center gap-8 transition-all duration-700 ${light ? "text-ink" : "text-white"} ${scrolled ? "h-[64px] px-4 md:px-5" : "container-x h-[76px]"}`}>
           <Link href="/" aria-label="QTV Tutor home" onClick={() => setOpen(null)} className="flex min-h-11 shrink-0 items-center">
-            <Logo className={`rounded-lg bg-white/95 px-3 py-2 transition-all duration-500 ${scrolled ? "h-9" : "h-11"}`} />
+            <Logo variant={light ? "color" : "white"} className={`transition-[height] duration-500 max-md:!h-8 ${scrolled ? "h-[34px]" : "h-10"}`} />
           </Link>
 
           <nav className="hidden flex-1 items-center justify-center gap-0.5 lg:flex" aria-label="Main" onMouseLeave={() => setHover(null)}>
-            <NavTrigger label="Courses" hover={hover} setHover={setHover} active={open === "courses"} onEnter={() => enter("courses")} onToggle={() => setOpen(open === "courses" ? null : "courses")} />
-            <NavTrigger label="Discover" hover={hover} setHover={setHover} active={open === "discover"} onEnter={() => enter("discover")} onToggle={() => setOpen(open === "discover" ? null : "discover")} />
-            <NavLink href="/fees" label="Fees" hover={hover} setHover={setHover} onEnter={() => setOpen(null)} />
-            <NavLink href="/faq" label="FAQs" hover={hover} setHover={setHover} onEnter={() => setOpen(null)} />
-            <NavLink href="/contact" label="Contact" hover={hover} setHover={setHover} onEnter={() => setOpen(null)} />
+            <NavTrigger light={light} label="Courses" hover={hover} setHover={setHover} active={open === "courses"} onEnter={() => enter("courses")} onToggle={() => setOpen(open === "courses" ? null : "courses")} />
+            <NavTrigger light={light} label="Discover" hover={hover} setHover={setHover} active={open === "discover"} onEnter={() => enter("discover")} onToggle={() => setOpen(open === "discover" ? null : "discover")} />
+            <NavLink light={light} href="/fees" label="Fees" hover={hover} setHover={setHover} onEnter={() => setOpen(null)} />
+            <NavLink light={light} href="/faq" label="FAQs" hover={hover} setHover={setHover} onEnter={() => setOpen(null)} />
+            <NavLink light={light} href="/contact" label="Contact" hover={hover} setHover={setHover} onEnter={() => setOpen(null)} />
           </nav>
 
           <div className="ml-auto hidden items-center gap-3 lg:flex">
-            <a href={site.studentLogin} className="px-3 py-2 text-sm text-white/80 hover:text-gold">Student login</a>
+            <a href={site.studentLogin} className={`px-3 py-2 text-sm transition-colors ${light ? "text-ink hover:text-brand-green" : "text-white/80 hover:text-gold"}`}>Student login</a>
             <Link href="/free-trial" className="btn btn-primary shine py-3">Get 3 free classes</Link>
           </div>
 
           <button
-            className="ml-auto grid h-11 w-11 place-items-center rounded-[10px] border border-white/20 lg:hidden"
+            className={`ml-auto grid h-11 w-11 place-items-center rounded-[10px] border transition-colors lg:hidden ${light ? "border-ink/20" : "border-white/20"}`}
             aria-label={mobile ? "Close menu" : "Open menu"}
             aria-expanded={mobile}
             onClick={() => setMobile(!mobile)}
           >
             <span className="relative block h-3 w-5">
-              <span className={`absolute left-0 h-0.5 w-5 bg-white transition ${mobile ? "top-1.5 rotate-45" : "top-0"}`} />
-              <span className={`absolute left-0 h-0.5 w-5 bg-white transition ${mobile ? "top-1.5 -rotate-45" : "top-3"}`} />
+              <span className={`absolute left-0 h-0.5 w-5 transition ${light ? "bg-ink" : "bg-white"} ${mobile ? "top-1.5 rotate-45" : "top-0"}`} />
+              <span className={`absolute left-0 h-0.5 w-5 transition ${light ? "bg-ink" : "bg-white"} ${mobile ? "top-1.5 -rotate-45" : "top-3"}`} />
             </span>
           </button>
         </div>
@@ -213,23 +215,25 @@ export default function Header() {
 type HoverProps = { hover: string | null; setHover: (v: string | null) => void };
 
 /** The liquid pill slides between links with a springy morph. */
-function Liquid({ show }: { show: boolean }) {
+function Liquid({ show, light }: { show: boolean; light?: boolean }) {
   return show ? (
     <motion.span layoutId="nav-liquid" transition={{ type: "spring", stiffness: 380, damping: 28, mass: 0.8 }}
-      className="absolute inset-0 -z-10 rounded-[10px] bg-[linear-gradient(135deg,rgba(255,255,255,.16),rgba(255,255,255,.06))] shadow-[inset_0_1px_0_rgba(255,255,255,.25),0_8px_20px_-8px_rgba(124,58,237,.6)]" />
+      className={`absolute inset-0 -z-10 rounded-[10px] ${light
+        ? "bg-brand-green/8 shadow-[inset_0_1px_0_rgba(255,255,255,.8),0_6px_16px_-8px_rgba(3,80,49,.35)]"
+        : "bg-[linear-gradient(135deg,rgba(255,255,255,.16),rgba(255,255,255,.06))] shadow-[inset_0_1px_0_rgba(255,255,255,.25),0_8px_20px_-8px_rgba(124,58,237,.6)]"}`} />
   ) : null;
 }
 
-function NavTrigger({ label, active, onEnter, onToggle, hover, setHover }: { label: string; active: boolean; onEnter: () => void; onToggle: () => void } & HoverProps) {
+function NavTrigger({ label, active, onEnter, onToggle, hover, setHover, light }: { label: string; active: boolean; onEnter: () => void; onToggle: () => void; light?: boolean } & HoverProps) {
   return (
     <button
       onMouseEnter={() => { onEnter(); setHover(label); }}
       onFocus={() => setHover(label)}
       onClick={onToggle}
       aria-expanded={active}
-      className={`relative isolate flex items-center gap-1.5 rounded-[10px] px-4 py-2 text-[1rem] transition-colors ${active ? "text-gold" : "text-white/85 hover:text-white"}`}
+      className={`relative isolate flex items-center gap-1.5 rounded-[10px] px-4 py-2 text-[1rem] transition-colors ${active ? (light ? "text-brand-green" : "text-gold") : light ? "text-ink hover:text-brand-green" : "text-white/85 hover:text-white"}`}
     >
-      <Liquid show={hover === label} />
+      <Liquid show={hover === label} light={light} />
       {label}
       <svg width="10" height="10" viewBox="0 0 10 10" className={`transition-transform duration-300 ${active ? "rotate-180" : ""}`} aria-hidden>
         <path d="M1 3l4 4 4-4" stroke="currentColor" fill="none" strokeWidth="1.5" />
@@ -238,11 +242,11 @@ function NavTrigger({ label, active, onEnter, onToggle, hover, setHover }: { lab
   );
 }
 
-function NavLink({ href, label, onEnter, hover, setHover }: { href: string; label: string; onEnter: () => void } & HoverProps) {
+function NavLink({ href, label, onEnter, hover, setHover, light }: { href: string; label: string; onEnter: () => void; light?: boolean } & HoverProps) {
   return (
     <Link href={href} onMouseEnter={() => { onEnter(); setHover(label); }} onFocus={() => setHover(label)}
-      className="relative isolate rounded-[10px] px-4 py-2 text-[1rem] text-white/85 transition-colors hover:text-white">
-      <Liquid show={hover === label} />
+      className={`relative isolate rounded-[10px] px-4 py-2 text-[1rem] transition-colors ${light ? "text-ink hover:text-brand-green" : "text-white/85 hover:text-white"}`}>
+      <Liquid show={hover === label} light={light} />
       {label}
     </Link>
   );
