@@ -12,8 +12,8 @@ const withSaw = (t: string) => t.includes("ﷺ") ? <>{t.replace(" ﷺ", "")} <Sa
 const chain = [
   { k: "The Prophet ﷺ", s: "Received the Quran" },
   { k: "The Companions", s: "Learned it from him" },
-  { k: "Generations of reciters", s: "Teacher to student" },
-  { k: "Your QTV tutor", s: "Holds an ijazah" },
+  { k: "Generations of Reciters", s: "Teacher to student" },
+  { k: "Your QTV Tutor", s: "Holds an ijazah" },
   { k: "You", s: "Next in the chain", you: true },
 ];
 
@@ -40,7 +40,7 @@ export default function Credentials() {
   }, { scope: root });
 
   return (
-    <section ref={root} className="relative overflow-hidden bg-[#08130f] py-24 text-white md:py-36">
+    <section data-nav-theme="dark" ref={root} className="relative overflow-hidden bg-[#08130f] py-24 text-white md:py-36">
       <div className="pointer-events-none absolute inset-0">
         <div className="blob absolute -left-[10%] top-[20%] h-[40vw] w-[40vw] [--blob:rgb(201_165_74/.20)]" />
         <div className="blob absolute right-[-5%] bottom-[-10%] h-[40vw] w-[40vw] [--blob:rgb(124_58_237/.25)] [animation-delay:-9s]" />
@@ -49,8 +49,8 @@ export default function Credentials() {
 
       <div className="container-x relative grid items-center gap-16 lg:grid-cols-[1fr_1.05fr]">
         <div>
-          <span className="chip bg-gold/15 text-gold-soft">Certified, not just qualified</span>
-          <h2 className="h-section mt-5">Taught by <span className="text-gradient-gold whitespace-nowrap">Ijazah-certified</span> tutors.</h2>
+          <span className="chip bg-gold/15 text-gold-soft">Certified, Not Just Qualified</span>
+          <h2 className="h-section mt-5">Taught by <span className="text-gradient-gold whitespace-nowrap">Ijazah-Certified</span> Tutors.</h2>
           <p className="mt-6 max-w-[48ch] text-lg text-white/70">
             An ijazah is a licence to teach the Quran, granted by a teacher who holds one, in an unbroken chain going back to the Prophet <Saw />. When you learn with QTV, you join that chain.
           </p>
@@ -102,9 +102,9 @@ export default function Credentials() {
         <Link href={site.trustpilot} target="_blank" rel="noopener" className="glass-flat group flex flex-col items-start justify-between gap-4 rounded-2xl p-6 transition hover:border-[#00b67a]/60 sm:flex-row sm:items-center">
           <span className="flex items-center gap-4">
             <span className="grid h-12 w-12 shrink-0 place-items-center rounded-lg bg-[#00b67a] text-2xl text-white" aria-hidden>★</span>
-            <span><span className="block text-lg font-semibold">Reviewed by families on Trustpilot</span><span className="text-white/60">Read what parents and students say, in their own words.</span></span>
+            <span><span className="block text-lg font-semibold">Reviewed by Families on Trustpilot</span><span className="text-white/60">Read what parents and students say, in their own words.</span></span>
           </span>
-          <span className="font-semibold text-[#00b67a] group-hover:underline">Read our reviews</span>
+          <span className="font-semibold text-[#00b67a] group-hover:underline">Read Our Reviews</span>
         </Link>
       </div>
     </section>

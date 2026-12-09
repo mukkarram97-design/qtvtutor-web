@@ -27,11 +27,11 @@ export default function Gallery() {
   }, { scope: root });
 
   return (
-    <section ref={root} className="relative overflow-hidden bg-night py-24 text-white md:py-36">
+    <section data-nav-theme="dark" ref={root} className="relative overflow-hidden bg-night py-24 text-white md:py-36">
       <p className="gal-word arabic pointer-events-none absolute left-[10%] top-6 whitespace-nowrap text-[11rem] leading-none text-white/[0.04]">طَلَبُ الْعِلْمِ فَرِيضَةٌ</p>
       <div className="container-x relative">
         <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
-          <h2 className="h-section max-w-[14ch]">Inside a <span className="text-gradient-gold">QTV class.</span></h2>
+          <h2 className="h-section max-w-[14ch]">Inside a <span className="text-gradient-gold">QTV Class.</span></h2>
           <p className="max-w-[40ch] text-lg text-white/70">Real tutors and real students, learning together from 50 countries every day.</p>
         </div>
         <div className="mt-14 grid auto-rows-[240px] grid-cols-1 gap-4 md:grid-cols-4 md:auto-rows-[260px]">

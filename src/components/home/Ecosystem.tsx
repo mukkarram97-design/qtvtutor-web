@@ -51,10 +51,10 @@ export default function Ecosystem() {
   }, { scope: root });
 
   return (
-    <section ref={root} className="relative overflow-hidden bg-[#f7f8fb] py-24 md:py-36">
+    <section data-nav-theme="light" ref={root} className="relative overflow-hidden bg-[#f7f8fb] py-24 md:py-36">
       <div className="container-x">
         <div className="mx-auto max-w-3xl text-center">
-          <h2 className="h-section text-night">How QTV Tutor <span className="text-gradient">brings it together</span></h2>
+          <h2 className="h-section text-night">How QTV Tutor <span className="text-gradient">Brings It Together</span></h2>
           <p className="lede mx-auto mt-6">From the first free assessment to your certificate, every step happens in one place.</p>
         </div>
 
@@ -83,7 +83,7 @@ export default function Ecosystem() {
               <div className="relative grid h-full w-full place-items-center rounded-[110px] border border-white bg-white/[0.88] p-6 text-center">
                 <div>
                   <span className="mx-auto grid h-14 w-14 place-items-center rounded-xl bg-[linear-gradient(135deg,#7c3aed,#f472b6)] text-white"><I d={icons.book} /></span>
-                  <p className="mt-3 font-display text-xl leading-tight text-night">Learning engine</p>
+                  <p className="mt-3 font-display text-xl leading-tight text-night">Learning Engine</p>
                   <p className="mt-2 text-base leading-relaxed text-mist lg:text-sm">Tutor matching<br />24/7 scheduling<br />Lesson plans<br />Assessments</p>
                 </div>
               </div>
@@ -95,15 +95,15 @@ export default function Ecosystem() {
             </div>
             <Connector />
             <div data-reveal className="eco-col flex-1 rounded-2xl border border-night/10 bg-white p-5 shadow-[0_30px_60px_-40px_rgba(124,58,237,.6)] lg:w-[200px] lg:flex-none">
-              <p className="font-display text-xl text-night">Join from anywhere</p>
+              <p className="font-display text-xl text-night">Join from Anywhere</p>
               <ul className="mt-4 space-y-2">{[["phone", "iPhone app"], ["phone", "Android app"], ["globe", "Web classroom"], ["video", "Zoom or Skype"]].map(([i, t]) => <li key={t} data-reveal className="eco-item flex items-center gap-2.5 rounded-lg bg-violet/[0.07] px-3 py-2 font-medium text-night"><I d={icons[i as keyof typeof icons]} c="#7c3aed" />{t}</li>)}</ul>
             </div>
           </div>
         </div>
 
         <div className="mt-28 grid gap-5 md:grid-cols-2">
-          <Strip title="How you learn" items={[["video", "Live 1-to-1"], ["play", "Recordings"], ["book", "Homework"], ["check", "Assessments"]]} />
-          <Strip title="What you learn" items={[["book", "Quran and Tajweed"], ["heart", "Hifz"], ["globe", "Arabic"], ["star", "Islamic studies"]]} violet />
+          <Strip title="How You Learn" items={[["video", "Live 1-to-1"], ["play", "Recordings"], ["book", "Homework"], ["check", "Assessments"]]} />
+          <Strip title="What You Learn" items={[["book", "Quran and Tajweed"], ["heart", "Hifz"], ["globe", "Arabic"], ["star", "Islamic studies"]]} violet />
         </div>
       </div>
     </section>

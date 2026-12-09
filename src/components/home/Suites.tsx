@@ -7,13 +7,13 @@ import AnimatedMark from "@/components/ui/AnimatedMark";
 
 const suites = [
   {
-    tag: "For students", tone: "bg-emerald/10 text-deep", title: "Student Suite", lead: "Learn, recite and remember.", leadTone: "text-emerald",
+    tag: "For Students", tone: "bg-emerald/10 text-deep", title: "Student Suite", lead: "Learn, recite and remember.", leadTone: "text-emerald",
     text: "Live one-to-one classes, a digital Mushaf you share with your tutor, recordings to revise and a hifz plan that keeps you on track.",
     points: ["Live classroom with shared Mushaf", "Tajweed practice with tutor feedback", "Hifz tracker: sabaq, sabqi, manzil"],
     href: "/courses", cta: "Explore Student Suite", device: "laptop",
   },
   {
-    tag: "For parents", tone: "bg-violet/10 text-violet", title: "Parent Suite", lead: "See every lesson, every day.", leadTone: "text-violet",
+    tag: "For Parents", tone: "bg-violet/10 text-violet", title: "Parent Suite", lead: "See every lesson, every day.", leadTone: "text-violet",
     text: "Daily progress reports, attendance, homework and direct messages with your child’s tutor, from your phone.",
     points: ["Daily reports after every class", "Schedule, reschedule and pay", "Female tutor on request"],
     href: "/free-trial", cta: "Explore Parent Suite", device: "phone",
@@ -44,11 +44,11 @@ export default function Suites() {
   }, { scope: root });
 
   return (
-    <section ref={root} className="relative overflow-hidden bg-white py-24 md:py-36">
+    <section data-nav-theme="light" ref={root} className="relative overflow-hidden bg-white py-24 md:py-36">
       <div className="container-x">
         <div className="mx-auto max-w-3xl text-center">
-          <span className="chip bg-emerald/10 text-deep">One platform, three apps</span>
-          <h2 className="h-section mt-5 text-night">Built for students, parents <span className="text-gradient">and tutors.</span></h2>
+          <span className="chip bg-emerald/10 text-deep">One Platform, Three Apps</span>
+          <h2 className="h-section mt-5 text-night">Built for Students, Parents <span className="text-gradient">and Tutors.</span></h2>
         </div>
 
         <div className="relative mt-16 grid gap-8 md:grid-cols-2">
@@ -87,13 +87,13 @@ export default function Suites() {
           ))}
         </div>
 
-        <article className="teacher mt-8 grid items-center gap-10 overflow-hidden rounded-[24px] bg-night p-8 text-white md:grid-cols-[1fr_1.1fr] md:p-12">
+        <article data-nav-theme="dark" className="teacher mt-8 grid items-center gap-10 overflow-hidden rounded-[24px] bg-night p-8 text-white md:grid-cols-[1fr_1.1fr] md:p-12">
           <div>
-            <span className="chip bg-rose/20 text-rose">For tutors</span>
+            <span className="chip bg-rose/20 text-rose">For Tutors</span>
             <h3 className="mt-5 text-[clamp(2.25rem,1.6rem+2.6vw,3rem)]">Teacher Suite</h3>
             <p className="mt-3 text-xl font-semibold text-gold-soft">Teach the way you would in the masjid.</p>
             <p className="mt-4 max-w-[48ch] text-white/70">Highlight words on a shared Mushaf, mark Tajweed mistakes as they happen and send each student’s report in one tap.</p>
-            <Link href="/contact?topic=careers" className="btn btn-primary mt-8">Become a QTV tutor</Link>
+            <Link href="/contact?topic=careers" className="btn btn-primary mt-8">Become a QTV Tutor</Link>
           </div>
           <Tablet className="tilt rotate-[2deg]"><TeacherScreen /></Tablet>
         </article>

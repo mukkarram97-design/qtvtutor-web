@@ -7,7 +7,7 @@ import { audiences, courses, type Audience } from "@/lib/site";
 export default function CourseExplorer({ initial = "all", limit }: { initial?: Audience | "all"; limit?: number }) {
   const [filter, setFilter] = useState<Audience | "all">(initial);
   const list = courses.filter((c) => filter === "all" || c.audience.includes(filter)).slice(0, limit);
-  const tabs: { id: Audience | "all"; label: string }[] = [{ id: "all", label: "All courses" }, ...audiences.map((a) => ({ id: a.id, label: a.title }))];
+  const tabs: { id: Audience | "all"; label: string }[] = [{ id: "all", label: "All Courses" }, ...audiences.map((a) => ({ id: a.id, label: a.title }))];
 
   return (
     <div>

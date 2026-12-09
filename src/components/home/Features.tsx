@@ -3,11 +3,11 @@ import AnimatedMark from "@/components/ui/AnimatedMark";
 
 export default function Features() {
   return (
-    <section className="bg-sage py-24 md:py-32">
+    <section data-nav-theme="light" className="bg-sage py-24 md:py-32">
       <div className="container-x grid gap-14 md:grid-cols-[0.9fr_1.1fr]">
         <div className="md:sticky md:top-32 md:self-start">
           <AnimatedMark className="h-16 w-20" parallax={false} />
-          <h2 className="mt-6 h-section text-night">Included with every class.</h2>
+          <h2 className="mt-6 h-section text-night">Included with Every Class.</h2>
           <p className="lede mt-5">No add-ons and no surprises. This is what every QTV student gets, whichever course and plan they choose.</p>
         </div>
         <ul className="grid gap-x-10 sm:grid-cols-2">

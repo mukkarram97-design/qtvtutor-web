@@ -6,11 +6,11 @@ import FooterWater from "./FooterWater";
 
 const learn: [string, string][] = [
   ["About", "/about"],
-  ["How it works", "/#how-it-works"],
+  ["How It Works", "/#how-it-works"],
   ["Fees", "/fees"],
   ["FAQs", "/faq"],
-  ["Free assessment", "/free-trial"],
-  ["Become a tutor", "/contact?topic=careers"],
+  ["Free Assessment", "/free-trial"],
+  ["Become a Tutor", "/contact?topic=careers"],
 ];
 
 // 44px tall on touch screens, a little tighter from lg.
@@ -23,7 +23,7 @@ export default function Footer() {
   const socials = [...site.social, { name: "WhatsApp", href: site.whatsapp }];
 
   return (
-    <footer className="relative overflow-hidden bg-[#08130f] text-base text-white/65">
+    <footer data-nav-theme="dark" className="relative overflow-hidden bg-[#08130f] text-base text-white/65">
       {/* Glow + texture */}
       <div aria-hidden className="pointer-events-none absolute inset-0">
         <div className="absolute inset-0 bg-[radial-gradient(60%_45%_at_0%_100%,rgba(29,154,116,.22),transparent_70%)]" />
@@ -53,7 +53,7 @@ export default function Footer() {
             <div className="mt-8 text-sm text-white/50">
               <p>© {year} QTV Tutor. All rights reserved.</p>
               <ul className="flex flex-wrap items-center gap-x-5">
-                <li><Link href="/privacy" className={legal}>Privacy policy</Link></li>
+                <li><Link href="/privacy" className={legal}>Privacy Policy</Link></li>
                 <li><Link href="/terms" className={legal}>Terms</Link></li>
               </ul>
             </div>
@@ -63,7 +63,7 @@ export default function Footer() {
             <h2 className="text-lg text-white">Courses</h2>
             <ul className="mt-4">
               {courses.slice(0, 6).map((c) => <li key={c.slug}><Link href={`/courses/${c.slug}`} className={link}>{c.title}</Link></li>)}
-              <li><Link href="/courses" className={`${link} font-semibold !text-gold-soft hover:!text-gold`}>All courses →</Link></li>
+              <li><Link href="/courses" className={`${link} font-semibold !text-gold-soft hover:!text-gold`}>All Courses →</Link></li>
             </ul>
           </nav>
 
@@ -105,7 +105,7 @@ export default function Footer() {
                 </a>
               </li>
             </ul>
-            <a href={site.studentLogin} className="btn mt-5 border border-white/20 text-white hover:border-gold hover:text-gold">Student login</a>
+            <a href={site.studentLogin} className="btn mt-5 border border-white/20 text-white hover:border-gold hover:text-gold">Student Login</a>
           </div>
         </div>
 

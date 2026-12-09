@@ -13,10 +13,10 @@ export default function AppPromo() {
   }, { scope: root });
 
   return (
-    <section ref={root} id="app" className="relative overflow-hidden bg-sage py-24 md:py-32">
+    <section data-nav-theme="light" ref={root} id="app" className="relative overflow-hidden bg-sage py-24 md:py-32">
       <div className="container-x grid items-center gap-16 md:grid-cols-2">
         <div>
-          <h2 className="h-section text-night">Your classroom, in your pocket.</h2>
+          <h2 className="h-section text-night">Your Classroom, in Your Pocket.</h2>
           <span className="chip bg-violet/10 text-violet">On iPhone and Android</span>
           <p className="lede mt-5">Join classes, rewatch recordings and check progress reports from the QTV Tutor app.</p>
           <div className="mt-8"><StoreBadges dark={false} /></div>

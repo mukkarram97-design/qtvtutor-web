@@ -25,7 +25,7 @@ export default async function CoursePage({ params }: { params: Promise<{ slug: s
   return (
     <>
       <PageHero arabic={course.arabic} title={course.title} lede={course.summary} />
-      <section className="bg-sage py-20 md:py-28">
+      <section data-nav-theme="light" className="bg-sage py-20 md:py-28">
         <div className="container-x grid gap-14 md:grid-cols-[1.3fr_1fr]">
           <div>
             <dl className="grid grid-cols-3 gap-4 border-y border-night/15 py-6">
@@ -33,7 +33,7 @@ export default async function CoursePage({ params }: { params: Promise<{ slug: s
               <div><dt className="text-sm text-mist">For</dt><dd className="font-display text-xl text-night">{forWho}</dd></div>
               <div><dt className="text-sm text-mist">Ages</dt><dd className="font-display text-xl text-night">{course.ages ?? "All ages"}</dd></div>
             </dl>
-            <h2 className="mt-14 text-4xl text-night">What you’ll be able to do</h2>
+            <h2 className="mt-14 text-4xl text-night">What You’ll Be Able to Do</h2>
             <ol className="mt-6 space-y-4">
               {course.outcomes.map((o, i) => (
                 <li key={o} className="flex gap-5 rounded-2xl bg-white p-5">
@@ -48,8 +48,8 @@ export default async function CoursePage({ params }: { params: Promise<{ slug: s
             </ul>
           </div>
           <aside className="md:sticky md:top-28 md:self-start">
-            <div className="rounded-[28px] bg-night p-7 text-white md:p-8">
-              <p className="font-display text-3xl">Try this course free</p>
+            <div data-nav-theme="dark" className="rounded-[28px] bg-night p-7 text-white md:p-8">
+              <p className="font-display text-3xl">Try This Course Free</p>
               <p className="mb-6 mt-2 text-white/65">Book a free assessment and trial class.</p>
               <TrialForm dark />
             </div>
@@ -57,9 +57,9 @@ export default async function CoursePage({ params }: { params: Promise<{ slug: s
         </div>
       </section>
       {related.length > 0 && (
-        <section className="bg-white py-20">
+        <section data-nav-theme="light" className="bg-white py-20">
           <div className="container-x">
-            <h2 className="text-4xl text-night">Students also take</h2>
+            <h2 className="text-4xl text-night">Students Also Take</h2>
             <div className="mt-8 grid gap-5 md:grid-cols-3">
               {related.map((r) => (
                 <Link key={r.slug} href={`/courses/${r.slug}`} className="group rounded-[24px] border border-night/10 p-7 transition hover:border-emerald">

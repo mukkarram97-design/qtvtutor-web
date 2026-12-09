@@ -21,7 +21,7 @@ export default function Stats() {
   }, { scope: root });
 
   return (
-    <section ref={root} className="relative overflow-hidden bg-emerald py-24 text-white md:py-28">
+    <section data-nav-theme="light" ref={root} className="relative overflow-hidden bg-emerald py-24 text-white md:py-28">
       <p className="stats-arabic arabic pointer-events-none absolute -bottom-10 left-0 whitespace-nowrap text-[14rem] leading-none text-white/[0.07]">وَرَتِّلِ الْقُرْآنَ تَرْتِيلًا</p>
       <dl className="container-x relative grid grid-cols-2 gap-y-12 md:grid-cols-4">
         {stats.map((s) => (

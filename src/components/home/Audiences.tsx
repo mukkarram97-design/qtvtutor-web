@@ -5,19 +5,19 @@ import { motion } from "motion/react";
 import { RevealHeading } from "@/components/ui/Reveal";
 
 const panels = [
-  { id: "children", title: "For children", arabic: "أطفال", cta: "Courses for children", text: "Short, lively lessons from Qaida to Hifz, with a daily report for parents.", tone: "bg-emerald" },
-  { id: "adults", title: "For adults", arabic: "كبار", cta: "Courses for adults", text: "Start from the alphabet or perfect your Tajweed — privately, at hours that suit your work.", tone: "bg-deep" },
-  { id: "females", title: "For sisters", arabic: "أخوات", cta: "Courses for sisters", text: "Learn with a female teacher, for yourself or your daughters.", tone: "bg-night-2" },
+  { id: "children", title: "For Children", arabic: "أطفال", cta: "Courses for Children", text: "Short, lively lessons from Qaida to Hifz, with a daily report for parents.", tone: "bg-emerald" },
+  { id: "adults", title: "For Adults", arabic: "كبار", cta: "Courses for Adults", text: "Start from the alphabet or perfect your Tajweed — privately, at hours that suit your work.", tone: "bg-deep" },
+  { id: "females", title: "For Sisters", arabic: "أخوات", cta: "Courses for Sisters", text: "Learn with a female teacher, for yourself or your daughters.", tone: "bg-night-2" },
 ];
 
 // Hover (or tap) a panel and it opens; the others give way. Motion answers the user, nothing autoplays.
 export default function Audiences() {
   const [active, setActive] = useState(0);
   return (
-    <section className="bg-sage pb-24 pt-10 md:pb-32 md:pt-16">
+    <section data-nav-theme="light" className="bg-sage pb-24 pt-10 md:pb-32 md:pt-16">
       <div className="container-x">
         <div className="grid gap-6 md:grid-cols-[1fr_1fr] md:items-end">
-          <RevealHeading className="text-[clamp(2.4rem,4.4vw,4rem)] text-night">Whoever you are, there is a teacher for you.</RevealHeading>
+          <RevealHeading className="text-[clamp(2.4rem,4.4vw,4rem)] text-night">Whoever You Are, There Is a Teacher for You.</RevealHeading>
           <p className="lede md:justify-self-end">Every class is live and one-to-one. Your tutor teaches only you, at your level.</p>
         </div>
 
@@ -31,6 +31,7 @@ export default function Audiences() {
               onClick={() => setActive(i)}
               animate={{ flexGrow: active === i ? 3.2 : 1 }}
               transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
+              data-nav-theme={p.tone === "bg-emerald" ? "light" : "dark"}
               className={`relative min-h-0 basis-0 cursor-pointer overflow-hidden rounded-[28px] ${p.tone} text-white`}
             >
               <div className="pattern-girih absolute inset-0 opacity-70" />

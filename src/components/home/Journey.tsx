@@ -37,13 +37,13 @@ export default function Journey() {
   }, { scope: root });
 
   return (
-    <section ref={root} className="relative overflow-hidden bg-night text-white md:motion-safe:h-screen">
+    <section data-nav-theme="dark" ref={root} className="relative overflow-hidden bg-night text-white md:motion-safe:h-screen">
       <div className="pattern-girih absolute inset-0 opacity-60" />
       <div ref={track} className="relative flex flex-col md:motion-safe:h-full md:motion-safe:w-max md:motion-safe:flex-row md:motion-safe:items-center">
         <div className="container-x flex shrink-0 flex-col justify-center py-24 md:motion-safe:w-[42vw] md:motion-safe:max-w-none md:motion-safe:py-0 md:motion-safe:pl-[6vw]">
-          <h2 className="h-section">From the first letter to the whole Quran.</h2>
+          <h2 className="h-section">From the First Letter to the Whole Quran.</h2>
           <p className="mt-5 max-w-[40ch] text-white/70">Every student follows the same proven path. Your tutor starts you where you are — you don’t have to begin at step one.</p>
-          <Link href="/free-trial" className="btn btn-primary mt-8 self-start">Find your starting point</Link>
+          <Link href="/free-trial" className="btn btn-primary mt-8 self-start">Find Your Starting Point</Link>
         </div>
 
         {journey.map((j, i) => (

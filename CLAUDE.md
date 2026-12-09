@@ -41,7 +41,9 @@ Rules:
 - Numbered markers only for real sequences (Journey, How it works, course outcomes).
 - Every GSAP effect must check `prefersReducedMotion()`; every interactive element needs visible focus.
 - Arabic text always uses `.arabic` (Amiri, rtl). Double-check diacritics on any Quranic text you add — and give surah:ayah references.
-- CTA wording is consistent: "Book a free trial" → form button "Book my free trial" → success "Request received."
+- CTA wording is consistent: "Get 3 Free Classes" → form button "Get My 3 Free Classes" → success "Request Received."
+- Title Case (Chicago) for headings, card titles, buttons, nav, chips and CTAs: small words (a, an, the, and, but, or, nor, for, so, yet, as, at, by, in, of, on, to, up, via, with, from, into) stay lowercase unless first or last. Body copy, FAQ answers, quotes and Arabic stay as written. No CSS text-transform.
+- Nav theme: every top-level section carries `data-nav-theme="dark|light"` (dark islands inside light sections too); the header pill reads it to switch text/logo colour.
 
 ## Lead capture (v3)
 - Offer everywhere: **3 free trial classes** (+ free level check). Confirm this matches what admissions actually offers.

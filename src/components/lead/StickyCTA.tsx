@@ -27,7 +27,7 @@ export default function StickyCTA() {
           className="fixed bottom-4 left-3 z-40 w-[calc(100vw-92px)] sm:bottom-5 sm:left-5 sm:w-[min(640px,calc(100vw-290px))] xl:left-1/2 xl:w-[min(640px,calc(100vw-120px))] xl:-translate-x-1/2">
           <div className="nav-glass relative flex items-center gap-2 rounded-2xl py-1.5 pl-4 pr-1.5 text-white sm:gap-3 sm:py-2.5 sm:pl-5 sm:pr-2.5">
             <span className="hidden h-2.5 w-2.5 shrink-0 animate-pulse rounded-full bg-emerald sm:block" />
-            <p className="flex-1 text-base leading-tight"><span className="font-semibold"><span className="sm:hidden">3 free classes</span><span className="hidden sm:inline">3 free trial classes</span></span><span className="hidden text-white/65 sm:inline">, with a free level check first</span></p>
+            <p className="flex-1 text-base leading-tight"><span className="font-semibold"><span className="sm:hidden">3 Free Classes</span><span className="hidden sm:inline">3 Free Trial Classes</span></span><span className="hidden text-white/65 sm:inline">, with a free level check first</span></p>
             <Link href="/free-trial" className="btn btn-primary min-h-11 shrink-0 px-4 py-2.5 text-base">Claim</Link>
             <button onClick={() => { setClosed(true); try { sessionStorage.setItem("qtv-sticky-closed", "1"); } catch {} }} aria-label="Dismiss offer" className="grid h-11 w-11 shrink-0 place-items-center rounded-lg text-white/50 hover:text-white">✕</button>
           </div>

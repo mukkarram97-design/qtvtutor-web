@@ -71,7 +71,7 @@ export default function ClassroomDemo() {
   }, { scope: root });
 
   return (
-    <section ref={root} id="classroom" className="relative z-10 overflow-hidden rounded-t-[32px] bg-sage py-24 shadow-[0_-30px_60px_-24px_rgba(0,0,0,.5)] md:py-36">
+    <section data-nav-theme="light" ref={root} id="classroom" className="relative z-10 overflow-hidden rounded-t-[32px] bg-sage py-24 shadow-[0_-30px_60px_-24px_rgba(0,0,0,.5)] md:py-36">
       <div className="pointer-events-none absolute inset-0">
         <div className="blob absolute left-[5%] top-[30%] h-[40vw] w-[40vw] [--blob:rgb(29_154_116/.25)]" />
         <div className="blob absolute right-[0%] top-[10%] h-[38vw] w-[38vw] [--blob:rgb(124_58_237/.20)] [animation-delay:-8s]" />
@@ -79,7 +79,7 @@ export default function ClassroomDemo() {
 
       <div className="container-x relative text-center">
         <span className="chip bg-violet/10 text-violet">The QTV Classroom</span>
-        <h2 className="h-section mx-auto mt-5 max-w-[16ch] text-night">Everything a student needs, <span className="text-gradient">on one screen.</span></h2>
+        <h2 className="h-section mx-auto mt-5 max-w-[16ch] text-night">Everything a Student Needs, <span className="text-gradient">on One Screen.</span></h2>
         <p className="lede mx-auto mt-6">Join live classes, read from the Mushaf with your tutor, practise Tajweed and track every ayah you memorise. On web, iPhone and Android.</p>
       </div>
 
@@ -89,14 +89,14 @@ export default function ClassroomDemo() {
         <div className="relative mx-auto max-w-[1180px] rounded-[26px] border border-white/60 bg-white/55 p-2.5 shadow-[0_60px_120px_-40px_rgba(12,46,37,.55)] [perspective:1600px]">
           {/* .app-frame gets the 3D tilt only; the clipping + rounded corners live on the inner wrapper, never on the transformed box. */}
           <div className="app-frame origin-top">
-          <div className="grid min-h-[620px] grid-cols-1 overflow-hidden rounded-[20px] bg-[#0a1915] text-white md:grid-cols-[230px_1fr]">
+          <div data-nav-theme="dark" className="grid min-h-[620px] grid-cols-1 overflow-hidden rounded-[20px] bg-[#0a1915] text-white md:grid-cols-[230px_1fr]">
             {/* Sidebar */}
             <aside className="hidden flex-col border-r border-white/[0.07] p-5 md:flex">
               <div className="flex items-center gap-3">
                 <span className="grid h-11 w-11 place-items-center rounded-xl bg-[linear-gradient(135deg,#1d9a74,#7c3aed)] font-display text-lg">A</span>
                 <span><span className="block font-semibold leading-tight">Aisha’s classroom</span><span className="text-sm text-white/55">Student portal</span></span>
               </div>
-              <button className="btn btn-violet mt-6 w-full py-3 text-[0.95rem]" tabIndex={-1} aria-hidden>+ Book extra class</button>
+              <button className="btn btn-violet mt-6 w-full py-3 text-[0.95rem]" tabIndex={-1} aria-hidden>+ Book Extra Class</button>
               <nav className="mt-6 space-y-1" aria-hidden>
                 {nav.map((n) => (
                   <span key={n.label} className={`flex items-center gap-3 rounded-lg px-3 py-2.5 text-[0.95rem] ${n.active ? "bg-white text-night font-semibold" : "text-white/65"}`}>
@@ -186,9 +186,9 @@ export default function ClassroomDemo() {
         </div>
 
         <div className="relative z-10 mx-auto -mt-7 flex w-max items-center gap-4 rounded-xl border border-white/70 bg-white/[0.92] px-5 py-1 shadow-xl">
-          <span className="flex items-center gap-2 font-semibold text-night"><span className="h-2.5 w-2.5 animate-pulse rounded-full bg-emerald" />Live demo</span>
+          <span className="flex items-center gap-2 font-semibold text-night"><span className="h-2.5 w-2.5 animate-pulse rounded-full bg-emerald" />Live Demo</span>
           <span className="h-5 w-px bg-night/15" />
-          <Link href="/free-trial" className="inline-flex min-h-11 items-center font-semibold text-violet hover:underline">Try it free</Link>
+          <Link href="/free-trial" className="inline-flex min-h-11 items-center font-semibold text-violet hover:underline">Try It Free</Link>
         </div>
       </div>
     </section>

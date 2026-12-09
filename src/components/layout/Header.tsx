@@ -1,6 +1,7 @@
 "use client";
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
+import { usePathname } from "next/navigation";
 import { AnimatePresence, motion } from "motion/react";
 import { audiences, courses, nav, site, type Audience } from "@/lib/site";
 import Logo from "@/components/ui/Logo";
@@ -18,9 +19,12 @@ export default function Header() {
   const [mobile, setMobile] = useState(false);
   const [hover, setHover] = useState<string | null>(null);
   const closeTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
+  // Auto contrast: "dark" or "light", from the [data-nav-theme] surface under the pill.
+  const [theme, setTheme] = useState<"dark" | "light">("dark");
+  const pathname = usePathname();
 
-  // Scroll progress p: 0 at the top → 1 after 140px, written to CSS variables once per frame.
-  // --p drives shape (inset, offset, height, radius, blur, shadow, rim); --l drives colour (forced dark while the drawer is open).
+  // Scroll progress p: 0 at the top → 1 after 140px, written to a CSS variable once per frame.
+  // --p drives shape only (inset, offset, radius, glass, rim). Colour comes from the theme under the pill (below).
   useEffect(() => {
     let raf = 0;
     const update = () => {
@@ -29,7 +33,6 @@ export default function Header() {
       if (p === pRef.current && hdr.current?.style.getPropertyValue("--p")) return;
       pRef.current = p;
       hdr.current?.style.setProperty("--p", p.toFixed(4));
-      if (!hdr.current?.hasAttribute("data-drawer")) hdr.current?.style.setProperty("--l", p.toFixed(4));
       setPast((was) => (was !== p > 0.5 ? p > 0.5 : was));
     };
     const onScroll = () => { if (!raf) raf = requestAnimationFrame(update); };
@@ -53,9 +56,54 @@ export default function Header() {
     return () => { window.removeEventListener("scroll", onScroll); window.removeEventListener("resize", onResize); cancelAnimationFrame(raf); };
   }, []);
 
+  // Which surface is under the pill? An IntersectionObserver watches a 1px band through the pill's centre; whenever a
+  // [data-nav-theme] element crosses it, five points across the pill are hit-tested (elementsFromPoint respects stacking,
+  // so the ClassroomDemo curtain wins over the pinned hero beneath it) and the majority sets data-theme on <header>.
+  // CSS crossfades --ink over .35s: colour and opacity only, no layout change.
   useEffect(() => {
-    hdr.current?.style.setProperty("--l", mobile ? "0" : pRef.current.toFixed(4));
-  }, [mobile]);
+    const h = hdr.current; if (!h) return;
+    const BAND = 44; // px from the top: centre of the floating pill
+    let raf = 0, settle: ReturnType<typeof setTimeout> | undefined;
+    const resolve = () => {
+      raf = 0;
+      let dark = 0, n = 0;
+      for (const f of [0.1, 0.3, 0.5, 0.7, 0.9]) {
+        const el = document.elementsFromPoint(window.innerWidth * f, BAND).find((e) => !h.contains(e));
+        const t = el?.closest("[data-nav-theme]")?.getAttribute("data-nav-theme");
+        if (t) { n++; if (t === "dark") dark++; }
+      }
+      const next = n === 0 || dark * 2 >= n ? "dark" : "light";
+      if (h.dataset.theme !== next) { h.dataset.theme = next; setTheme(next); }
+    };
+    const schedule = () => { if (!raf) raf = requestAnimationFrame(resolve); };
+    let io: IntersectionObserver | null = null;
+    const observe = () => {
+      io?.disconnect();
+      io = new IntersectionObserver(schedule, { rootMargin: `-${BAND}px 0px -${Math.max(0, window.innerHeight - BAND - 1)}px 0px`, threshold: 0 });
+      document.querySelectorAll("[data-nav-theme]").forEach((el) => io!.observe(el));
+      schedule();
+    };
+    // safety net for surfaces that change under the pill without crossing the band (e.g. cards resizing sideways)
+    const onScroll = () => { clearTimeout(settle); settle = setTimeout(schedule, 120); };
+    observe();
+    window.addEventListener("resize", observe);
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("qtv:splash-done", schedule);
+    return () => {
+      io?.disconnect(); cancelAnimationFrame(raf); clearTimeout(settle);
+      window.removeEventListener("resize", observe);
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("qtv:splash-done", schedule);
+    };
+  }, [pathname]);
+
+  // Refraction: Chromium (desktop) only, and only where backdrop-filter accepts an SVG filter. Everyone else gets plain blur.
+  useEffect(() => {
+    const brands = (navigator as Navigator & { userAgentData?: { brands?: { brand: string }[] } }).userAgentData?.brands ?? [];
+    const chromium = brands.some((b) => b.brand === "Chromium");
+    const ok = chromium && CSS.supports("backdrop-filter", "url(#nav-refraction) blur(16px)") && matchMedia("(pointer: fine)").matches;
+    hdr.current?.classList.toggle("nav-refract", ok);
+  }, []);
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => e.key === "Escape" && (setOpen(null), setMobile(false));
@@ -66,12 +114,14 @@ export default function Header() {
   const enter = (m: Menu) => { if (closeTimer.current) clearTimeout(closeTimer.current); setOpen(m); };
   const leave = () => { closeTimer.current = setTimeout(() => setOpen(null), 160); };
 
-  // Light glass pill (ink text, colour logo) once mostly scrolled; the drawer keeps everything white on dark.
-  const light = past && !mobile;
+  // Ink text + colour logo over light surfaces; the drawer keeps everything white on dark.
+  const light = theme === "light" && !mobile;
   const tabCourses = courses.filter((c) => c.audience.includes(tab));
 
   return (
-    <header ref={hdr} data-drawer={mobile ? "" : undefined} className="nav-hdr fixed inset-x-0 top-0 z-50" onMouseLeave={leave}>
+    <header ref={hdr} data-theme="dark" data-drawer={mobile ? "" : undefined} className="nav-hdr fixed inset-x-0 top-0 z-50" onMouseLeave={leave}>
+      {/* Refraction for the glass (Chromium only, see .nav-refract in globals.css) */}
+      <svg aria-hidden width="0" height="0" className="absolute"><filter id="nav-refraction" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency="0.008 0.02" numOctaves="2" seed="7" result="n" /><feDisplacementMap in="SourceGraphic" in2="n" scale="6" xChannelSelector="R" yChannelSelector="G" /></filter></svg>
       {/* Only this wrapper moves: a transform on <header> itself would trap the fixed mobile drawer inside it. */}
       <div className="nav-move relative z-50">
       {/* Phone bar: the whole header slides up by its height as p → 1 (transform, no height animation) */}
@@ -94,11 +144,11 @@ export default function Header() {
         <span aria-hidden className="nav-bg pointer-events-none">
           {/* dark backing while a mega menu is open at the top of the page */}
           <span className={`absolute inset-0 rounded-[inherit] bg-night/95 transition-opacity duration-300 ${open && !past ? "opacity-100" : "opacity-0"}`} />
-          <span className="nav-liquid absolute inset-0 overflow-hidden rounded-[inherit]"><span /></span>
+          <span className="nav-liquid absolute inset-0 overflow-hidden rounded-[inherit]"><span /></span>{/* specular sheen */}
         </span>
         <div className="nav-row relative flex h-full items-center gap-8">
           <Link href="/" aria-label="QTV Tutor home" onClick={() => setOpen(null)} className="nav-l flex min-h-11 shrink-0 items-center">
-            {/* white and colour logos stacked, cross-faded by --l */}
+            {/* white and colour logos stacked, cross-faded by --ink (data-theme) */}
             <span className="nav-logo relative block">
               <Logo variant="white" className="nav-logo-white h-full" />
               <Logo variant="color" className="nav-logo-color absolute inset-0 h-full" />
@@ -114,8 +164,8 @@ export default function Header() {
           </nav>
 
           <div className="nav-r ml-auto hidden items-center gap-3 lg:flex">
-            <a href={site.studentLogin} className={`px-3 py-2 text-sm transition-colors ${light ? "hover:text-brand-green" : "hover:text-gold"}`}>Student login</a>
-            <Link href="/free-trial" className="btn btn-primary shine py-3">Get 3 free classes</Link>
+            <a href={site.studentLogin} className={`nav-login whitespace-nowrap px-3 py-2 text-sm transition-colors ${light ? "hover:text-brand-green" : "hover:text-gold"}`}>Student Login</a>
+            <Link href="/free-trial" className="btn btn-primary shine whitespace-nowrap py-3">Get 3 Free Classes</Link>
           </div>
 
           <button
@@ -164,7 +214,7 @@ export default function Header() {
                     ))}
                     <li className="pt-3">
                       <Link href="/courses" className="block px-4 text-sm text-gold underline-offset-4 hover:underline" onClick={() => setOpen(null)}>
-                        See all {courses.length} courses
+                        See All {courses.length} Courses
                       </Link>
                     </li>
                   </ul>
@@ -195,9 +245,9 @@ export default function Header() {
                   <div className="relative overflow-hidden rounded-2xl bg-emerald/90 p-6">
                     <AnimatedMark variant="gold" mode="mount" className="pointer-events-none absolute -bottom-8 -right-10 h-36 w-44 opacity-30" />
                     <p className="arabic text-4xl text-gold-soft">اقْرَأْ</p>
-                    <p className="mt-3 font-display text-2xl leading-tight">Not sure where to start?</p>
+                    <p className="mt-3 font-display text-2xl leading-tight">Not Sure Where to Start?</p>
                     <p className="mt-2 text-sm text-white/80">A senior mentor will check your level for free and recommend a course.</p>
-                    <Link href="/free-trial" onClick={() => setOpen(null)} className="btn btn-primary mt-5">Get a free assessment</Link>
+                    <Link href="/free-trial" onClick={() => setOpen(null)} className="btn btn-primary mt-5">Get a Free Assessment</Link>
                   </div>
                 </div>
               ) : (
@@ -244,8 +294,8 @@ export default function Header() {
             {[["Fees", "/fees"], ["FAQs", "/faq"], ["Contact", "/contact"]].map(([l, h]) => (
               <Link key={h} href={h} onClick={() => setMobile(false)} className="block border-b border-white/10 py-4 font-display text-2xl">{l}</Link>
             ))}
-            <Link href="/free-trial" onClick={() => setMobile(false)} className="btn btn-primary mt-8 w-full">Get 3 free classes</Link>
-            <a href={site.studentLogin} className="btn btn-ghost mt-3 w-full">Student login</a>
+            <Link href="/free-trial" onClick={() => setMobile(false)} className="btn btn-primary mt-8 w-full">Get 3 Free Classes</Link>
+            <a href={site.studentLogin} className="btn btn-ghost mt-3 w-full">Student Login</a>
           </motion.div>
         )}
       </AnimatePresence>
@@ -259,9 +309,8 @@ type HoverProps = { hover: string | null; setHover: (v: string | null) => void }
 function Liquid({ show, light }: { show: boolean; light?: boolean }) {
   return show ? (
     <motion.span layoutId="nav-liquid" transition={{ type: "spring", stiffness: 380, damping: 28, mass: 0.8 }}
-      className={`absolute inset-0 -z-10 rounded-[10px] ${light
-        ? "bg-brand-green/8 shadow-[inset_0_1px_0_rgba(255,255,255,.8),0_6px_16px_-8px_rgba(3,80,49,.35)]"
-        : "bg-[linear-gradient(135deg,rgba(255,255,255,.16),rgba(255,255,255,.06))] shadow-[inset_0_1px_0_rgba(255,255,255,.25),0_8px_20px_-8px_rgba(124,58,237,.6)]"}`} />
+      // translucent white fill only: no backdrop-filter on anything that moves inside the pill
+      className={`absolute inset-0 -z-10 rounded-[10px] ${light ? "bg-white/45" : "bg-white/15"}`} />
   ) : null;
 }
 

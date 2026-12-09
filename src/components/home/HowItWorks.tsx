@@ -22,9 +22,9 @@ export default function HowItWorks() {
   }, { scope: root });
 
   return (
-    <section ref={root} id="how-it-works" className="relative overflow-hidden bg-sage py-24 md:py-36">
+    <section data-nav-theme="light" ref={root} id="how-it-works" className="relative overflow-hidden bg-sage py-24 md:py-36">
       <div className="container-x">
-        <RevealHeading className="max-w-[16ch] h-section text-night">Your first class in three steps.</RevealHeading>
+        <RevealHeading className="max-w-[16ch] h-section text-night">Your First Class in Three Steps.</RevealHeading>
 
         <div className="relative mt-16">
           <svg className="pointer-events-none absolute inset-0 hidden h-full w-full md:block" viewBox="0 0 1200 300" preserveAspectRatio="none" aria-hidden>
@@ -41,7 +41,7 @@ export default function HowItWorks() {
           </ol>
         </div>
         <div className="mt-12 text-center">
-          <Link href="/free-trial" className="btn btn-emerald">Start my free assessment</Link>
+          <Link href="/free-trial" className="btn btn-emerald">Start My Free Assessment</Link>
         </div>
       </div>
     </section>

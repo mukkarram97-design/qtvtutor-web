@@ -65,11 +65,11 @@ export default function AssessmentWizard({ dark = false, compact = false }: { da
   const female = a.who === "sister" || a.teacher === "female";
 
   const steps = [
-    { title: "Who is learning?", ok: !!a.who },
-    { title: "Age and current level", ok: !!a.age && !!a.level },
-    { title: "What do you want to achieve?", ok: a.goals.length > 0 },
-    { title: "When suits you?", ok: !!a.days && !!a.time },
-    { title: "Where should we send your plan?", ok: a.name.trim().length > 1 && /^[+\d][\d\s-]{6,}$/.test(a.whatsapp.trim()) && !!a.country },
+    { title: "Who Is Learning?", ok: !!a.who },
+    { title: "Age and Current Level", ok: !!a.age && !!a.level },
+    { title: "What Do You Want to Achieve?", ok: a.goals.length > 0 },
+    { title: "When Suits You?", ok: !!a.days && !!a.time },
+    { title: "Where Should We Send Your Plan?", ok: a.name.trim().length > 1 && /^[+\d][\d\s-]{6,}$/.test(a.whatsapp.trim()) && !!a.country },
   ];
   const go = (d: number) => {
     if (d > 0 && !steps[step].ok) { setErr(step === 4 ? "Add your name, a WhatsApp number with country code, and your country." : "Choose an option to continue."); return; }
@@ -104,7 +104,7 @@ export default function AssessmentWizard({ dark = false, compact = false }: { da
     return (
       <motion.div initial={{ opacity: 0, scale: 0.96 }} animate={{ opacity: 1, scale: 1 }} className={t.card} role="status">
         <p className="arabic text-4xl text-gold">بَارَكَ ٱللَّٰهُ فِيكُم</p>
-        <p className="mt-4 font-display text-3xl md:text-4xl">Your 3 free classes are almost booked.</p>
+        <p className="mt-4 font-display text-3xl md:text-4xl">Your 3 Free Classes Are Almost Booked.</p>
         <div className={`mt-6 rounded-xl border p-5 ${dark ? "border-white/15 bg-white/[0.05]" : "border-night/10 bg-sage"}`}>
           <p className={`text-sm ${t.sub}`}>Recommended starting course</p>
           <p className="mt-1 font-display text-2xl">{rec.title}</p>
@@ -113,7 +113,7 @@ export default function AssessmentWizard({ dark = false, compact = false }: { da
         </div>
         <p className={`mt-6 ${t.sub}`}>Last step: send your plan to our admissions team on WhatsApp. They’ll confirm your class times, usually within a few hours.</p>
         <a href={waLink} target="_blank" rel="noopener" className="btn mt-5 w-full bg-[#25D366] text-lg text-white hover:brightness-95">Confirm on WhatsApp</a>
-        <Link href={`/courses/${rec.slug}`} className={`mt-3 block text-center text-sm underline-offset-4 hover:underline ${t.sub}`}>Read about {rec.title}</Link>
+        <Link href={`/courses/${rec.slug}`} className={`mt-3 block text-center text-sm underline-offset-4 hover:underline ${t.sub}`}>Read About {rec.title}</Link>
       </motion.div>
     );
   }
@@ -204,7 +204,7 @@ export default function AssessmentWizard({ dark = false, compact = false }: { da
         {step > 0 && <button type="button" onClick={() => go(-1)} className={`btn w-full border sm:w-auto ${dark ? "border-white/20 text-white hover:bg-white/10" : "border-night/15 text-night hover:bg-night/5"}`}>Back</button>}
         {step < 4
           ? <button type="button" onClick={() => go(1)} className="btn btn-primary w-full sm:ml-auto sm:w-auto">Continue</button>
-          : <button type="button" onClick={submit} disabled={sending} className="btn btn-primary shine w-full text-lg sm:ml-auto sm:w-auto">{sending ? "Saving…" : "Get my 3 free classes"}</button>}
+          : <button type="button" onClick={submit} disabled={sending} className="btn btn-primary shine w-full text-lg sm:ml-auto sm:w-auto">{sending ? "Saving…" : "Get My 3 Free Classes"}</button>}
       </div>
       <p className={`mt-4 text-base lg:text-xs ${t.sub}`}>Takes about a minute. We only use your details to arrange your classes.</p>
     </div>

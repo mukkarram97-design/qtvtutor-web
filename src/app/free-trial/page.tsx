@@ -7,8 +7,8 @@ export const metadata: Metadata = { title: "Get 3 free trial classes", descripti
 export default function FreeTrialPage() {
   return (
     <>
-      <PageHero arabic="ابدأ" title="Get your 3 free classes." lede="Five quick questions, about a minute. A senior mentor checks your level, then you learn with your tutor for three classes, free." />
-      <section className="bg-sage py-16 md:py-24">
+      <PageHero arabic="ابدأ" title="Get Your 3 Free Classes." lede="Five quick questions, about a minute. A senior mentor checks your level, then you learn with your tutor for three classes, free." />
+      <section data-nav-theme="light" className="bg-sage py-16 md:py-24">
         <div className="container-x grid gap-12 lg:grid-cols-[1.4fr_1fr]">
           <div data-lead-form className="rounded-[24px] bg-white p-6 shadow-[0_40px_80px_-50px_rgba(12,46,37,.5)] md:p-10"><AssessmentWizard /></div>
           <aside className="space-y-4 lg:sticky lg:top-28 lg:self-start">
