@@ -71,7 +71,7 @@ export default function Ecosystem() {
           <div className="relative flex flex-col items-stretch lg:flex-row lg:items-center">
             <Col title="Learners" faded items={[["child", "Children"], ["user", "Adults"], ["heart", "Sisters"], ["star", "New Muslims"]]} />
             <Connector label="Free trial" />
-            <div data-reveal className="eco-col glass-light flex-1 rounded-2xl p-5">
+            <div data-reveal className="eco-col card-solid-light flex-1 rounded-2xl p-5">
               <p className="flex items-center gap-2 font-display text-2xl text-night"><AnimatedMark className="h-7 w-9" parallax={false} />QTV Tutor</p>
               <p className="text-sm text-mist">Your online academy</p>
               <div className="mt-4 rounded-xl bg-[linear-gradient(135deg,#1d9a74,#14b8a6)] p-3 text-white"><p className="font-semibold">Student portal</p><p className="text-sm text-white/80">Web and app</p></div>
@@ -80,7 +80,7 @@ export default function Ecosystem() {
             <Connector />
             <div data-reveal className="eco-col relative mx-auto grid h-[280px] w-[200px] shrink-0 place-items-center lg:mx-0">
               <div className="orb absolute inset-0 rounded-[50%] bg-[conic-gradient(from_0deg,#1d9a7433,#7c3aed44,#f472b644,#1d9a7433)] blur-xl" />
-              <div className="relative grid h-full w-full place-items-center rounded-[110px] border border-white bg-white/70 p-6 text-center backdrop-blur-xl">
+              <div className="relative grid h-full w-full place-items-center rounded-[110px] border border-white bg-white/[0.88] p-6 text-center">
                 <div>
                   <span className="mx-auto grid h-14 w-14 place-items-center rounded-xl bg-[linear-gradient(135deg,#7c3aed,#f472b6)] text-white"><I d={icons.book} /></span>
                   <p className="mt-3 font-display text-xl leading-tight text-night">Learning engine</p>

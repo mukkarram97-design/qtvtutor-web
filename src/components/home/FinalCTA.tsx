@@ -20,7 +20,7 @@ export default function FinalCTA() {
             ))}
           </ul>
         </div>
-        <div data-lead-form className="rounded-[24px] border border-white/15 bg-white/[0.06] p-6 shadow-[0_40px_80px_-30px_rgba(0,0,0,.6)] backdrop-blur-2xl md:p-9">
+        <div data-lead-form className="rounded-[24px] border border-white/15 bg-white/[0.06] p-6 shadow-[0_40px_80px_-30px_rgba(0,0,0,.6)] md:p-9">
           <AssessmentWizard dark />
         </div>
       </div>

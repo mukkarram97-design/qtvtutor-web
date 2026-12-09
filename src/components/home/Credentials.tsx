@@ -34,7 +34,7 @@ export default function Credentials() {
     const tl = gsap.timeline({ scrollTrigger: { trigger: q(".chain")[0], start: "top 80%", end: "bottom 55%", scrub: 1 } });
     // No sideways movement: the circles must stay centred on the line.
     tl.fromTo(q(".chain-line"), { scaleY: 0 }, { scaleY: 1, ease: "none" }, 0)
-      .fromTo(q(".chain-node"), { opacity: 0.25 }, { opacity: 1, stagger: 0.2, ease: "none" }, 0)
+      .fromTo(q(".chain-node"), { autoAlpha: 0.25 }, { autoAlpha: 1, stagger: 0.2, ease: "none" }, 0)
       .fromTo(q(".chain-dot"), { scale: 0.6 }, { scale: 1, stagger: 0.2, ease: "none" }, 0);
     gsap.fromTo(q(".proof"), { y: 50, autoAlpha: 0 }, { y: 0, autoAlpha: 1, duration: 1, stagger: 0.1, ease: "expo.out", scrollTrigger: { trigger: q(".proofs")[0], start: "top 85%" } });
   }, { scope: root });
@@ -75,7 +75,7 @@ export default function Credentials() {
           <ol className="relative space-y-4">
             <li aria-hidden className="chain-line absolute m-0 bottom-[44px] left-[calc(1rem+29px)] top-[44px] w-[3px] -translate-x-1/2 origin-top rounded bg-[linear-gradient(#c9a54a,#7c3aed,#f472b6)]" />
             {chain.map((c) => (
-              <li key={c.k} className={`chain-node relative grid grid-cols-[56px_1fr] items-center gap-5 rounded-2xl border p-4 ${c.you ? "glass border-gold/60" : "border-transparent"}`}>
+              <li key={c.k} className={`chain-node relative grid grid-cols-[56px_1fr] items-center gap-5 rounded-2xl border p-4 ${c.you ? "glass-flat !border-gold/60" : "border-transparent"}`}>
                 <span className={`chain-dot relative z-10 grid h-14 w-14 place-items-center rounded-full border-2 ${c.you ? "border-gold bg-gold text-night" : "border-gold/60 bg-[#08130f] text-gold"}`}>
                   <AnimatedMark variant={c.you ? "white" : "gold"} parallax={false} className="h-6 w-7" />
                 </span>
@@ -91,7 +91,7 @@ export default function Credentials() {
 
       <div className="proofs container-x relative mt-20 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
         {proofs.map((p) => (
-          <div key={p.big} data-reveal className="proof glass rounded-2xl p-6">
+          <div key={p.big} data-reveal className="proof card-solid-dark rounded-2xl p-6">
             <p className="font-display text-4xl text-gold-soft">{p.big}</p>
             <p className="mt-1 text-white/70">{p.small}</p>
           </div>
@@ -99,7 +99,7 @@ export default function Credentials() {
       </div>
 
       <div className="container-x relative mt-6">
-        <Link href={site.trustpilot} target="_blank" rel="noopener" className="glass group flex flex-col items-start justify-between gap-4 rounded-2xl p-6 transition hover:border-[#00b67a]/60 sm:flex-row sm:items-center">
+        <Link href={site.trustpilot} target="_blank" rel="noopener" className="glass-flat group flex flex-col items-start justify-between gap-4 rounded-2xl p-6 transition hover:border-[#00b67a]/60 sm:flex-row sm:items-center">
           <span className="flex items-center gap-4">
             <span className="grid h-12 w-12 shrink-0 place-items-center rounded-lg bg-[#00b67a] text-2xl text-white" aria-hidden>★</span>
             <span><span className="block text-lg font-semibold">Reviewed by families on Trustpilot</span><span className="text-white/60">Read what parents and students say, in their own words.</span></span>

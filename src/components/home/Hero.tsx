@@ -43,7 +43,7 @@ export default function Hero() {
     const startIdle = () => {
       idle = [
         gsap.fromTo(q(".hero-mark-idle"), { scale: 1, rotate: -2 }, { scale: 1.02, rotate: 2, duration: 5, ease: "sine.inOut", yoyo: true, repeat: -1, force3D: true }),
-        gsap.to(q(".hero-glow"), { opacity: 0.6, duration: 3, ease: "sine.inOut", yoyo: true, repeat: -1 }),
+        gsap.to(q(".hero-glow"), { autoAlpha: 0.6, duration: 3, ease: "sine.inOut", yoyo: true, repeat: -1 }),
       ];
       if (!live) idle.forEach((t) => t.pause());
     };
@@ -102,15 +102,25 @@ export default function Hero() {
     // The curtain covers from the first pixel of scroll, so there is never a frame with nothing on screen.
     mm.add({ mobile: "(max-width: 767px)", desktop: "(min-width: 768px)" }, (ctx) => {
       const mobile = !!ctx.conditions?.mobile;
-      gsap.timeline({ defaults: { ease: "none", force3D: true }, scrollTrigger: { trigger: root.current, start: "top top", end: mobile ? "+=65%" : "+=100%", scrub: 1, pin: true, pinSpacing: false, anticipatePin: 1,
-        onLeave: () => setLive(false), onEnterBack: () => setLive(true) } })
-        .to(q(".hero-mark-scroll"), { rotate: 120, scale: mobile ? 5 : 6, ease: "power1.in" }, 0)
-        .to(q(".hero-art .mark-lines"), { opacity: 1 }, 0)            // line work brightens as it zooms
-        .to(q(".hero-glow-wrap"), { opacity: 0 }, 0)
-        .to(q(".iqra"), { scale: 1.3, opacity: 0 }, 0)
-        .to(q(".hero-copy"), { yPercent: -30, opacity: 0 }, 0)
-        .to(q(".hero-blobs"), { opacity: 0.5 }, 0)
-        .to(q(".float-card"), { xPercent: (i) => [-260, 240, -180, 220][i % 4], yPercent: (i) => [-200, -140, 220, 160][i % 4], rotate: (i) => [-30, 25, 20, -25][i % 4], opacity: 0, ease: "power1.in" }, 0);
+      // Every tween states its start values (fromTo, immediateRender:false). A plain .to() would record its start when the
+      // trigger is created — before the intro, while the cards are still hidden — and hide them on the first pixel of scroll.
+      // The exit moves .float-fly wrappers; the intro and the mouse parallax own the .float-card inside, so nothing fights.
+      const ir = { immediateRender: false };
+      gsap.timeline({ defaults: { ease: "none", force3D: true }, scrollTrigger: {
+          trigger: root.current, start: "top top", end: mobile ? "+=65%" : "+=100%", scrub: 1,
+          pin: true, pinType: "fixed", pinSpacing: false,
+          // No anticipatePin: Lenis drives the scroll on the GSAP ticker, so there is no scroll-thread lag to anticipate;
+          // with it the pin re-engaged ~40px early on the way back up (a jump at the pin's end).
+          onLeave: () => setLive(false), onEnterBack: () => setLive(true) } })
+        .fromTo(q(".hero-mark-scroll"), { rotate: 0, scale: 1 }, { rotate: 120, scale: mobile ? 5 : 6, ease: "power1.in", ...ir }, 0)
+        .fromTo(q(".hero-art .mark-lines"), { autoAlpha: 0.85 }, { autoAlpha: 1, ...ir }, 0)   // line work brightens as it zooms
+        .fromTo(q(".hero-glow-wrap"), { autoAlpha: 1 }, { autoAlpha: 0, ...ir }, 0)
+        .fromTo(q(".iqra"), { scale: 1, autoAlpha: 1 }, { scale: 1.3, autoAlpha: 0, ...ir }, 0)
+        .fromTo(q(".hero-copy"), { yPercent: 0, autoAlpha: 1 }, { yPercent: -30, autoAlpha: 0, ...ir }, 0)
+        .fromTo(q(".hero-blobs"), { autoAlpha: 1 }, { autoAlpha: 0.5, ...ir }, 0)
+        .fromTo(q(".float-fly"), { xPercent: 0, yPercent: 0, rotate: 0, autoAlpha: 1 }, {
+          xPercent: (i) => [-260, 240, -180, 220][i % 4], yPercent: (i) => [-200, -140, 220, 160][i % 4],
+          rotate: (i) => [-30, 25, 20, -25][i % 4], autoAlpha: 0, ease: "power1.in", ...ir }, 0);
     });
 
     return () => { mm.revert(); idle.forEach((t) => t.kill()); root.current?.classList.remove("hero-live"); window.removeEventListener("qtv:splash-done", play); };
@@ -160,24 +170,32 @@ export default function Hero() {
         </div>
       </div>
 
-      {/* Floating glass cards (desktop) */}
+      {/* Floating cards (desktop). Solid, not glass: they move over moving line work, where backdrop-filter flickers. */}
       <div className="pointer-events-none absolute inset-0 hidden lg:block">
-        <div data-depth="1.4" data-reveal className="float-card glass absolute right-[38%] top-[20%] rounded-2xl px-5 py-4">
-          <p className="flex items-center gap-2 text-sm font-semibold"><span className="h-2 w-2 animate-pulse rounded-full bg-emerald" />Live class now</p>
-          <p className="mt-1 text-xs text-white/65">Surah Al-Mulk with Ustadha Amina</p>
+        <div className="float-fly absolute right-[38%] top-[20%]">
+          <div data-depth="1.4" data-reveal className="float-card card-solid-dark rounded-2xl px-5 py-4">
+            <p className="flex items-center gap-2 text-sm font-semibold"><span className="h-2 w-2 animate-pulse rounded-full bg-emerald" />Live class now</p>
+            <p className="mt-1 text-xs text-white/65">Surah Al-Mulk with Ustadha Amina</p>
+          </div>
         </div>
-        <div data-depth="0.8" data-reveal className="float-card glass absolute right-[3%] top-[22%] w-48 rounded-2xl p-4">
-          <p className="text-xs text-white/60">Tajweed accuracy</p>
-          <p className="mt-1 font-display text-4xl">92%</p>
-          <div className="mt-2 h-1.5 rounded bg-white/10"><div className="h-full w-[92%] rounded bg-[linear-gradient(90deg,#1d9a74,#7c3aed,#f472b6)]" /></div>
+        <div className="float-fly absolute right-[3%] top-[22%]">
+          <div data-depth="0.8" data-reveal className="float-card card-solid-dark w-48 rounded-2xl p-4">
+            <p className="text-xs text-white/60">Tajweed accuracy</p>
+            <p className="mt-1 font-display text-4xl">92%</p>
+            <div className="mt-2 h-1.5 rounded bg-white/10"><div className="h-full w-[92%] rounded bg-[linear-gradient(90deg,#1d9a74,#7c3aed,#f472b6)]" /></div>
+          </div>
         </div>
-        <div data-depth="1.1" data-reveal className="float-card glass absolute bottom-[14%] right-[34%] rounded-2xl px-5 py-4">
-          <p className="text-xs text-white/60">Hifz streak</p>
-          <p className="font-display text-2xl">27 days 🔥</p>
+        <div className="float-fly absolute bottom-[14%] right-[34%]">
+          <div data-depth="1.1" data-reveal className="float-card card-solid-dark rounded-2xl px-5 py-4">
+            <p className="text-xs text-white/60">Hifz streak</p>
+            <p className="font-display text-2xl">27 days 🔥</p>
+          </div>
         </div>
-        <div data-depth="1.6" data-reveal className="float-card glass absolute bottom-[18%] right-[4%] rounded-2xl px-5 py-4">
-          <p className="text-sm font-semibold">Female tutors available</p>
-          <p className="text-xs text-white/65">For sisters and children</p>
+        <div className="float-fly absolute bottom-[18%] right-[4%]">
+          <div data-depth="1.6" data-reveal className="float-card card-solid-dark rounded-2xl px-5 py-4">
+            <p className="text-sm font-semibold">Female tutors available</p>
+            <p className="text-xs text-white/65">For sisters and children</p>
+          </div>
         </div>
       </div>
 
@@ -192,7 +210,7 @@ export default function Hero() {
         </p>
         <div data-reveal className="hero-fade mt-9 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
           <Link href="/free-trial" className="btn btn-primary shine w-full text-lg sm:w-auto">Get 3 free classes</Link>
-          <Link href="#classroom" className="btn glass w-full text-lg text-white hover:bg-white/15 sm:w-auto">See the classroom</Link>
+          <Link href="#classroom" className="btn glass-flat w-full text-lg text-white hover:bg-white/15 sm:w-auto">See the classroom</Link>
         </div>
       </div>
 

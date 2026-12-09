@@ -33,19 +33,32 @@ export default function ClassroomDemo() {
     const q = gsap.utils.selector(root);
     if (prefersReducedMotion()) { gsap.set(q("[data-reveal]"), { autoAlpha: 1 }); return; }
 
-    // 3D tilt-in of the whole app frame
+    const stage = q(".app-stage")[0] as HTMLElement;
+
+    // 3D tilt-in of the app frame. Perspective comes from its parent (the ring); the frame itself is flat,
+    // backface-hidden and promoted (will-change, force3D) so Chrome never re-rasterises it mid-scrub.
     gsap.fromTo(q(".app-frame"),
-      { rotateX: 32, scale: 0.82, y: 120, opacity: 0.4 },
-      { rotateX: 0, scale: 1, y: 0, opacity: 1, ease: "none", scrollTrigger: { trigger: q(".app-stage")[0], start: "top 95%", end: "top 15%", scrub: 1 } });
+      { rotateX: 18, scale: 0.82, y: 120, autoAlpha: 0.4 },
+      { rotateX: 0, scale: 1, y: 0, autoAlpha: 1, ease: "none", force3D: true, // start state applied at once: the frame is partly on screen before its trigger
+        scrollTrigger: { trigger: stage, start: "top 95%", end: "top 15%", scrub: 1 } });
 
-    // Floating glass cards fly in from the sides
-    gsap.fromTo(q(".fly-left"), { x: -260, rotate: -14, autoAlpha: 0 }, { x: 0, rotate: 0, autoAlpha: 1, ease: "none", scrollTrigger: { trigger: q(".app-stage")[0], start: "top 70%", end: "top 20%", scrub: 1 } });
-    gsap.fromTo(q(".fly-right"), { x: 260, rotate: 14, autoAlpha: 0 }, { x: 0, rotate: 0, autoAlpha: 1, ease: "none", scrollTrigger: { trigger: q(".app-stage")[0], start: "top 65%", end: "top 15%", scrub: 1 } });
-    gsap.fromTo(q(".fly-top"), { y: -120, autoAlpha: 0 }, { y: 0, autoAlpha: 1, ease: "none", scrollTrigger: { trigger: q(".app-stage")[0], start: "top 60%", end: "top 20%", scrub: 1 } });
-    // keep them drifting afterwards
-    gsap.to(q(".fly-left, .fly-right"), { y: -60, ease: "none", scrollTrigger: { trigger: q(".app-stage")[0], start: "top 20%", end: "bottom top", scrub: 1 } });
+    // Floating cards: ONE scrubbed timeline per card. Enter (x / rotate / autoAlpha) then drift (y), so no two
+    // tweens ever own the same element. immediateRender:false — before the trigger they stay hidden by [data-reveal].
+    const vh = window.innerHeight;
+    const card = (sel: string, from: gsap.TweenVars, startPct: number, endPct: number, drift: number) => {
+      const el = q(sel)[0]; if (!el) return;
+      const enter = ((startPct - endPct) / 100) * vh;                       // px of scroll the entrance takes
+      const rest = drift ? stage.offsetHeight + (endPct / 100) * vh : 0;    // px from "top end%" to "bottom top"
+      const tl = gsap.timeline({ defaults: { ease: "none" }, scrollTrigger: {
+        trigger: stage, start: `top ${startPct}%`, end: drift ? "bottom top" : `top ${endPct}%`, scrub: 1 } });
+      tl.fromTo(el, { ...from, autoAlpha: 0 }, { x: 0, y: 0, rotate: 0, autoAlpha: 1, duration: enter, immediateRender: false });
+      if (drift) tl.fromTo(el, { y: 0 }, { y: drift, duration: rest, immediateRender: false });
+    };
+    card(".fly-left", { x: -260, y: 0, rotate: -14 }, 70, 20, -60);
+    card(".fly-right", { x: 260, y: 0, rotate: 14 }, 65, 15, -60);
+    card(".fly-top", { x: 0, y: -120, rotate: 0 }, 60, 20, 0);
 
-    const once = { trigger: q(".app-stage")[0], start: "top 40%" };
+    const once = { trigger: stage, start: "top 40%", once: true }; // entrance-only: plays once, never reverses
     q("[data-kpi]").forEach((el: HTMLElement) => {
       const o = { v: 0 };
       el.textContent = "0"; // counts up from 0 when it scrolls in (the server HTML keeps the real value for no-JS)
@@ -71,8 +84,12 @@ export default function ClassroomDemo() {
       </div>
 
       <div className="app-stage container-x relative mt-20 [perspective:1600px]">
-        <div className="relative mx-auto max-w-[1180px] rounded-[26px] border border-white/60 bg-white/40 p-2.5 shadow-[0_60px_120px_-40px_rgba(12,46,37,.55)] backdrop-blur-xl">
-          <div className="app-frame grid min-h-[620px] origin-top grid-cols-1 overflow-hidden rounded-[20px] bg-[#0a1915] text-white md:grid-cols-[230px_1fr]">
+        {/* The ring is a plain translucent panel (no backdrop-filter: it sits over the moving blobs and holds a 3D-tilted child).
+            It is also the tilt's perspective parent. */}
+        <div className="relative mx-auto max-w-[1180px] rounded-[26px] border border-white/60 bg-white/55 p-2.5 shadow-[0_60px_120px_-40px_rgba(12,46,37,.55)] [perspective:1600px]">
+          {/* .app-frame gets the 3D tilt only; the clipping + rounded corners live on the inner wrapper, never on the transformed box. */}
+          <div className="app-frame origin-top">
+          <div className="grid min-h-[620px] grid-cols-1 overflow-hidden rounded-[20px] bg-[#0a1915] text-white md:grid-cols-[230px_1fr]">
             {/* Sidebar */}
             <aside className="hidden flex-col border-r border-white/[0.07] p-5 md:flex">
               <div className="flex items-center gap-3">
@@ -135,16 +152,17 @@ export default function ClassroomDemo() {
                 ))}
               </div>
             </div>
+            </div>
           </div>
         </div>
 
         {/* Floating glass cards */}
-        <div data-reveal className="fly-top glass-dark absolute right-[2%] top-[-28px] hidden items-center gap-3 rounded-xl px-5 py-3.5 text-white shadow-2xl lg:flex">
+        <div data-reveal className="fly-top card-solid-dark absolute right-[2%] top-[-28px] hidden items-center gap-3 rounded-xl px-5 py-3.5 text-white shadow-2xl lg:flex">
           <span className="h-2.5 w-2.5 animate-pulse rounded-full bg-emerald" />
           <span><span className="block font-semibold">Class starts in 5 minutes</span><span className="text-sm text-white/60">Hifz with Ustadh Bilal</span></span>
         </div>
 
-        <div data-reveal className="fly-left glass-light absolute -left-2 top-[46%] hidden w-[300px] rounded-2xl p-5 lg:block xl:-left-10">
+        <div data-reveal className="fly-left card-solid-light absolute -left-2 top-[46%] hidden w-[300px] rounded-2xl p-5 lg:block xl:-left-10">
           <p className="flex items-center gap-2 font-semibold text-night">
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#7c3aed" strokeWidth="2"><path d="M5 20V10M12 20V4M19 20v-7" /></svg>Ayahs memorised per week
           </p>
@@ -156,7 +174,7 @@ export default function ClassroomDemo() {
           <p className="mt-3 rounded-lg bg-emerald/10 px-3 py-2 text-[0.95rem] font-semibold text-deep">Best week yet: +38 ayahs</p>
         </div>
 
-        <div data-reveal className="fly-right glass-light absolute -right-2 top-[30%] hidden w-[250px] rounded-2xl p-5 text-center lg:block xl:-right-10">
+        <div data-reveal className="fly-right card-solid-light absolute -right-2 top-[30%] hidden w-[250px] rounded-2xl p-5 text-center lg:block xl:-right-10">
           <p className="font-semibold text-night">Juz Amma</p>
           <svg viewBox="0 0 120 120" className="mx-auto mt-3 h-36 w-36 -rotate-90">
             <defs><linearGradient id="rg1" x1="0" x2="1" y1="0" y2="1"><stop offset="0" stopColor="#1d9a74" /><stop offset=".6" stopColor="#7c3aed" /><stop offset="1" stopColor="#f472b6" /></linearGradient></defs>
@@ -167,7 +185,7 @@ export default function ClassroomDemo() {
           <p className="text-sm text-mist">memorised</p>
         </div>
 
-        <div className="relative z-10 mx-auto -mt-7 flex w-max items-center gap-4 rounded-xl border border-white/70 bg-white/85 px-5 py-1 shadow-xl backdrop-blur">
+        <div className="relative z-10 mx-auto -mt-7 flex w-max items-center gap-4 rounded-xl border border-white/70 bg-white/[0.92] px-5 py-1 shadow-xl">
           <span className="flex items-center gap-2 font-semibold text-night"><span className="h-2.5 w-2.5 animate-pulse rounded-full bg-emerald" />Live demo</span>
           <span className="h-5 w-px bg-night/15" />
           <Link href="/free-trial" className="inline-flex min-h-11 items-center font-semibold text-violet hover:underline">Try it free</Link>

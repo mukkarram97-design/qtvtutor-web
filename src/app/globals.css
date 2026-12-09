@@ -58,6 +58,11 @@
   .glass { @apply border border-white/15 bg-white/[0.07] backdrop-blur-xl shadow-[inset_0_1px_0_rgba(255,255,255,.15),0_30px_60px_-30px_rgba(0,0,0,.6)]; }
   .glass-light { @apply border border-white/70 bg-white/60 backdrop-blur-xl shadow-[0_30px_60px_-35px_rgba(12,46,37,.45)]; }
   .glass-dark { @apply border border-white/10 bg-[#0b1f1a]/70 backdrop-blur-2xl; }
+  /* Solid stand-ins for glass on anything that moves or sits over moving content: backdrop-filter there
+     re-blurs every frame and flickers in Chrome. Keep real glass for the nav pill and static panels. */
+  .card-solid-light { background: rgb(255 255 255 / .92); border: 1px solid rgb(255 255 255 / .7); box-shadow: 0 30px 60px -35px rgba(12,46,37,.45); }
+  .card-solid-dark { background: rgb(11 31 26 / .92); border: 1px solid rgb(255 255 255 / .1); box-shadow: inset 0 1px 0 rgba(255,255,255,.08), 0 30px 60px -30px rgba(0,0,0,.6); }
+  .glass-flat { background: rgb(255 255 255 / .08); border: 1px solid rgb(255 255 255 / .15); box-shadow: inset 0 1px 0 rgba(255,255,255,.15); }
   .text-gradient { @apply bg-clip-text text-transparent bg-[linear-gradient(100deg,#1d9a74,#7c3aed_55%,#f472b6)]; }
   .text-gradient-gold { @apply bg-clip-text text-transparent bg-[linear-gradient(100deg,#e6d19a,#c9a54a_40%,#f472b6)]; }
   .chip { @apply inline-flex items-center gap-2 rounded-md px-3 py-1 text-sm font-semibold; }
@@ -173,6 +178,7 @@ html.lenis, html.lenis body { height: auto; }
   animation: blob 18s ease-in-out infinite alternate;
   will-change: transform;
 }
+.blob.is-off { animation-play-state: paused; }  /* SmoothScroll.tsx pauses blobs off-screen */
 @keyframes blob {
   0%   { transform: translate3d(0,0,0) scale(1, 1); }
   33%  { transform: translate3d(6%,-8%,0) scale(1.12, .94); }
@@ -221,4 +227,9 @@ html.lenis, html.lenis body { height: auto; }
 @media (prefers-reduced-motion: reduce) { .js [data-reveal] { opacity: 1; visibility: visible; } }
 
 /* Hero layers are promoted only while the hero is on screen (Hero.tsx toggles .hero-live). */
-.hero-live :is(.hero-mark-scroll, .hero-mark-mouse, .hero-mark-idle, .iqra, .iqra-mouse, .hero-copy, .hero-blobs) { will-change: transform; }
+.hero-live :is(.hero-mark-scroll, .hero-mark-mouse, .hero-mark-idle, .iqra, .iqra-mouse, .hero-copy, .hero-blobs, .float-fly) { will-change: transform; }
+
+/* ClassroomDemo tilt: flat, backface-hidden, permanently promoted so its raster scale never changes mid-scrub. */
+.app-frame { transform-style: flat; backface-visibility: hidden; -webkit-backface-visibility: hidden; will-change: transform; }
+/* The curtain that slides over the pinned hero stays on its own layer. */
+#classroom { will-change: transform; }

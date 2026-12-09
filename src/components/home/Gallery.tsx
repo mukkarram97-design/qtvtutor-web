@@ -57,7 +57,7 @@ function Shot({ src, alt, label, span, grad }: (typeof shots)[number]) {
         )}
       </div>
       <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent" />
-      <figcaption className="glass absolute bottom-4 left-4 rounded-lg px-3 py-2 text-sm font-medium transition group-hover:-translate-y-1">
+      <figcaption className="card-solid-dark absolute bottom-4 left-4 rounded-lg px-3 py-2 text-sm font-medium transition group-hover:-translate-y-1">
         {ok ? label : <>Image slot: {label}<span className="block text-xs text-white/60">{src}</span></>}
       </figcaption>
     </figure>
