@@ -29,7 +29,6 @@ export default function Suites() {
       gsap.from(card, { y: 140, rotate: i ? 6 : -6, opacity: 0, ease: "none", scrollTrigger: { trigger: card, start: "top 100%", end: "top 55%", scrub: 1 } });
       gsap.fromTo(card.querySelector(".device"), { y: 60, scale: 0.9 }, { y: -30, scale: 1.04, ease: "none", scrollTrigger: { trigger: card, start: "top bottom", end: "bottom top", scrub: true } });
     });
-    gsap.to(q(".suite-hub"), { rotate: 360, ease: "none", scrollTrigger: { trigger: root.current, scrub: true } });
     gsap.from(q(".teacher"), { clipPath: "inset(0 50% 0 50% round 24px)", ease: "none", scrollTrigger: { trigger: q(".teacher")[0], start: "top 95%", end: "top 45%", scrub: 1 } });
 
     // 3D hover tilt

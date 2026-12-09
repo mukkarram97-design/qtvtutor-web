@@ -234,3 +234,6 @@ html.lenis, html.lenis body { height: auto; }
 @media (prefers-reduced-motion: reduce) {
   .water .water-a, .water .water-b { animation: none !important; }
 }
+
+/* Hero mark: line work rests slightly dim and brightens as it zooms through on scroll (Hero.tsx) */
+.hero-art .mark-lines { opacity: .85; }

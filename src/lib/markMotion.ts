@@ -2,22 +2,23 @@
 import { gsap, prefersReducedMotion } from "@/lib/gsap";
 
 /**
- * One motion language for the QTV mark, wherever it appears.
- *  Enter:  the gold swoosh draws in (stroke-dash) then fills; the Q scales .85 → 1 and turns −12° → 0° (expo.out).
+ * One motion language for the QTV mark, wherever it appears (hero, splash, PageHero, OfferCTA, Suites hub, …).
+ *  Enter:  the outlines draw in shape by shape (strokeDashoffset 1 → 0, stagger .12, 1.6s, power2.inOut)
+ *          while the mark turns −30° → 0° and scales .7 → 1 (2s, expo.out); at 0.8s the fill fades in (1s).
  *  Scroll: a slow scrubbed turn of ±6° and a slight parallax (y −20px).
- * Everything is skipped under prefers-reduced-motion (the mark simply sits there, fully drawn).
+ * Everything is skipped under prefers-reduced-motion: the mark is rendered fully drawn and filled.
+ * Works on any element that contains a <LogoMark> (see components/ui/LogoMark.tsx for the class names).
  */
 
 /** The entrance as a timeline, so callers (hero, splash) can place it inside their own timeline. */
 export function markEnter(root: Element, vars: gsap.TimelineVars = {}) {
-  const swoosh = root.querySelector(".mark-swoosh");
-  const q = root.querySelector(".mark-q");
-  const tl = gsap.timeline({ defaults: { ease: "expo.out" }, ...vars });
-  if (swoosh) {
-    tl.fromTo(swoosh, { strokeDashoffset: 100, fillOpacity: 0 }, { strokeDashoffset: 0, duration: 1.1, ease: "power2.inOut" }, 0)
-      .to(swoosh, { fillOpacity: 1, duration: 0.6, ease: "power1.out" }, 0.85);
-  }
-  if (q) tl.fromTo(q, { scale: 0.85, rotate: -12, transformOrigin: "50% 50%" }, { scale: 1, rotate: 0, duration: 1.5 }, 0);
+  const body = root.querySelector(".mark-body");
+  const lines = root.querySelectorAll(".mark-line");
+  const fill = root.querySelector(".mark-fill");
+  const tl = gsap.timeline(vars);
+  if (lines.length) tl.fromTo(lines, { strokeDashoffset: 1 }, { strokeDashoffset: 0, duration: 1.6, stagger: 0.12, ease: "power2.inOut" }, 0);
+  if (fill) tl.fromTo(fill, { opacity: 0 }, { opacity: 1, duration: 1, ease: "power1.out" }, 0.8);
+  if (body) tl.fromTo(body, { rotate: -30, scale: 0.7, transformOrigin: "50% 50%" }, { rotate: 0, scale: 1, duration: 2, ease: "expo.out", force3D: true }, 0);
   return tl;
 }
 
@@ -26,7 +27,7 @@ export function markScroll(root: Element, parallax = true) {
   const svg = root.querySelector("svg");
   if (!svg) return;
   return gsap.fromTo(svg, { rotate: -6, y: 0 }, {
-    rotate: 6, y: parallax ? -20 : 0, ease: "none",
+    rotate: 6, y: parallax ? -20 : 0, ease: "none", force3D: true,
     scrollTrigger: { trigger: root, start: "top bottom", end: "bottom top", scrub: true },
   });
 }

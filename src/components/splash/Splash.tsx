@@ -33,7 +33,7 @@ export default function Splash() {
 
     const counter = { v: 0 };
     const tl = gsap.timeline({ onComplete: finish });
-    tl.from(q(".sp-mark"), { opacity: 0, duration: 0.4, ease: "power1.out" }, 0)
+    tl.fromTo(q(".sp-mark"), { opacity: 0 }, { opacity: 1, duration: 0.4, ease: "power1.out" }, 0)
       .add(markEnter(q(".sp-mark")[0]), 0)
       .fromTo(q(".sp-bism"), { strokeDashoffset: 2600 }, { strokeDashoffset: 0, duration: 1.2, ease: "power2.inOut" }, 0.6)
       .to(q(".sp-bism"), { attr: { "fill-opacity": 1 }, duration: 0.5 }, 1.4)
