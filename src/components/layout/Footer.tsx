@@ -16,7 +16,7 @@ const learn: [string, string][] = [
 // 44px tall on touch screens, a little tighter from lg.
 const link = "inline-flex min-h-11 min-w-11 items-center leading-snug text-white/65 transition-colors hover:text-gold lg:min-h-0 lg:py-1.5";
 
-const legal = "inline-flex min-h-11 items-center text-white/60 transition-colors hover:text-gold lg:min-h-0 lg:py-1.5";
+const legal = "inline-flex min-h-11 items-center text-white/50 transition-colors hover:text-gold lg:min-h-0 lg:py-1";
 
 export default function Footer() {
   const year = new Date().getFullYear();
@@ -32,7 +32,7 @@ export default function Footer() {
         <div className="pattern-girih absolute inset-0 opacity-30" />
       </div>
 
-      <div className="container-x relative pt-20 md:pt-24">
+      <div className="container-x relative pb-4 pt-20 md:pb-6 md:pt-24">
         {/* A) Top grid */}
         <div className="grid gap-12 md:grid-cols-2 lg:grid-cols-5 lg:gap-10">
           <div>
@@ -50,6 +50,13 @@ export default function Footer() {
                 </li>
               ))}
             </ul>
+            <div className="mt-8 text-sm text-white/50">
+              <p>© {year} QTV Tutor. All rights reserved.</p>
+              <ul className="flex flex-wrap items-center gap-x-5">
+                <li><Link href="/privacy" className={legal}>Privacy policy</Link></li>
+                <li><Link href="/terms" className={legal}>Terms</Link></li>
+              </ul>
+            </div>
           </div>
 
           <nav aria-label="Courses">
@@ -110,19 +117,12 @@ export default function Footer() {
           </figcaption>
         </figure>
 
-        {/* C) Wordmark filling with water as you reach the bottom */}
+        {/* C) Wordmark filling and draining with water. The LAST element: its bottom edge sits 16px (phones) /
+            24px (desktop) above the end of the page. The floating buttons may overlap it; no spacer for them. */}
         <div className="mt-16 md:mt-20">
           <FooterWater />
         </div>
 
-        {/* D) Bottom row. pb-40: the sticky bar and the WhatsApp / Ustadh buttons never cover it. */}
-        <div className="mx-auto mt-10 flex w-full max-w-[1100px] flex-col gap-1 border-t border-white/10 pb-40 pt-6 text-white/60 md:mt-14 md:flex-row md:items-center md:justify-between md:gap-4">
-          <p>© {year} QTV Tutor. All rights reserved.</p>
-          <ul className="flex flex-wrap items-center gap-x-6">
-            <li><Link href="/privacy" className={legal}>Privacy policy</Link></li>
-            <li><Link href="/terms" className={legal}>Terms</Link></li>
-          </ul>
-        </div>
       </div>
     </footer>
   );

@@ -22,10 +22,15 @@ export const viewport: Viewport = { themeColor: "#035031" };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en">
+    <html lang="en" suppressHydrationWarning>
       <head>
-        {/* Clash Display (Fontshare, free licence). Space Grotesk is the local fallback. */}
+        {/* Before first paint: mark JS as available so [data-reveal] content starts hidden and GSAP reveals it (no flash). */}
+        <script dangerouslySetInnerHTML={{ __html: "document.documentElement.classList.add('js')" }} />
+        {/* Clash Display (Fontshare, free licence, font-display: swap). Space Grotesk is the local fallback.
+            The 600 weight is used by every heading, so it is preloaded. */}
         <link rel="preconnect" href="https://api.fontshare.com" />
+        <link rel="preconnect" href="https://cdn.fontshare.com" crossOrigin="anonymous" />
+        <link rel="preload" as="font" type="font/woff2" crossOrigin="anonymous" href="https://cdn.fontshare.com/wf/FPDAZ2S6SW4QMSRIIKNNGTPM6VIXYMKO/5HNPQ453FRLIQWV2FNOBUU3FKTDZQVSG/Z3MGHFHX6DCTLQ55LJYRJ5MDCZPMFZU6.woff2" />
         <link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=clash-display@500,600,700&display=swap" />
       </head>
       <body>

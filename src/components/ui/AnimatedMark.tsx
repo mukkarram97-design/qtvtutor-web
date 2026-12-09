@@ -24,7 +24,7 @@ export default function AnimatedMark({
   const ref = useRef<HTMLSpanElement>(null);
   useGSAP(() => { if (ref.current) markMotion(ref.current, { mode, parallax }); }, { scope: ref });
   return (
-    <span ref={ref} aria-hidden className={`block ${className}`}>
+    <span ref={ref} aria-hidden data-reveal className={`block ${className}`}>
       <LogoMark variant={variant} swoosh={swoosh} className="block h-full w-full" />
     </span>
   );

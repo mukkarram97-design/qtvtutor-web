@@ -17,7 +17,7 @@ export default function HowItWorks() {
       gsap.to(path, { strokeDashoffset: 0, ease: "none", scrollTrigger: { trigger: root.current, start: "top 60%", end: "bottom 70%", scrub: 1 } });
     }
     gsap.utils.toArray<HTMLElement>(".hiw-step").forEach((el) => {
-      gsap.from(el, { opacity: 0.2, scale: 0.96, duration: 0.8, scrollTrigger: { trigger: el, start: "top 75%", toggleActions: "play none none reverse" } });
+      gsap.fromTo(el, { opacity: 0.2, scale: 0.96 }, { opacity: 1, scale: 1, duration: 0.8, scrollTrigger: { trigger: el, start: "top 75%", toggleActions: "play none none reverse" } });
     });
   }, { scope: root });
 

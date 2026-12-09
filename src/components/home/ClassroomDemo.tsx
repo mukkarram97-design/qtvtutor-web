@@ -31,7 +31,7 @@ export default function ClassroomDemo() {
 
   useGSAP(() => {
     const q = gsap.utils.selector(root);
-    if (prefersReducedMotion()) return;
+    if (prefersReducedMotion()) { gsap.set(q("[data-reveal]"), { autoAlpha: 1 }); return; }
 
     // 3D tilt-in of the whole app frame
     gsap.fromTo(q(".app-frame"),
@@ -39,19 +39,20 @@ export default function ClassroomDemo() {
       { rotateX: 0, scale: 1, y: 0, opacity: 1, ease: "none", scrollTrigger: { trigger: q(".app-stage")[0], start: "top 95%", end: "top 15%", scrub: 1 } });
 
     // Floating glass cards fly in from the sides
-    gsap.from(q(".fly-left"), { x: -260, rotate: -14, opacity: 0, ease: "none", scrollTrigger: { trigger: q(".app-stage")[0], start: "top 70%", end: "top 20%", scrub: 1 } });
-    gsap.from(q(".fly-right"), { x: 260, rotate: 14, opacity: 0, ease: "none", scrollTrigger: { trigger: q(".app-stage")[0], start: "top 65%", end: "top 15%", scrub: 1 } });
-    gsap.from(q(".fly-top"), { y: -120, opacity: 0, ease: "none", scrollTrigger: { trigger: q(".app-stage")[0], start: "top 60%", end: "top 20%", scrub: 1 } });
+    gsap.fromTo(q(".fly-left"), { x: -260, rotate: -14, autoAlpha: 0 }, { x: 0, rotate: 0, autoAlpha: 1, ease: "none", scrollTrigger: { trigger: q(".app-stage")[0], start: "top 70%", end: "top 20%", scrub: 1 } });
+    gsap.fromTo(q(".fly-right"), { x: 260, rotate: 14, autoAlpha: 0 }, { x: 0, rotate: 0, autoAlpha: 1, ease: "none", scrollTrigger: { trigger: q(".app-stage")[0], start: "top 65%", end: "top 15%", scrub: 1 } });
+    gsap.fromTo(q(".fly-top"), { y: -120, autoAlpha: 0 }, { y: 0, autoAlpha: 1, ease: "none", scrollTrigger: { trigger: q(".app-stage")[0], start: "top 60%", end: "top 20%", scrub: 1 } });
     // keep them drifting afterwards
-    gsap.to(q(".fly-left, .fly-right"), { y: -60, ease: "none", scrollTrigger: { trigger: q(".app-stage")[0], start: "top 20%", end: "bottom top", scrub: true } });
+    gsap.to(q(".fly-left, .fly-right"), { y: -60, ease: "none", scrollTrigger: { trigger: q(".app-stage")[0], start: "top 20%", end: "bottom top", scrub: 1 } });
 
     const once = { trigger: q(".app-stage")[0], start: "top 40%" };
     q("[data-kpi]").forEach((el: HTMLElement) => {
       const o = { v: 0 };
+      el.textContent = "0"; // counts up from 0 when it scrolls in (the server HTML keeps the real value for no-JS)
       gsap.to(o, { v: Number(el.dataset.kpi), duration: 2, ease: "power3.out", scrollTrigger: once, onUpdate: () => (el.textContent = Math.round(o.v).toString()) });
     });
-    gsap.from(q(".bar-fill"), { scaleX: 0, duration: 1.6, ease: "expo.out", stagger: 0.12, scrollTrigger: once });
-    gsap.from(q(".row"), { x: 40, opacity: 0, duration: 0.9, stagger: 0.1, ease: "expo.out", scrollTrigger: once });
+    gsap.fromTo(q(".bar-fill"), { scaleX: 0 }, { scaleX: 1, duration: 1.6, ease: "expo.out", stagger: 0.12, scrollTrigger: once });
+    gsap.fromTo(q(".row"), { x: 40, autoAlpha: 0 }, { x: 0, autoAlpha: 1, duration: 0.9, stagger: 0.1, ease: "expo.out", scrollTrigger: once });
     gsap.fromTo(q(".ring-arc"), { strokeDashoffset: 302 }, { strokeDashoffset: 302 * (1 - 0.87), duration: 2.2, ease: "power3.out", scrollTrigger: once });
     gsap.fromTo(q(".chart-line"), { strokeDashoffset: 600 }, { strokeDashoffset: 0, duration: 2.4, ease: "power2.inOut", scrollTrigger: once });
   }, { scope: root });
@@ -59,8 +60,8 @@ export default function ClassroomDemo() {
   return (
     <section ref={root} id="classroom" className="relative z-10 overflow-hidden rounded-t-[32px] bg-sage py-24 shadow-[0_-30px_60px_-24px_rgba(0,0,0,.5)] md:py-36">
       <div className="pointer-events-none absolute inset-0">
-        <div className="blob absolute left-[5%] top-[30%] h-[40vw] w-[40vw] bg-emerald/25" />
-        <div className="blob absolute right-[0%] top-[10%] h-[38vw] w-[38vw] bg-violet/20 [animation-delay:-8s]" />
+        <div className="blob absolute left-[5%] top-[30%] h-[40vw] w-[40vw] [--blob:rgb(29_154_116/.25)]" />
+        <div className="blob absolute right-[0%] top-[10%] h-[38vw] w-[38vw] [--blob:rgb(124_58_237/.20)] [animation-delay:-8s]" />
       </div>
 
       <div className="container-x relative text-center">
@@ -119,7 +120,7 @@ export default function ClassroomDemo() {
               <div className="mt-6 overflow-hidden rounded-xl border border-white/[0.08]">
                 <div className="hidden grid-cols-[2fr_1fr_1fr_1.3fr] px-5 py-3 text-sm text-white/45 md:grid"><span>Course</span><span>Status</span><span>Next class</span><span>Progress</span></div>
                 {rows.map((r) => (
-                  <div key={r.course} className="row grid grid-cols-1 gap-2 border-t border-white/[0.06] px-4 py-4 md:grid-cols-[2fr_1fr_1fr_1.3fr] md:items-center md:gap-4 md:px-5">
+                  <div key={r.course} data-reveal className="row grid grid-cols-1 gap-2 border-t border-white/[0.06] px-4 py-4 md:grid-cols-[2fr_1fr_1fr_1.3fr] md:items-center md:gap-4 md:px-5">
                     <div className="flex items-center gap-3 md:gap-4">
                       <span className={`arabic grid h-11 w-12 shrink-0 md:h-12 md:w-16 place-items-center rounded-lg bg-gradient-to-br ${r.grad} text-xl text-white`}>{r.ar}</span>
                       <span><span className="block font-semibold">{r.course}</span><span className="text-sm text-white/50">{r.sub}</span></span>
@@ -138,12 +139,12 @@ export default function ClassroomDemo() {
         </div>
 
         {/* Floating glass cards */}
-        <div className="fly-top glass-dark absolute right-[2%] top-[-28px] hidden items-center gap-3 rounded-xl px-5 py-3.5 text-white shadow-2xl lg:flex">
+        <div data-reveal className="fly-top glass-dark absolute right-[2%] top-[-28px] hidden items-center gap-3 rounded-xl px-5 py-3.5 text-white shadow-2xl lg:flex">
           <span className="h-2.5 w-2.5 animate-pulse rounded-full bg-emerald" />
           <span><span className="block font-semibold">Class starts in 5 minutes</span><span className="text-sm text-white/60">Hifz with Ustadh Bilal</span></span>
         </div>
 
-        <div className="fly-left glass-light absolute -left-2 top-[46%] hidden w-[300px] rounded-2xl p-5 lg:block xl:-left-10">
+        <div data-reveal className="fly-left glass-light absolute -left-2 top-[46%] hidden w-[300px] rounded-2xl p-5 lg:block xl:-left-10">
           <p className="flex items-center gap-2 font-semibold text-night">
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#7c3aed" strokeWidth="2"><path d="M5 20V10M12 20V4M19 20v-7" /></svg>Ayahs memorised per week
           </p>
@@ -155,7 +156,7 @@ export default function ClassroomDemo() {
           <p className="mt-3 rounded-lg bg-emerald/10 px-3 py-2 text-[0.95rem] font-semibold text-deep">Best week yet: +38 ayahs</p>
         </div>
 
-        <div className="fly-right glass-light absolute -right-2 top-[30%] hidden w-[250px] rounded-2xl p-5 text-center lg:block xl:-right-10">
+        <div data-reveal className="fly-right glass-light absolute -right-2 top-[30%] hidden w-[250px] rounded-2xl p-5 text-center lg:block xl:-right-10">
           <p className="font-semibold text-night">Juz Amma</p>
           <svg viewBox="0 0 120 120" className="mx-auto mt-3 h-36 w-36 -rotate-90">
             <defs><linearGradient id="rg1" x1="0" x2="1" y1="0" y2="1"><stop offset="0" stopColor="#1d9a74" /><stop offset=".6" stopColor="#7c3aed" /><stop offset="1" stopColor="#f472b6" /></linearGradient></defs>

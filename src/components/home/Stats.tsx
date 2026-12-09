@@ -17,7 +17,7 @@ export default function Stats() {
         onUpdate: () => (el.textContent = Math.round(obj.v).toString()),
       });
     });
-    gsap.fromTo(".stats-arabic", { xPercent: 10 }, { xPercent: -20, ease: "none", scrollTrigger: { trigger: root.current, scrub: true } });
+    gsap.fromTo(".stats-arabic", { xPercent: 10 }, { xPercent: -20, ease: "none", scrollTrigger: { trigger: root.current, scrub: 1 } });
   }, { scope: root });
 
   return (

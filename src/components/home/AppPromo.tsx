@@ -8,8 +8,8 @@ export default function AppPromo() {
   const root = useRef<HTMLElement>(null);
   useGSAP(() => {
     if (prefersReducedMotion()) return;
-    gsap.fromTo(".phone-a", { y: 120, rotate: -10 }, { y: -40, rotate: -4, ease: "none", scrollTrigger: { trigger: root.current, scrub: true } });
-    gsap.fromTo(".phone-b", { y: 200, rotate: 12 }, { y: -10, rotate: 6, ease: "none", scrollTrigger: { trigger: root.current, scrub: true } });
+    gsap.fromTo(".phone-a", { y: 120, rotate: -10 }, { y: -40, rotate: -4, ease: "none", scrollTrigger: { trigger: root.current, scrub: 1 } });
+    gsap.fromTo(".phone-b", { y: 200, rotate: 12 }, { y: -10, rotate: 6, ease: "none", scrollTrigger: { trigger: root.current, scrub: 1 } });
   }, { scope: root });
 
   return (

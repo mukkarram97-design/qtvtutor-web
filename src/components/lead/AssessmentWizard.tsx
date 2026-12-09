@@ -97,7 +97,7 @@ export default function AssessmentWizard({ dark = false, compact = false }: { da
     : { card: "text-night", sub: "text-mist", opt: "border-night/12 bg-white hover:border-emerald/50", on: "border-emerald bg-emerald/[0.07] ring-1 ring-emerald", field: "field", track: "bg-night/10" };
 
   const Opt = ({ on, onClick, children, className = "" }: { on: boolean; onClick: () => void; children: React.ReactNode; className?: string }) => (
-    <button type="button" onClick={onClick} aria-pressed={on} className={`rounded-xl border px-4 py-3.5 text-left transition-all ${on ? t.on : t.opt} ${className}`}>{children}</button>
+    <button type="button" onClick={onClick} aria-pressed={on} className={`rounded-xl border px-4 py-3.5 text-left transition-[background-color,border-color,color,box-shadow] duration-200 ${on ? t.on : t.opt} ${className}`}>{children}</button>
   );
 
   if (done) {

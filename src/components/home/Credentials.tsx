@@ -27,23 +27,23 @@ const proofs = [
 export default function Credentials() {
   const root = useRef<HTMLElement>(null);
   useGSAP(() => {
-    if (prefersReducedMotion()) return;
+    if (prefersReducedMotion()) { gsap.set(root.current!.querySelectorAll("[data-reveal]"), { autoAlpha: 1 }); return; }
     const q = gsap.utils.selector(root);
     gsap.to(q(".seal-ring"), { rotate: 360, duration: 30, repeat: -1, ease: "none" });
-    gsap.fromTo(q(".seal"), { scale: 0.4, rotate: -120, opacity: 0 }, { scale: 1, rotate: 0, opacity: 1, ease: "back.out(1.4)", duration: 1.6, scrollTrigger: { trigger: root.current, start: "top 70%" } });
+    gsap.fromTo(q(".seal"), { scale: 0.4, rotate: -120, autoAlpha: 0 }, { scale: 1, rotate: 0, autoAlpha: 1, ease: "back.out(1.4)", duration: 1.6, scrollTrigger: { trigger: root.current, start: "top 70%" } });
     const tl = gsap.timeline({ scrollTrigger: { trigger: q(".chain")[0], start: "top 80%", end: "bottom 55%", scrub: 1 } });
     // No sideways movement: the circles must stay centred on the line.
     tl.fromTo(q(".chain-line"), { scaleY: 0 }, { scaleY: 1, ease: "none" }, 0)
       .fromTo(q(".chain-node"), { opacity: 0.25 }, { opacity: 1, stagger: 0.2, ease: "none" }, 0)
       .fromTo(q(".chain-dot"), { scale: 0.6 }, { scale: 1, stagger: 0.2, ease: "none" }, 0);
-    gsap.from(q(".proof"), { y: 50, opacity: 0, duration: 1, stagger: 0.1, ease: "expo.out", scrollTrigger: { trigger: q(".proofs")[0], start: "top 85%" } });
+    gsap.fromTo(q(".proof"), { y: 50, autoAlpha: 0 }, { y: 0, autoAlpha: 1, duration: 1, stagger: 0.1, ease: "expo.out", scrollTrigger: { trigger: q(".proofs")[0], start: "top 85%" } });
   }, { scope: root });
 
   return (
     <section ref={root} className="relative overflow-hidden bg-[#08130f] py-24 text-white md:py-36">
       <div className="pointer-events-none absolute inset-0">
-        <div className="blob absolute -left-[10%] top-[20%] h-[40vw] w-[40vw] bg-gold/20" />
-        <div className="blob absolute right-[-5%] bottom-[-10%] h-[40vw] w-[40vw] bg-violet/25 [animation-delay:-9s]" />
+        <div className="blob absolute -left-[10%] top-[20%] h-[40vw] w-[40vw] [--blob:rgb(201_165_74/.20)]" />
+        <div className="blob absolute right-[-5%] bottom-[-10%] h-[40vw] w-[40vw] [--blob:rgb(124_58_237/.25)] [animation-delay:-9s]" />
       </div>
       <div className="pattern-girih absolute inset-0 opacity-40" />
 
@@ -56,7 +56,7 @@ export default function Credentials() {
           </p>
 
           {/* Seal */}
-          <div className="seal relative mt-12 h-56 w-56">
+          <div data-reveal className="seal relative mt-12 h-56 w-56">
             <svg viewBox="0 0 200 200" className="seal-ring absolute inset-0 h-full w-full" aria-hidden>
               <defs><path id="sealPath" d="M100,100 m-82,0 a82,82 0 1,1 164,0 a82,82 0 1,1 -164,0" /></defs>
               <text fill="#e6d19a" fontSize="13.5" letterSpacing="3.2" fontFamily="var(--font-sans)" fontWeight="600">
@@ -91,7 +91,7 @@ export default function Credentials() {
 
       <div className="proofs container-x relative mt-20 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
         {proofs.map((p) => (
-          <div key={p.big} className="proof glass rounded-2xl p-6">
+          <div key={p.big} data-reveal className="proof glass rounded-2xl p-6">
             <p className="font-display text-4xl text-gold-soft">{p.big}</p>
             <p className="mt-1 text-white/70">{p.small}</p>
           </div>

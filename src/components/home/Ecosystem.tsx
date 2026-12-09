@@ -41,12 +41,12 @@ function Connector({ label }: { label?: string }) {
 export default function Ecosystem() {
   const root = useRef<HTMLElement>(null);
   useGSAP(() => {
-    if (prefersReducedMotion()) return;
+    if (prefersReducedMotion()) { gsap.set(root.current!.querySelectorAll("[data-reveal]"), { autoAlpha: 1 }); return; }
     const q = gsap.utils.selector(root);
     const tl = gsap.timeline({ scrollTrigger: { trigger: q(".eco")[0], start: "top 75%" } });
-    tl.from(q(".eco-col"), { y: 60, opacity: 0, scale: 0.92, duration: 0.9, stagger: 0.12, ease: "back.out(1.6)" })
-      .from(q(".eco-item"), { x: -16, opacity: 0, duration: 0.4, stagger: 0.025 }, "-=0.6")
-      .from(q(".eco-loop"), { opacity: 0, scaleX: 0.2, duration: 1, ease: "expo.out" }, "-=0.8");
+    tl.fromTo(q(".eco-col"), { y: 60, autoAlpha: 0, scale: 0.92 }, { y: 0, autoAlpha: 1, scale: 1, duration: 0.9, stagger: 0.12, ease: "back.out(1.6)" })
+      .fromTo(q(".eco-item"), { x: -16, autoAlpha: 0 }, { x: 0, autoAlpha: 1, duration: 0.4, stagger: 0.025 }, "-=0.6")
+      .fromTo(q(".eco-loop"), { autoAlpha: 0, scaleX: 0.2 }, { autoAlpha: 1, scaleX: 1, duration: 1, ease: "expo.out" }, "-=0.8");
     gsap.to(q(".orb"), { rotate: 360, duration: 24, repeat: -1, ease: "none" });
   }, { scope: root });
 
@@ -60,25 +60,25 @@ export default function Ecosystem() {
 
         <div className="eco relative mt-20">
           {/* Feedback loops */}
-          <div className="eco-loop pointer-events-none absolute inset-x-[20%] -top-10 bottom-[-40px] hidden rounded-[28px] border-2 border-dashed border-emerald/40 lg:block" />
-          <span className="eco-loop absolute left-1/2 -top-[58px] z-10 hidden -translate-x-1/2 rounded-xl border border-night/10 bg-white px-5 py-2.5 text-center shadow-lg lg:block">
+          <div data-reveal className="eco-loop pointer-events-none absolute inset-x-[20%] -top-10 bottom-[-40px] hidden rounded-[28px] border-2 border-dashed border-emerald/40 lg:block" />
+          <span data-reveal className="eco-loop absolute left-1/2 -top-[58px] z-10 hidden -translate-x-1/2 rounded-xl border border-night/10 bg-white px-5 py-2.5 text-center shadow-lg lg:block">
             <span className="block font-semibold text-night">Progress and attendance</span><span className="text-sm text-mist">Reports, tests, certificates</span>
           </span>
-          <span className="eco-loop absolute -bottom-[64px] left-1/2 z-10 hidden -translate-x-1/2 rounded-xl border border-night/10 bg-white px-5 py-2.5 text-center shadow-lg lg:block">
+          <span data-reveal className="eco-loop absolute -bottom-[64px] left-1/2 z-10 hidden -translate-x-1/2 rounded-xl border border-night/10 bg-white px-5 py-2.5 text-center shadow-lg lg:block">
             <span className="block font-semibold text-night">Lesson plans and homework</span><span className="text-sm text-mist">Sabaq, revision, Tajweed drills</span>
           </span>
 
           <div className="relative flex flex-col items-stretch lg:flex-row lg:items-center">
             <Col title="Learners" faded items={[["child", "Children"], ["user", "Adults"], ["heart", "Sisters"], ["star", "New Muslims"]]} />
             <Connector label="Free trial" />
-            <div className="eco-col glass-light flex-1 rounded-2xl p-5">
+            <div data-reveal className="eco-col glass-light flex-1 rounded-2xl p-5">
               <p className="flex items-center gap-2 font-display text-2xl text-night"><AnimatedMark className="h-7 w-9" parallax={false} />QTV Tutor</p>
               <p className="text-sm text-mist">Your online academy</p>
               <div className="mt-4 rounded-xl bg-[linear-gradient(135deg,#1d9a74,#14b8a6)] p-3 text-white"><p className="font-semibold">Student portal</p><p className="text-sm text-white/80">Web and app</p></div>
-              <ul className="mt-3 space-y-2.5">{[["search", "Find a course"], ["check", "Free assessment"], ["cal", "Pick a schedule"], ["play", "Join live class"], ["card", "Pay monthly"], ["chart", "Track progress"]].map(([i, t]) => <li key={t} className="eco-item flex items-center gap-2.5 text-base leading-snug lg:text-[0.95rem] text-mist"><I d={icons[i as keyof typeof icons]} c="#1d9a74" />{t}</li>)}</ul>
+              <ul className="mt-3 space-y-2.5">{[["search", "Find a course"], ["check", "Free assessment"], ["cal", "Pick a schedule"], ["play", "Join live class"], ["card", "Pay monthly"], ["chart", "Track progress"]].map(([i, t]) => <li key={t} data-reveal className="eco-item flex items-center gap-2.5 text-base leading-snug lg:text-[0.95rem] text-mist"><I d={icons[i as keyof typeof icons]} c="#1d9a74" />{t}</li>)}</ul>
             </div>
             <Connector />
-            <div className="eco-col relative mx-auto grid h-[280px] w-[200px] shrink-0 place-items-center lg:mx-0">
+            <div data-reveal className="eco-col relative mx-auto grid h-[280px] w-[200px] shrink-0 place-items-center lg:mx-0">
               <div className="orb absolute inset-0 rounded-[50%] bg-[conic-gradient(from_0deg,#1d9a7433,#7c3aed44,#f472b644,#1d9a7433)] blur-xl" />
               <div className="relative grid h-full w-full place-items-center rounded-[110px] border border-white bg-white/70 p-6 text-center backdrop-blur-xl">
                 <div>
@@ -89,14 +89,14 @@ export default function Ecosystem() {
               </div>
             </div>
             <Connector />
-            <div className="eco-col flex-1 overflow-hidden rounded-2xl border border-night/10 bg-white">
+            <div data-reveal className="eco-col flex-1 overflow-hidden rounded-2xl border border-night/10 bg-white">
               <div className="bg-[linear-gradient(135deg,#7c3aed,#a78bfa)] p-4 text-white"><p className="font-semibold">Tutor control centre</p><p className="text-sm text-white/80">200+ certified tutors</p></div>
-              <ul className="space-y-2.5 p-5">{[["book", "Shared digital Mushaf"], ["mic", "Tajweed corrections"], ["users", "Male and female tutors"], ["check", "Attendance"], ["chart", "Daily reports"], ["star", "Senior mentor reviews"]].map(([i, t]) => <li key={t} className="eco-item flex items-center gap-2.5 text-base leading-snug lg:text-[0.95rem] text-mist"><I d={icons[i as keyof typeof icons]} c="#7c3aed" />{t}</li>)}</ul>
+              <ul className="space-y-2.5 p-5">{[["book", "Shared digital Mushaf"], ["mic", "Tajweed corrections"], ["users", "Male and female tutors"], ["check", "Attendance"], ["chart", "Daily reports"], ["star", "Senior mentor reviews"]].map(([i, t]) => <li key={t} data-reveal className="eco-item flex items-center gap-2.5 text-base leading-snug lg:text-[0.95rem] text-mist"><I d={icons[i as keyof typeof icons]} c="#7c3aed" />{t}</li>)}</ul>
             </div>
             <Connector />
-            <div className="eco-col flex-1 rounded-2xl border border-night/10 bg-white p-5 shadow-[0_30px_60px_-40px_rgba(124,58,237,.6)] lg:w-[200px] lg:flex-none">
+            <div data-reveal className="eco-col flex-1 rounded-2xl border border-night/10 bg-white p-5 shadow-[0_30px_60px_-40px_rgba(124,58,237,.6)] lg:w-[200px] lg:flex-none">
               <p className="font-display text-xl text-night">Join from anywhere</p>
-              <ul className="mt-4 space-y-2">{[["phone", "iPhone app"], ["phone", "Android app"], ["globe", "Web classroom"], ["video", "Zoom or Skype"]].map(([i, t]) => <li key={t} className="eco-item flex items-center gap-2.5 rounded-lg bg-violet/[0.07] px-3 py-2 font-medium text-night"><I d={icons[i as keyof typeof icons]} c="#7c3aed" />{t}</li>)}</ul>
+              <ul className="mt-4 space-y-2">{[["phone", "iPhone app"], ["phone", "Android app"], ["globe", "Web classroom"], ["video", "Zoom or Skype"]].map(([i, t]) => <li key={t} data-reveal className="eco-item flex items-center gap-2.5 rounded-lg bg-violet/[0.07] px-3 py-2 font-medium text-night"><I d={icons[i as keyof typeof icons]} c="#7c3aed" />{t}</li>)}</ul>
             </div>
           </div>
         </div>
@@ -112,9 +112,9 @@ export default function Ecosystem() {
 
 function Col({ title, items }: { title: string; items: string[][]; faded?: boolean }) {
   return (
-    <div className="eco-col rounded-2xl border border-night/[0.07] bg-white/70 p-5 lg:w-[160px] lg:shrink-0">
+    <div data-reveal className="eco-col rounded-2xl border border-night/[0.07] bg-white/70 p-5 lg:w-[160px] lg:shrink-0">
       <p className="font-display text-xl text-night/70">{title}</p>
-      <ul className="mt-3 space-y-2.5">{items.map(([i, t]) => <li key={t} className="eco-item flex items-center gap-2.5 text-base leading-snug lg:text-[0.95rem] text-mist"><I d={icons[i as keyof typeof icons]} c="#1d9a74" />{t}</li>)}</ul>
+      <ul className="mt-3 space-y-2.5">{items.map(([i, t]) => <li key={t} data-reveal className="eco-item flex items-center gap-2.5 text-base leading-snug lg:text-[0.95rem] text-mist"><I d={icons[i as keyof typeof icons]} c="#1d9a74" />{t}</li>)}</ul>
     </div>
   );
 }

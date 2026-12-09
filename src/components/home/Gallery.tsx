@@ -21,8 +21,8 @@ export default function Gallery() {
     const q = gsap.utils.selector(root);
     q(".shot").forEach((el: HTMLElement, i: number) => {
       gsap.fromTo(el, { clipPath: "inset(30% 30% 30% 30% round 24px)", opacity: 0.3 }, { clipPath: "inset(0% 0% 0% 0% round 20px)", opacity: 1, ease: "none", scrollTrigger: { trigger: el, start: "top 95%", end: "top 45%", scrub: 1 } });
-      gsap.fromTo(el.querySelector(".shot-media"), { scale: 1.35, yPercent: -6 }, { scale: 1.05, yPercent: 6, ease: "none", scrollTrigger: { trigger: el, start: "top bottom", end: "bottom top", scrub: true } });
-      if (i === 0) gsap.to(q(".gal-word"), { xPercent: -30, ease: "none", scrollTrigger: { trigger: root.current, scrub: true } });
+      gsap.fromTo(el.querySelector(".shot-media"), { scale: 1.35, yPercent: -6 }, { scale: 1.05, yPercent: 6, ease: "none", scrollTrigger: { trigger: el, start: "top bottom", end: "bottom top", scrub: 1 } });
+      if (i === 0) gsap.to(q(".gal-word"), { xPercent: -30, ease: "none", scrollTrigger: { trigger: root.current, scrub: 1 } });
     });
   }, { scope: root });
 

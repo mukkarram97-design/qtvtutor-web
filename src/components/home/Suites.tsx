@@ -23,13 +23,13 @@ const suites = [
 export default function Suites() {
   const root = useRef<HTMLElement>(null);
   useGSAP(() => {
-    if (prefersReducedMotion()) return;
+    if (prefersReducedMotion()) { gsap.set(root.current!.querySelectorAll("[data-reveal]"), { autoAlpha: 1 }); return; }
     const q = gsap.utils.selector(root);
     q(".suite-card").forEach((card: HTMLElement, i: number) => {
-      gsap.from(card, { y: 140, rotate: i ? 6 : -6, opacity: 0, ease: "none", scrollTrigger: { trigger: card, start: "top 100%", end: "top 55%", scrub: 1 } });
-      gsap.fromTo(card.querySelector(".device"), { y: 60, scale: 0.9 }, { y: -30, scale: 1.04, ease: "none", scrollTrigger: { trigger: card, start: "top bottom", end: "bottom top", scrub: true } });
+      gsap.fromTo(card, { y: 140, rotate: i ? 6 : -6, autoAlpha: 0 }, { y: 0, rotate: 0, autoAlpha: 1, ease: "none", scrollTrigger: { trigger: card, start: "top 100%", end: "top 55%", scrub: 1 } });
+      gsap.fromTo(card.querySelector(".device"), { y: 60, scale: 0.9 }, { y: -30, scale: 1.04, ease: "none", scrollTrigger: { trigger: card, start: "top bottom", end: "bottom top", scrub: 1 } });
     });
-    gsap.from(q(".teacher"), { clipPath: "inset(0 50% 0 50% round 24px)", ease: "none", scrollTrigger: { trigger: q(".teacher")[0], start: "top 95%", end: "top 45%", scrub: 1 } });
+    gsap.fromTo(q(".teacher"), { clipPath: "inset(0% 50% 0% 50% round 24px)" }, { clipPath: "inset(0% 0% 0% 0% round 24px)", ease: "none", scrollTrigger: { trigger: q(".teacher")[0], start: "top 95%", end: "top 45%", scrub: 1 } });
 
     // 3D hover tilt
     q(".tilt").forEach((el: HTMLElement) => {
@@ -56,7 +56,7 @@ export default function Suites() {
             <AnimatedMark className="h-9 w-11" parallax={false} />
           </span>
           {suites.map((s) => (
-            <article key={s.title} className="suite-card tilt group overflow-hidden rounded-[24px] border border-night/10 bg-white shadow-[0_40px_80px_-50px_rgba(12,46,37,.5)]">
+            <article key={s.title} data-reveal className="suite-card tilt group overflow-hidden rounded-[24px] border border-night/10 bg-white shadow-[0_40px_80px_-50px_rgba(12,46,37,.5)]">
               <div className={`relative h-[230px] overflow-hidden sm:h-[340px] md:h-[400px] ${s.device === "laptop" ? "bg-[radial-gradient(ellipse_at_50%_80%,#d9f2e8,transparent_70%)]" : "bg-[radial-gradient(ellipse_at_50%_80%,#ede4ff,transparent_70%)]"}`}>
                 <div className="device absolute inset-x-6 bottom-6">
                   {s.device === "laptop" ? (
@@ -81,7 +81,7 @@ export default function Suites() {
                     </li>
                   ))}
                 </ul>
-                <Link href={s.href} className="mt-8 inline-flex min-h-11 items-center gap-2 text-lg font-semibold text-emerald hover:gap-3 transition-all">{s.cta} <span aria-hidden>→</span></Link>
+                <Link href={s.href} className="mt-8 inline-flex min-h-11 items-center gap-2 text-lg font-semibold text-emerald transition-[gap] duration-300 hover:gap-3">{s.cta} <span aria-hidden>→</span></Link>
               </div>
             </article>
           ))}

@@ -4,8 +4,8 @@ export default function FinalCTA() {
   return (
     <section id="assessment" className="relative overflow-hidden bg-night py-24 text-white md:py-32">
       <div className="pointer-events-none absolute inset-0">
-        <div className="blob absolute -left-[10%] top-[10%] h-[45vw] w-[45vw] bg-emerald/40" />
-        <div className="blob absolute right-[-10%] bottom-[-20%] h-[45vw] w-[45vw] bg-violet/35 [animation-delay:-7s]" />
+        <div className="blob absolute -left-[10%] top-[10%] h-[45vw] w-[45vw] [--blob:rgb(29_154_116/.40)]" />
+        <div className="blob absolute right-[-10%] bottom-[-20%] h-[45vw] w-[45vw] [--blob:rgb(124_58_237/.35)] [animation-delay:-7s]" />
       </div>
       <div className="pattern-girih absolute inset-0 opacity-60" />
       <div className="container-x relative grid gap-14 lg:grid-cols-[0.9fr_1.2fr] lg:items-center">

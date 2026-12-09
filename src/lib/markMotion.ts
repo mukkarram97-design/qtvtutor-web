@@ -15,10 +15,13 @@ export function markEnter(root: Element, vars: gsap.TimelineVars = {}) {
   const body = root.querySelector(".mark-body");
   const lines = root.querySelectorAll(".mark-line");
   const fill = root.querySelector(".mark-fill");
+  // The wrapper may carry data-reveal (hidden before paint). The tweens below render their start state
+  // immediately (lines undrawn, fill at 0), so it can be shown now without a flash of the finished mark.
+  gsap.set(root, { autoAlpha: 1 });
   const tl = gsap.timeline(vars);
   if (lines.length) tl.fromTo(lines, { strokeDashoffset: 1 }, { strokeDashoffset: 0, duration: 1.6, stagger: 0.12, ease: "power2.inOut" }, 0);
   if (fill) tl.fromTo(fill, { opacity: 0 }, { opacity: 1, duration: 1, ease: "power1.out" }, 0.8);
-  if (body) tl.fromTo(body, { rotate: -30, scale: 0.7, transformOrigin: "50% 50%" }, { rotate: 0, scale: 1, duration: 2, ease: "expo.out", force3D: true }, 0);
+  if (body) tl.fromTo(body, { rotate: -30, scale: 0.7, transformOrigin: "50% 50%" }, { rotate: 0, scale: 1, duration: 2, ease: "expo.out" }, 0); // force3D "auto": 3D only while it moves
   return tl;
 }
 
@@ -28,7 +31,7 @@ export function markScroll(root: Element, parallax = true) {
   if (!svg) return;
   return gsap.fromTo(svg, { rotate: -6, y: 0 }, {
     rotate: 6, y: parallax ? -20 : 0, ease: "none", force3D: true,
-    scrollTrigger: { trigger: root, start: "top bottom", end: "bottom top", scrub: true },
+    scrollTrigger: { trigger: root, start: "top bottom", end: "bottom top", scrub: 1 },
   });
 }
 
@@ -36,7 +39,7 @@ export type MarkMode = "scroll" | "mount" | "manual";
 
 /** Wire the standard motion onto a mark wrapper. "scroll": enter when it scrolls into view; "mount": enter immediately. */
 export function markMotion(root: Element, { mode = "scroll", parallax = true }: { mode?: MarkMode; parallax?: boolean } = {}) {
-  if (prefersReducedMotion() || mode === "manual") return;
+  if (prefersReducedMotion() || mode === "manual") { gsap.set(root, { autoAlpha: 1 }); return; }
   markEnter(root, mode === "scroll" ? { scrollTrigger: { trigger: root, start: "top 88%", once: true } } : {});
   if (mode === "scroll") markScroll(root, parallax);
 }

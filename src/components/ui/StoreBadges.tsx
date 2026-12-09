@@ -2,7 +2,7 @@ import { site } from "@/lib/site";
 
 /** App Store + Google Play badges, drawn in code (swap for the official SVGs from Apple/Google before launch). */
 export default function StoreBadges({ dark = true }: { dark?: boolean }) {
-  const base = `group inline-flex items-center gap-3 rounded-[10px] border px-4 py-2.5 transition-all hover:-translate-y-0.5 ${dark ? "border-white/25 bg-black/60 text-white backdrop-blur hover:border-white/50" : "border-black bg-black text-white hover:shadow-lg"}`;
+  const base = `group inline-flex items-center gap-3 rounded-[10px] border px-4 py-2.5 transition-[transform,border-color,box-shadow] duration-300 hover:-translate-y-0.5 ${dark ? "border-white/25 bg-black/60 text-white backdrop-blur hover:border-white/50" : "border-black bg-black text-white hover:shadow-lg"}`;
   return (
     <div className="flex flex-wrap gap-3">
       <a href={site.apps.ios} target="_blank" rel="noopener" className={base} aria-label="Download QTV Tutor on the App Store">

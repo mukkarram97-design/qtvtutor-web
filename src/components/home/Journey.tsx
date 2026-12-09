@@ -19,14 +19,17 @@ export default function Journey() {
         ease: "none",
         scrollTrigger: {
           trigger: root.current, start: "top top", end: () => "+=" + distance(),
-          scrub: 1, pin: true, invalidateOnRefresh: true,
+          scrub: 1, pin: true, anticipatePin: 1, invalidateOnRefresh: true,
+          // Lenis scrolls on the GSAP ticker, so a transform pin updates in the same frame as the scroll (no jitter),
+          // and unlike position:fixed it can't snap by a sub-pixel when the pin starts (that registered as layout shift).
+          pinType: "transform",
         },
       });
-      gsap.to(".journey-progress", { scaleX: 1, ease: "none", scrollTrigger: { trigger: root.current, start: "top top", end: () => "+=" + distance(), scrub: true } });
+      gsap.to(".journey-progress", { scaleX: 1, ease: "none", scrollTrigger: { trigger: root.current, start: "top top", end: () => "+=" + distance(), scrub: 1 } });
       gsap.utils.toArray<HTMLElement>(".journey-word").forEach((el) => {
         gsap.fromTo(el, { xPercent: 30, opacity: 0.15 }, {
           xPercent: -10, opacity: 1, ease: "none",
-          scrollTrigger: { trigger: el, containerAnimation: tween, start: "left right", end: "center center", scrub: true },
+          scrollTrigger: { trigger: el, containerAnimation: tween, start: "left right", end: "center center", scrub: 1 },
         });
       });
     });

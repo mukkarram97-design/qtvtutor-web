@@ -1,21 +1,24 @@
 "use client";
 import { useRef } from "react";
-import { gsap, ScrollTrigger, useGSAP, prefersReducedMotion } from "@/lib/gsap";
+import { gsap, useGSAP, prefersReducedMotion } from "@/lib/gsap";
 import { LOGO_GOLD, LOGO_GREEN, wordmark, type LogoShape } from "@/lib/logoPaths";
 
 /*
- * Footer wordmark "QTVtutor" (wordmark paths only, no Q mark) filling with water as you reach the bottom.
+ * Footer wordmark "QTVtutor" (wordmark paths only, no Q mark) that keeps filling and draining with water.
  *  a. base: grey #2a3330 letters (empty)
  *  b. fill: the letters in brand gold / green, masked by two overlapping sine waves that ripple
  *     sideways (4s and 6s, opposite directions). The waves live in a <mask>, not a <clipPath>:
  *     a clipPath can't hold the <g> that raises both waves together, and browsers ignore it.
- *  c. the water level rises with scroll (ScrollTrigger scrub, footer "top 80%" → "bottom bottom")
+ *  c. the level loops: rise 3.5s → hold 1.2s → drain 3s → hold .6s (sine.inOut), repeat forever.
+ *     It plays only while the wordmark is on screen (IntersectionObserver), like the ripple.
  *  d. a faint light band just under the surface, clipped to the letters
+ *  e. the glow is a static radial gradient whose opacity follows the level (no animated drop-shadow filter)
  * Reduced motion: fully filled, still.
  */
 
 // Wordmark bounds in logo units: x 77.3–269.1, y 20.1–61.3 (top of T/t to the tail of the Q).
-const VB = { x: 76, y: 18, w: 194, h: 46 };
+// The viewBox hugs them, so the svg's bottom edge is the bottom of the letters (the footer's last pixel of content).
+const VB = { x: 77, y: 20, w: 192.4, h: 41.6 };
 const AMP = 1.6;            // wave height (logo units; 1 unit ≈ 5.7px at 1100px wide)
 const EMPTY = VB.y + VB.h + AMP + 1; // surface below the letters
 const FULL = 19.4;          // surface at the top edge: troughs just kiss the tops of T and t, so it still ripples
@@ -45,28 +48,32 @@ export default function FooterWater() {
 
   useGSAP(() => {
     const q = gsap.utils.selector(root);
-    if (prefersReducedMotion()) { gsap.set(q(".water-rise"), { y: FULL - AMP - 1 }); return; }
-    const footer = root.current!.closest("footer");
-    gsap.fromTo(q(".water-rise"), { y: EMPTY }, {
-      y: FULL, ease: "none",
-      scrollTrigger: {
-        trigger: footer, start: "top 80%", end: "bottom bottom", scrub: 0.4,
-        // the footer is in the layout, before page pins are created: measure it after them
-        refreshPriority: -1,
-      },
+    const el = root.current!;
+    if (prefersReducedMotion()) { gsap.set(q(".water-rise"), { y: FULL - AMP - 1 }); gsap.set(q(".water-glow"), { opacity: 1 }); return; }
+
+    const tl = gsap.timeline({ repeat: -1, paused: true, defaults: { ease: "sine.inOut" } });
+    tl.fromTo(q(".water-rise"), { y: EMPTY }, { y: FULL, duration: 3.5 }, 0)
+      .fromTo(q(".water-glow"), { opacity: 0 }, { opacity: 1, duration: 3.5 }, 0)
+      .to(q(".water-rise"), { y: EMPTY, duration: 3 }, 3.5 + 1.2)
+      .to(q(".water-glow"), { opacity: 0, duration: 3 }, 3.5 + 1.2)
+      .to({}, { duration: 0.6 });                                    // hold empty, then repeat
+
+    // Rise + ripple only while on screen.
+    const io = new IntersectionObserver(([e]) => {
+      el.classList.toggle("is-live", e.isIntersecting);
+      if (e.isIntersecting) tl.play(); else tl.pause();
     });
-    // Ripple only while the wordmark is on screen (including when full at the very bottom).
-    ScrollTrigger.create({
-      trigger: root.current, start: "top bottom", end: "bottom top", refreshPriority: -1,
-      onToggle: (self) => root.current?.classList.toggle("is-live", self.isActive),
-    });
+    io.observe(el);
+    return () => { io.disconnect(); el.classList.remove("is-live"); };
   }, { scope: root });
 
   const vb = `${VB.x} ${VB.y} ${VB.w} ${VB.h}`;
   return (
     <div ref={root} className="water relative mx-auto w-[min(92vw,1100px)] max-w-full" role="img" aria-label="QTV Tutor">
+      {/* e. glow: gold over QTV, green over tutor. Static paint; only its opacity changes. */}
+      <div aria-hidden className="water-glow pointer-events-none absolute inset-[-30%_-6%] bg-[radial-gradient(22%_50%_at_20%_55%,rgba(170,147,49,.28),transparent_70%),radial-gradient(45%_55%_at_64%_55%,rgba(3,80,49,.7),transparent_70%)]" />
       {/* a. empty letters */}
-      <svg viewBox={vb} className="block h-auto w-full" aria-hidden>
+      <svg viewBox={vb} className="relative block h-auto w-full" aria-hidden>
         <g fill="#2a3330"><Letters /></g>
       </svg>
 
